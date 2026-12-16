@@ -359,6 +359,71 @@ void mes_font_disp( const MES_WORK *mw )
 	}
 }
 
+#ifdef HOST_PORT
+/****************************************************************/
+/*			The system font at any place and size				*/
+/*			The texture Texture_Init loads: 256 x 128, the		*/
+/*			characters from ' ' in 16 x 16 cells, sixteen to	*/
+/*			a row, and in its two last 8-pixel rows a tiny set	*/
+/*			of capitals and then of digits and marks			*/
+/****************************************************************/
+/* one cell: its left and top in the texture, its side, drawn size pixels high */
+static void font_cell( Float x, Float y, Float z, Float size, int left, int top, int side, Uint32 col )
+{
+	NLVERTEX03 vt[4] ;
+	int i ;
+
+	for( i = 0 ; i < 4 ; i ++ ){
+		vt[i].x = x + ( i & 1 ? size : 0.0f ) ;
+		vt[i].y = y + ( i & 2 ? size : 0.0f ) ;
+		vt[i].z = z ;
+		vt[i].u = ( left + ( i & 1 ? side : 0 ) ) / 256.0f ;
+		vt[i].v = 1.0f - ( top + ( i & 2 ? side : 0 ) ) / 128.0f ;
+		vt[i].col = col ;
+	}
+	nlDispStripTexTrnsl( 4, vt, 0 ) ;
+}
+
+/* a line of the large font, both cases, its cells height pixels high and three quarters of that apart, as the game
+   spaces them; col is ARGB, the letters' dark outline staying dark. Returns the line's width */
+Float host_font_text( Float x, Float y, Float z, const char *str, Float height, Uint32 col )
+{
+	const Float at = x ;
+	int c ;
+
+	nlDispStripCoordMode( 0 ) ;
+	for( ; *str ; str ++, x += 0.75f * height ){
+		c = ( Uint8 )*str - 32 ;
+		if( c > 0 && c < 96 ) font_cell( x, y, z, height, ( c & 15 ) * 16, ( c >> 4 ) * 16, 16, col ) ;
+	}
+	return x - at ;
+}
+
+/* a line of the tiny set: capitals (lower case is drawn as them), digits and ()/_-.!?+x. Returns the width */
+Float host_small_font_text( Float x, Float y, Float z, const char *str, Float height, Uint32 col )
+{
+	static const char marks[] = "0123456789()/_-.!?+x" ;	/* the second row's, in its order */
+	const Float at = x ;
+	const char *m ;
+	char c ;
+
+	nlDispStripCoordMode( 0 ) ;
+	for( ; *str ; str ++, x += height ){
+		c = *str ;
+		if( c == 'x' ){
+			font_cell( x, y, z, height, 19 * 8, 120, 8, col ) ;
+			continue ;
+		}
+		if( c >= 'a' && c <= 'z' ) c -= 'a' - 'A' ;
+		if( c >= 'A' && c <= 'Z' ) font_cell( x, y, z, height, ( c - 'A' ) * 8, 112, 8, col ) ;
+		else for( m = marks ; *m ; m ++ ){
+			if( *m == c ) font_cell( x, y, z, height, ( int )( m - marks ) * 8, 120, 8, col ) ;
+		}
+	}
+	return x - at ;
+}
+#endif
+
 /****************************************************************/
 /*			Sprite word no of spr_mes_tbl, from texture			*/
 /*			sprno on											*/
