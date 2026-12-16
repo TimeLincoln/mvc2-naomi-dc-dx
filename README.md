@@ -1,5 +1,9 @@
 # Marvel vs. Capcom 2 - NAOMI and Dreamcast program source
 
+> **This is a fork.** It adds features and modifications on top of the original project's decompiled, 100%
+> byte-matching source: [gibletto/mvc2-naomi-dc](https://github.com/gibletto/mvc2-naomi-dc). The additions are this fork's own, not the original
+> project's.
+
 **AI Disclosure**:
 Yes, this used Claude.
 The names in here are Capcom's wherever they could be found, so blame them for `shl1a_06.c` etc.
