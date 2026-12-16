@@ -234,6 +234,7 @@ set(NAOMI_SOURCES
     ${PORT}/nl/nl_tex.c
     ${PORT}/nl/nl_lz.c
     ${PORT}/nl/nl_sprite.c
+    ${PORT}/nl/mvc_fonts.c
     ${PORT}/nl/nl_strip.c
     ${PORT}/nl/nl_fog.c
     ${PORT}/nl/nl_sys.c
