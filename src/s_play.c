@@ -51,8 +51,14 @@ void game_reset( void ) ;
 #include "../ports/port/include/ratio_game.h"
 extern void game_set_over( void ) ;	/* game.c */
 #include "../ports/port/include/vs_cards.h"
+#include "../ports/port/include/mvc_fonts.h"
+#include <stdio.h>
 #endif
 static void work_kill( Uint8 type, Uint8 no, int list ) ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+static Sint8 ex_cursor ;	/* ARCADE EX's cards */
+static Sint16 ex_hold ;		/* frames left showing the card taken */
+#endif
 void demo_pl_set( void ) ;
 static void demo_start( void ) ;
 static void demo_move( void ) ;
@@ -173,8 +179,61 @@ static void game_cpu_select( void )
 }
 
 /*--------------------------------------------------------------*/
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+/* ARCADE EX: after a stage won, the player takes one of three cards, before the next stage's screen */
+static void ex_line( const char *str, Float y, Float height, Uint32 argb )
+{
+	host_style_text( MVC_FONT_MENU, 320.0f - host_style_width( MVC_FONT_MENU, str, height ) * 0.5f, y, 0.2f, str, height, argb ) ;
+}
+
+static void ex_draft_disp( void )
+{
+	char value[16], line[48] ;
+	const char *title ;
+	int i ;
+
+	ex_line( "CHOOSE A CARD", 96.0f, 28.0f, 0xff60ff60 ) ;
+	for( i = 0 ; i < vc_count() ; i ++ ){
+		const VcCard *c = vc_card( i ) ;
+
+		vc_face( i, &title, value, sizeof value ) ;
+		sprintf( line, "%s  %s", title, value ) ;
+		ex_line( line, 190.0f + i * 56.0f, 24.0f, c->taken ? 0xff60c0ff : ex_hold ? 0xff606068 : i == ex_cursor ? 0xff40f0ff : 0xffe0e0e0 ) ;
+	}
+}
+
+/* 1 while the cards hold the frame */
+static int ex_draft_main( void )
+{
+	int side = vc_turn() ;
+	Uint16 sw ;
+
+	if( Sys->home_mode != 0 || ( side < 0 && !ex_hold ) ) return 0 ;
+	fade_init() ;			/* the stage's end leaves the screen white */
+	back_color_set( 0xff101828 ) ;	/* a dark ground for the cards; the stage's screen sets its own */
+	SysTransSet( ex_draft_disp ) ;
+	if( ex_hold ){
+		ex_hold -- ;
+		return 1 ;
+	}
+	sw = sw_work[side].on ;
+	if( sw & KEY_UP ) ex_cursor = ( ex_cursor + vc_count() - 1 ) % vc_count() ;
+	else if( sw & KEY_DOWN ) ex_cursor = ( ex_cursor + 1 ) % vc_count() ;
+	else if( ( sw & ( KEY_START | KEY_LP | KEY_LK ) ) && vc_take( ex_cursor ) ){
+		na_req( 2 ) ;
+		ex_hold = 60 ;
+		return 1 ;
+	}
+	if( sw & ( KEY_UP | KEY_DOWN ) ) na_req( 4 ) ;
+	return 1 ;
+}
+#endif
+
 static void game_st_demo( void )
 {
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	if( ex_draft_main() ) return ;
+#endif
 	StartDemoMain() ;
 }
 
@@ -484,6 +543,15 @@ static void play_end( void )
 #endif
 			d_point_add( pt * ( Sys->cpu_renda_level + 1 ) ) ;
 		}
+#ifdef HOST_PORT
+		/* ARCADE EX: a stage won by a player earns a card */
+		if( !Sys->ending_flag && host_arcade_ex()
+		 && ( vs_sys_work.winner_id == 0 || vs_sys_work.winner_id == 1 ) && !pl_work[vs_sys_work.winner_id].cpu_flag ){
+			vc_perk( vs_sys_work.winner_id ) ;
+			ex_cursor = 0 ;
+			ex_hold = 0 ;
+		}
+#endif
 		break ;
 	case 1 :
 #ifdef HOST_PORT

@@ -63,19 +63,16 @@ int ud_select_loop( Uint16 sw, int no, int max ) ;
 /*			menu's own pieces: the wall paper, the header bars,	*/
 /*			the mode's bubble, label plates and capsules		*/
 /****************************************************************/
-enum { RM_MATCH, RM_FIRST, RM_EX, RM_TEAMS, RM_LIST, RM_POINTS, RM_START, RM_EXIT, RM_ROWS } ;
+/* a step a screen: the mode or its EX, VERSUS's single match or set and the set's length, the kind of teams */
+enum { RS_EX, RS_KIND, RS_LENGTH, RS_TEAMS } ;
+#define RM_CHOICES	( RATIO_LIST_COUNT + 1 )
 enum { RP_IDLE, RP_OUT, RP_ON, RP_BACK } ;
 
-#define RM_PLATE_X	-7.0f	/* the label plates' middle */
 #define RM_DOT( x )	( 320.0f + ( x ) * 24.7f )	/* a place on the page, on the screen */
 #define RM_DOTY( y )	( 240.0f - ( y ) * 24.7f )
+#define RM_WIDE		1.0f	/* a choice's capsule */
 
-static const Float ratio_wide[RM_START] = { 0.6f, 0.45f, 0.45f, 0.6f, 1.38f, 0.3f } ;	/* the capsules' middles */
-/* the rows' places: VERSUS has the match's two above the teams' three */
-static const Float ratio_vs_y[RM_ROWS] = { 3.6f, 2.3f, 1.0f, -0.3f, -1.6f, -2.9f, -4.4f, -5.8f } ;
-static const Float ratio_team_y[RM_ROWS] = { 0.0f, 0.0f, 0.0f, 2.8f, 0.8f, -1.2f, -3.4f, -5.2f } ;
-static const Float *ratio_row_y = ratio_team_y ;
-static int ratio_ex ;		/* VERSUS: cards */
+static int ratio_ex ;		/* ARCADE and VERSUS: cards */
 static int ratio_draft ;	/* the page is the cards' : 1 before the first match, 2 a loser's pick */
 static int ratio_card ;		/* the cursor on the cards */
 static int ratio_hold ;		/* frames left on the table after the last pick */
@@ -83,11 +80,12 @@ static unsigned ratio_seed ;
 static int ratio_match ;	/* VERSUS: the wins a set needs, 0 for single matches */
 
 static int ratio_step ;
-static int ratio_row ;
+static int ratio_stage ;	/* the step shown */
+static int ratio_row ;		/* the cursor on its choices */
 static int ratio_sides ;	/* who chose the mode */
 static int ratio_blink ;
 static RatioRules ratio_set ;
-static PLAYER_WORK *ratio_wall, *ratio_bar[3], *ratio_glow, *ratio_mark[RM_LIST + 1], *ratio_slash[RM_START][3] ;
+static PLAYER_WORK *ratio_wall, *ratio_bar[3], *ratio_cap[RM_CHOICES][3] ;
 static PLAYER_WORK *ratio_pick_mark ;
 
 #endif
@@ -173,15 +171,6 @@ int home_menu_2p_ck( void )
 }
 
 #ifdef HOST_PORT
-/* a row the page's mode or choices leave out */
-static int ratio_skip( int row )
-{
-	if( row == RM_MATCH ) return Sys->home_mode != HOME_VERSUS ;
-	if( row == RM_EX ) return Sys->home_mode != HOME_VERSUS ;
-	if( row == RM_FIRST ) return Sys->home_mode != HOME_VERSUS || !ratio_match ;
-	return ( row == RM_LIST || row == RM_POINTS ) && !ratio_set.on ;
-}
-
 static void ratio_piece_move( PLAYER_WORK *w )
 {
 }
@@ -213,77 +202,45 @@ static void ratio_capsule( Float x, Float y, Float wide )
 	ratio_piece( 97, x + 10.0f * wide, y, -13.0f, 1.0f ) ;
 }
 
-static Float ratio_capsule_x( int row )
-{
-	return RM_PLATE_X + 4.1f + 5.0f * ratio_wide[row] ;
-}
-
 static void ratio_text( const char *str, Float x, Float y, Float height, Uint32 argb )
 {
 	host_style_text( MVC_FONT_MENU, x - host_style_width( MVC_FONT_MENU, str, height ) * 0.5f,
 		y - height * 0.5f, 0.2f, str, height, argb ) ;
 }
 
-/* a row's choices side by side in its capsule, the chosen one lit and marked */
-static void ratio_choices( int row, const char **word, int n, int sel )
+/* the step's choices */
+static int ratio_count( void )
 {
-	Float height = row == RM_LIST ? 12.0f : 13.0f, slash = row == RM_LIST ? 13.0f : 16.0f, gap = 0.0f, x, wide[4] ;
-	int i ;
+	return ratio_stage == RS_LENGTH ? 3 : ratio_stage == RS_TEAMS ? RM_CHOICES : 2 ;
+}
 
-	for( i = 0 ; i < n ; i ++ ){
-		wide[i] = host_style_width( MVC_FONT_MENU, word[i], height ) ;
-		gap += wide[i] + ( i ? slash : 0.0f ) ;
-	}
-	x = RM_DOT( ratio_capsule_x( row ) ) - gap * 0.5f ;
-	for( i = 0 ; i < n ; i ++ ){
-		if( i ){
-			/* the menu's own stroke piece between them */
-			if( i <= 3 && ratio_slash[row][i - 1] ) ratio_slash[row][i - 1]->pos.x = ( x + slash * 0.5f - 320.0f ) / 24.7f ;
-			x += slash ;
-		}
-		ratio_text( word[i], x + wide[i] * 0.5f, RM_DOTY( ratio_row_y[row] ), height,
-			i == sel ? 0xff40f0ff : ratio_row == row ? 0xffe0e0e0 : 0xff606068 ) ;
-		if( i == sel && row <= RM_LIST && ratio_mark[row] ){
-			ratio_mark[row]->pos.x = ( x + wide[i] * 0.5f - 320.0f ) / 24.7f ;
-			ratio_mark[row]->scale.x = ( wide[i] + 14.0f ) / 74.0f ;
-		}
-		x += wide[i] ;
-	}
+static Float ratio_choice_y( int i )
+{
+	return ( ratio_count() - 1 ) * 1.0f - i * 2.0f ;
+}
+
+/* a step shown, its cursor where the last choice was */
+static void ratio_stage_set( int stage )
+{
+	ratio_stage = stage ;
+	ratio_row = stage == RS_EX ? ratio_ex : stage == RS_KIND ? ratio_match != 0 :
+		stage == RS_LENGTH ? ( ratio_match == 5 ? 1 : ratio_match == 10 ? 2 : 0 ) :
+		ratio_set.on ? ratio_set.list + 1 : 0 ;
 }
 
 static void ratio_menu_disp( void )
 {
-	static const char *match[2] = { "SINGLE", "SET" } ;
-	static const char *ex[2] = { "OFF", "ON" } ;
-	static const char *first[3] = { "3", "5", "10" } ;
-	static const char *teams[2] = { "NORMAL", "RATIO" } ;
-	static const char *list[RATIO_LIST_COUNT] = { "WONG", "COLLECTION", "REBALANCE", "SHAOWEBB" } ;
-	static const char *label[RM_START] = { "MATCH", "FIRST TO", "EX CARDS", "TEAMS", "LIST", "POINTS" } ;
-	static const Uint32 colour[RM_START] = { 0xff60ff90, 0xffffc040, 0xffff8040, 0xff40e8ff, 0xffd070ff, 0xffff60d0 } ;
-	int vs = Sys->home_mode == HOME_VERSUS ;
-	char value[16] ;
-	const char *one[1] ;
+	static const char *word[4][RM_CHOICES] = {
+		{ "VERSUS", "VERSUS EX" }, { "SINGLE MATCH", "SET MATCH" }, { "FIRST TO 3", "FIRST TO 5", "FIRST TO 10" },
+		{ "REGULAR", "WONG RATIO", "COLLECTION RATIO", "REBALANCE RATIO", "SHAOWEBB RATIO" },
+	} ;
+	static const char *arcade[2] = { "ARCADE", "ARCADE EX" } ;
 	int i ;
 
-	for( i = vs ? 0 : RM_TEAMS ; i < RM_START ; i ++ ){
-		/* single matches have no length, normal teams no list or points */
-		ratio_text( label[i], RM_DOT( RM_PLATE_X ), RM_DOTY( ratio_row_y[i] ), 15.0f,
-			ratio_skip( i ) ? 0xff707078 : colour[i] ) ;
+	for( i = 0 ; i < ratio_count() ; i ++ ){
+		ratio_text( ratio_stage == RS_EX && Sys->home_mode == HOME_ARCADE ? arcade[i] : word[ratio_stage][i],
+			RM_DOT( 0.0f ), RM_DOTY( ratio_choice_y( i ) ), 15.0f, i == ratio_row ? 0xff40f0ff : 0xffe0e0e0 ) ;
 	}
-	if( vs ){
-		ratio_choices( RM_MATCH, match, 2, ratio_match != 0 ) ;
-		ratio_choices( RM_EX, ex, 2, ratio_ex ) ;
-		ratio_choices( RM_FIRST, first, 3, !ratio_match ? -1 : ratio_match == 3 ? 0 : ratio_match == 5 ? 1 : 2 ) ;
-	}
-	ratio_choices( RM_TEAMS, teams, 2, ratio_set.on ) ;
-	ratio_choices( RM_LIST, list, RATIO_LIST_COUNT, ratio_set.on ? ratio_set.list : -1 ) ;
-	sprintf( value, "%d", ratio_set.budget ) ;
-	one[0] = value ;
-	ratio_choices( RM_POINTS, one, 1, ratio_set.on ? 0 : -1 ) ;
-	ratio_text( "START", RM_DOT( 0.0f ), RM_DOTY( ratio_row_y[RM_START] ), 17.0f,
-		ratio_row == RM_START ? 0xff60ff60 : 0xff309030 ) ;
-	ratio_text( "EXIT", RM_DOT( 0.0f ), RM_DOTY( ratio_row_y[RM_EXIT] ), 17.0f,
-		ratio_row == RM_EXIT ? 0xffff4040 : 0xff902828 ) ;
 }
 
 /* a card's place: the draft's table in two columns, the loser's three in one */
@@ -420,24 +377,14 @@ static void ratio_page_set( void )
 		if( i == bar_part[2] ) ratio_bar[2] = w ;
 	}
 	ratio_piece( Sys->home_mode + 8, -9.1f, 6.4f, -12.9f, 1.0f ) ;
-	ratio_glow = NULL ;
-	memset( ratio_mark, 0, sizeof( ratio_mark ) ) ;
 	if( ratio_draft ) draft_page_set() ;
 	else {
-		ratio_row_y = Sys->home_mode == HOME_VERSUS ? ratio_vs_y : ratio_team_y ;
-		memset( ratio_mark, 0, sizeof( ratio_mark ) ) ;
-		memset( ratio_slash, 0, sizeof( ratio_slash ) ) ;
-		for( i = Sys->home_mode == HOME_VERSUS ? 0 : RM_TEAMS ; i < RM_START ; i ++ ){
-			static const Uint8 strokes[RM_START] = { 1, 2, 1, 1, 3, 0 } ;
-			int k ;
-
-			ratio_piece( 86, RM_PLATE_X, ratio_row_y[i], -13.0f, 1.0f ) ;
-			ratio_capsule( RM_PLATE_X + 4.1f, ratio_row_y[i], ratio_wide[i] ) ;
-			if( i <= RM_LIST ) ratio_mark[i] = ratio_piece( 117, 0.0f, ratio_row_y[i], -12.99f, 1.0f ) ;
-			for( k = 0 ; k < strokes[i] ; k ++ ) ratio_slash[i][k] = ratio_piece( 108, 0.0f, ratio_row_y[i], -12.98f, 1.0f ) ;
+		for( i = 0 ; i < RM_CHOICES ; i ++ ){
+			ratio_cap[i][0] = ratio_piece( 95, -5.0f * RM_WIDE, 0.0f, -13.0f, 1.0f ) ;
+			ratio_cap[i][1] = ratio_piece( 96, 0.0f, 0.0f, -13.0f, RM_WIDE ) ;
+			ratio_cap[i][2] = ratio_piece( 97, 5.0f * RM_WIDE, 0.0f, -13.0f, 1.0f ) ;
 		}
-		for( i = RM_START ; i <= RM_EXIT ; i ++ ) ratio_capsule( -2.0f, ratio_row_y[i], 0.4f ) ;
-		ratio_glow = ratio_piece( 87, RM_PLATE_X, ratio_row_y[ratio_row], -12.98f, 1.0f ) ;
+		ratio_pick_mark = ratio_piece( 117, 0.0f, 0.0f, -12.99f, 3.4f ) ;
 	}
 	ratio_blink = 0 ;
 	for( i = 0 ; i < 3 ; i ++ ){
@@ -462,14 +409,17 @@ static void ratio_page_move( void )
 			w->fade.r = c->x ; w->fade.g = c->y ; w->fade.b = c->z ;
 		}
 	}
-	ratio_blink = ( ratio_blink + 9 ) % 360 ;
-	if( ratio_glow ){
-		ratio_glow->pos.x = ratio_row < RM_START ? RM_PLATE_X : 0.0f ;
-		ratio_glow->pos.y = ratio_row_y[ratio_row] ;
-		ratio_glow->fade.trnsl = nlCos( DEG_ANG( ratio_blink ) ) * 0.5f + 0.5f ;
-	}
-	for( i = 0 ; i <= RM_LIST ; i ++ ){
-		if( ratio_mark[i] ) ratio_mark[i]->disp_flag = !ratio_skip( i ) ;
+	if( !ratio_draft ){
+		int k ;
+
+		for( i = 0 ; i < RM_CHOICES ; i ++ ){
+			for( k = 0 ; k < 3 ; k ++ ){
+				if( !ratio_cap[i][k] ) continue ;
+				ratio_cap[i][k]->disp_flag = i < ratio_count() ;
+				ratio_cap[i][k]->pos.y = ratio_choice_y( i ) ;
+			}
+		}
+		if( ratio_pick_mark ) ratio_pick_mark->pos.y = ratio_choice_y( ratio_row ) ;
 	}
 }
 
@@ -486,9 +436,10 @@ static int ratio_menu_opens( void )
 	ratio_sides = sides ;
 	ratio_set = host_ratio_rules( Sys->home_mode ) ;
 	ratio_match = host_set_to() ;
-	ratio_ex = host_ex() ;
+	ratio_ex = Sys->home_mode == HOME_VERSUS ? host_ex() : Sys->home_mode == HOME_ARCADE ? host_arcade_ex() : 0 ;
 	ratio_draft = 0 ;
-	ratio_row = RM_START ;
+	/* TRAINING and SCORE ATTACK choose the teams only */
+	ratio_stage_set( Sys->home_mode == HOME_ARCADE || Sys->home_mode == HOME_VERSUS ? RS_EX : RS_TEAMS ) ;
 	ratio_step = RP_OUT ;
 	na_req( 2 ) ;
 	fade_set( 0xff000000, 10, FADE_OUT ) ;
@@ -499,7 +450,6 @@ static void ratio_menu( void )
 {
 	Uint16 sw = menu_sw_get( 3 ) ;
 	Uint16 lever = sw & KEY_LEVER ;
-	int step = lever == KEY_LEFT ? -1 : lever == KEY_RIGHT ? 1 : 0 ;
 	int decide = ( menu_trg & KEY_START ) || home_menu_sw_ck( 0 ) || home_menu_sw_ck( 1 ) ;
 
 	if( ratio_step == RP_OUT ){
@@ -527,32 +477,39 @@ static void ratio_menu( void )
 	SysTransSet( ratio_menu_disp ) ;
 	if( fade_cnt() ) return ;
 	if( lever == KEY_UP || lever == KEY_DOWN ){
-		do {
-			ratio_row = ud_select_loop( sw, ratio_row, RM_ROWS - 1 ) ;
-		} while( ratio_skip( ratio_row ) ) ;
-	} else if( step && ratio_row < RM_START ){
-		if( ratio_row == RM_MATCH ) ratio_match = ratio_match ? 0 : 3 ;
-		else if( ratio_row == RM_EX ) ratio_ex ^= 1 ;
-		else if( ratio_row == RM_FIRST ){
-			static const int length[3] = { 3, 5, 10 } ;
-			int at = ratio_match == 5 ? 1 : ratio_match == 10 ? 2 : 0 ;
-
-			ratio_match = length[( at + step + 3 ) % 3] ;
-		} else if( ratio_row == RM_TEAMS ) ratio_set.on ^= 1 ;
-		else if( ratio_row == RM_LIST ) ratio_set.list = ( ratio_set.list + step + RATIO_LIST_COUNT ) % RATIO_LIST_COUNT ;
-		else {
-			ratio_set.budget += step ;
-			if( ratio_set.budget < 3 ) ratio_set.budget = 3 ;
-			if( ratio_set.budget > 15 ) ratio_set.budget = 15 ;
-		}
-		na_req( 4 ) ;
-	} else if( ( decide && ratio_row == RM_EXIT ) || ( menu_trg & KEY_HK ) ){
-		ratio_step = RP_BACK ;
+		ratio_row = ud_select_loop( sw, ratio_row, ratio_count() - 1 ) ;
+	} else if( menu_trg & KEY_HK ){
+		/* a step back, the first leaves for the ring */
 		na_req( 3 ) ;
-		fade_set( 0xff000000, 10, FADE_OUT ) ;
+		if( ratio_stage == RS_EX || ( ratio_stage == RS_TEAMS && Sys->home_mode != HOME_ARCADE && Sys->home_mode != HOME_VERSUS ) ){
+			ratio_step = RP_BACK ;
+			fade_set( 0xff000000, 10, FADE_OUT ) ;
+		} else if( ratio_stage == RS_TEAMS ){
+			ratio_stage_set( Sys->home_mode != HOME_VERSUS ? RS_EX : ratio_match ? RS_LENGTH : RS_KIND ) ;
+		} else ratio_stage_set( ratio_stage - 1 ) ;
 	} else if( decide ){
+		na_req( 2 ) ;
+		if( ratio_stage == RS_EX ){
+			ratio_ex = ratio_row ;
+			ratio_stage_set( Sys->home_mode == HOME_VERSUS ? RS_KIND : RS_TEAMS ) ;
+			return ;
+		}
+		if( ratio_stage == RS_KIND ){
+			if( !ratio_row ) ratio_match = 0 ;
+			else if( !ratio_match ) ratio_match = 3 ;
+			ratio_stage_set( ratio_row ? RS_LENGTH : RS_TEAMS ) ;
+			return ;
+		}
+		if( ratio_stage == RS_LENGTH ){
+			ratio_match = ratio_row == 2 ? 10 : ratio_row == 1 ? 5 : 3 ;
+			ratio_stage_set( RS_TEAMS ) ;
+			return ;
+		}
+		ratio_set.on = ratio_row > 0 ;
+		if( ratio_row > 0 ) ratio_set.list = ratio_row - 1 ;
 		host_ratio_set( Sys->home_mode, &ratio_set ) ;
 		vc_reset() ;
+		if( Sys->home_mode == HOME_ARCADE ) host_arcade_ex_set( ratio_ex ) ;
 		if( Sys->home_mode == HOME_VERSUS ){
 			host_set_start( ratio_match ) ;
 			host_ex_set( ratio_ex ) ;
@@ -562,7 +519,6 @@ static void ratio_menu( void )
 				ratio_draft = 1 ;
 				ratio_card = 0 ;
 				ratio_step = RP_OUT ;
-				na_req( 2 ) ;
 				fade_set( 0xff000000, 10, FADE_OUT ) ;
 				return ;
 			}

@@ -172,3 +172,18 @@ void host_ex_set(int on) {
     chosen_ex = on;
     config_set("vs_ex", on ? "on" : "off");
 }
+
+static int chosen_arcade_ex = -1;
+
+int host_arcade_ex(void) {
+    const char* v = NULL;
+    if (getenv("MVC2_FRAMES") == NULL) {
+        v = config_get("arcade_ex");
+    }
+    return chosen_arcade_ex >= 0 ? chosen_arcade_ex : v != NULL && strcmp(v, "on") == 0;
+}
+
+void host_arcade_ex_set(int on) {
+    chosen_arcade_ex = on;
+    config_set("arcade_ex", on ? "on" : "off");
+}
