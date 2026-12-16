@@ -85,7 +85,8 @@ static void work_boxes(PLAYER_WORK* w, int player) {
     FRAME_BOX* f = w->frame_box;
     Uint16 hurt[4];
     int i, no;
-    if (!w->be_flag || f == NULL || w->hit_box_tbl == NULL) {
+    /* a shot's hit work isn't marked in use (be_flag 0): being in the hit check is what counts */
+    if ((player && !w->be_flag) || f == NULL || w->hit_box_tbl == NULL) {
         return;
     }
     if (player) {
@@ -136,7 +137,7 @@ static void boxes_draw(void) {
 /* ---- the frame data ---- */
 
 typedef struct {
-    int startup, active, recovery, total;
+    int startup, active, recovery, total, shot;     /* shot: it hits by a projectile, not by its own box */
 } MOVE;
 
 typedef struct {
@@ -144,6 +145,8 @@ typedef struct {
     int pend, att_free, def_free, def_out, guarded, pend_t, hit_prev;
     int has_last, adv_ok, adv;
     int state;
+    int had_shot;
+    int shot;       /* the move's frames before its projectile, or -1 */
     MOVE last;
 } FRAMES;
 
@@ -171,6 +174,18 @@ static int is_attacking(const PLAYER_WORK* w) {
             is_live(w));
 }
 
+/* a projectile of w's that can hit is in the game's hit check */
+static int has_shot(const PLAYER_WORK* w) {
+    int i, side = w->pl_no;
+    for (i = 0; i < hit_work_old[side]; i++) {
+        const PLAYER_WORK* e = hit_work_w[side][i];
+        if (e->chain_no != 0 && e->work_no == w->work_no && e->atck_flag && is_live(e)) {
+            return 1;
+        }
+    }
+    return 0;
+}
+
 static void frames_tick(void) {
     int s, k;
     if (vs_sys_work.game_stop) {
@@ -189,6 +204,8 @@ static void frames_tick(void) {
         if (!f->busy && is_attacking(w)) {
             f->busy = 1;
             f->startup = f->active = f->recovery = f->gap = 0;
+            f->shot = -1;
+            f->had_shot = has_shot(w);      /* one already out isn't this move's */
             if (f->att_free < 0) {
                 f->pend = 0;            /* a new move before the last was timed: its own count now */
             }
@@ -200,10 +217,19 @@ static void frames_tick(void) {
             if (w->routine_1 != PL_NORM) {
                 f->busy = 0;            /* hit or thrown out of it, or a throw */
             } else if (!is_attacking(w)) {
+                if (!f->active && f->shot >= 0) {
+                    f->last.startup = f->shot;
+                    f->last.active = 0;
+                    f->last.recovery = f->startup - f->shot;
+                    f->last.total = f->startup;
+                    f->last.shot = 1;
+                    f->has_last = 1;
+                }
                 f->busy = 0;
                 if (f->active) {
                     /* the animation's own durations (as sf4remix lists them): the frames without a box before, with one,
                        and after */
+                    f->last.shot = 0;
                     f->last.startup = f->startup;
                     f->last.active = f->active;
                     f->last.recovery = f->gap;
@@ -222,6 +248,10 @@ static void frames_tick(void) {
                 f->recovery++;
                 f->gap++;
             }
+            if (f->busy && f->shot < 0 && !f->had_shot && has_shot(w)) {
+                f->shot = f->startup;       /* the frames before this one */
+            }
+            f->had_shot = f->had_shot && has_shot(w);
             if (f->busy && f->hit_prev == 0 && w->hit_flag != 0) {
                 f->pend = 1;
                 f->pend_t = fclock;
@@ -280,7 +310,11 @@ static void frames_draw(void) {
         sprintf(line[n++], "P%d", s + 1);
         if (f->has_last) {
             sprintf(line[n++], "STARTUP  %d", f->last.startup);
-            sprintf(line[n++], "ACTIVE   %d", f->last.active);
+            if (f->last.shot) {
+                sprintf(line[n++], "ACTIVE   PROJ");
+            } else {
+                sprintf(line[n++], "ACTIVE   %d", f->last.active);
+            }
             sprintf(line[n++], "RECOVERY %d", f->last.recovery);
             sprintf(line[n++], "TOTAL    %d", f->last.total);
             if (f->adv_ok) {
