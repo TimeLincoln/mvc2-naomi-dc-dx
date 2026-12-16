@@ -53,7 +53,7 @@ int ratio_cost(int list, int chr) {
 }
 
 RatioRules ratio_rules(int mode) {
-    static const RatioRules off = { 0, RATIO_LIST_WONG, RATIO_BUDGET };
+    static const RatioRules off = { 0, RATIO_LIST_WONG, RATIO_BUDGET, 0 };
     return mode >= 0 && mode < RATIO_MODE_COUNT && set[mode] ? modes[mode] : off;
 }
 
@@ -91,7 +91,7 @@ static int cheapest(const RatioRules* r, const int* picked, int n, int slots) {
     for (; slots > 0; slots--) {
         int best = -1;
         for (chr = 0; chr < RATIO_CHARS; chr++) {
-            if (ratio_cost(r->list, chr) != RATIO_NONE && !among(taken, n, chr) &&
+            if (ratio_cost(r->list, chr) != RATIO_NONE && (r->repeats || !among(taken, n, chr)) &&
                 (best < 0 || ratio_cost(r->list, chr) < ratio_cost(r->list, best))) {
                 best = chr;
             }
@@ -104,7 +104,7 @@ static int cheapest(const RatioRules* r, const int* picked, int n, int slots) {
 
 int ratio_may_pick(const RatioRules* r, const int* picked, int n, int chr) {
     int with[RATIO_TEAM], i;
-    if (n < 0 || n >= RATIO_TEAM || among(picked, n, chr)) {
+    if (n < 0 || n >= RATIO_TEAM || (!r->repeats && among(picked, n, chr))) {
         return 0;
     }
     if (!r->on) {
@@ -123,7 +123,7 @@ int ratio_may_pick(const RatioRules* r, const int* picked, int n, int chr) {
 int ratio_team_ok(const RatioRules* r, const int team[RATIO_TEAM]) {
     int i;
     for (i = 0; i < RATIO_TEAM; i++) {
-        if (among(team, i, team[i]) || (r->on && ratio_cost(r->list, team[i]) == RATIO_NONE)) {
+        if ((!r->repeats && among(team, i, team[i])) || (r->on && ratio_cost(r->list, team[i]) == RATIO_NONE)) {
             return 0;
         }
     }

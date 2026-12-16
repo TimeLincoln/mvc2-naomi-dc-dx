@@ -13,6 +13,10 @@ static VEC3 sel_face_pos_tbl[2] = {
 
 static void sel_face_main( PLAYER_WORK *ew );
 
+#ifdef HOST_PORT
+PLAYER_WORK *sel_face_w[2][3] ;	/* each side's members' faces, for the ratio labels (select.c) */
+#endif
+
 /****************************************************************/
 /*			The face that goes with a cursor piece, riding		*/
 /*			on it												*/
@@ -30,6 +34,9 @@ void sel_face_set( PLAYER_WORK *pl_w )
 	ew->type = pl_w->type ;
 	ew->sub_type = pl_w->sub_type ;
 	ew->pos = sel_face_pos_tbl[pl_w->type] ;
+#ifdef HOST_PORT
+	sel_face_w[pl_w->type & 1][pl_w->sub_type % 3] = ew ;
+#endif
 	ew->obj = obj_dm01->obj[pl_w->type * 3 + pl_w->sub_type + 76] ;
 	ew->rot[0] = 0 ;
 	ew->rot[1] = 0 ;

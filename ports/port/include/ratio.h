@@ -33,6 +33,7 @@ typedef struct {
     int on;
     int list;
     int budget;
+    int repeats;    /* the team may hold a character twice (the game allows it once all are open) */
 } RatioRules;
 
 const char* ratio_list_name(int list);
@@ -45,7 +46,7 @@ void ratio_rules_set(int mode, RatioRules r);
 /* the points left after picked[0..n); may exceed the budget (a character can give a point) */
 int ratio_left(const RatioRules* r, const int* picked, int n);
 
-/* may chr join picked[0..n): not already there, and the team can still be filled within the budget. With the rules
+/* may chr join picked[0..n): not already there (unless repeats), and the team can still be filled within the budget. With the rules
    off, any character not already there may. */
 int ratio_may_pick(const RatioRules* r, const int* picked, int n, int chr);
 

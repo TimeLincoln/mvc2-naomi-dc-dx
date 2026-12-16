@@ -2,6 +2,11 @@
    stage; its states run from SelectMainMove_yu. */
 #include "player.h"
 #include "select.h"
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+#include "../ports/port/include/ratio_game.h"
+extern PLAYER_WORK *sel_face_w[2][3] ;	/* sel_face.c */
+extern void scr_matrix_set( void ) ;	/* disp.c */
+#endif
 
 extern void disp_all( void );
 extern void stage_decide( void );
@@ -723,9 +728,127 @@ static void sel_pick( void )
 /*==============================================================*/
 /*			A side's step, or its memory card while one is		*/
 /*			being read											*/
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+/*==============================================================*/
+/*			Ratio teams (ports/port/include/ratio.h): the rules	*/
+/*			of this select, what a side may confirm, and the	*/
+/*			costs on the faces						*/
+/*==============================================================*/
+static RatioRules ratio_now( void )
+{
+	RatioRules r = host_ratio_rules( Sys->home_mode ) ;
+
+	r.repeats = sel_w.same_flag ;
+	return r ;
+}
+
+/* the side's members already confirmed, and how many */
+static int ratio_picked( int side, int *picked )
+{
+	int i, n = 0 ;
+
+	for( i = 0 ; i < 3 ; i ++ ){
+		if( sel_w.pick_flag[side] & ( 1 << i ) ) picked[n ++] = pl_work[i * 2 + side].load_type ;
+	}
+	return n ;
+}
+
+/* may the side confirm chr now: the rules allow it, or allow nothing at all */
+static int ratio_ok( int side, int chr )
+{
+	RatioRules r = ratio_now() ;
+	int picked[3], n = ratio_picked( side, picked ), i ;
+
+	if( !r.on || n >= 3 || ratio_may_pick( &r, picked, n, chr ) ) return 1 ;
+	for( i = 0 ; i < RATIO_CHARS ; i ++ ){
+		if( ratio_may_pick( &r, picked, n, i ) ) return 0 ;
+	}
+	return 1 ;
+}
+
+/* the time has run out on a character that doesn't fit: one that does, from those the side can take */
+static void ratio_force( PLAYER_WORK *pl_w )
+{
+	PLAYER_WORK *tw = &pl_work[pl_w->timer1 * 2 + pl_w->pl_index] ;
+	int side = pl_w->pl_index, was = tw->load_type, from, i ;
+
+	if( ratio_ok( side, was ) ) return ;
+	from = nlRand() % RATIO_CHARS ;
+	for( i = 0 ; i < RATIO_CHARS ; i ++ ){
+		tw->load_type = ( from + i ) % RATIO_CHARS ;
+		if( sel_char_ck( tw, side ) && ratio_ok( side, tw->load_type ) ){
+			tex_req_flag = 1 ;
+			tex_req_no |= side + 1 ;
+			face_tex_set( pl_w->timer1 * 2 + side ) ;
+			face2_tex_set( pl_w->timer1 * 2 + side ) ;
+			return ;
+		}
+	}
+	tw->load_type = was ;
+}
+
+/* where a piece's point stands on the screen */
+static void ratio_point( MATRIX *base, const VEC3 *pos, Float *x, Float *y )
+{
+	Float z ;
+
+	nlPushMatrix( 0 ) ;
+	nlLoadMatrix( base ) ;
+	nlTranslateV( ( VEC3 * )pos ) ;
+	nlMakeModelViewProjectMatrix( 640.0f, 480.0f ) ;
+	nlScreenPoint( 0.0f, 0.0f, 0.0f, x, y, &z ) ;
+	nlPopMatrix( 1 ) ;
+}
+
+#define RATIO_CORNER_X	45.0f
+#define RATIO_CORNER_Y	132.0f
+
+static void ratio_disp( void )
+{
+	RatioRules r = ratio_now() ;
+	int side, i ;
+	Float x, y ;
+
+	if( !r.on ) return ;
+	scr_matrix_set() ;
+	for( side = 0 ; side < 2 ; side ++ ){
+		PLAYER_WORK *pl_w = &pl_work[side] ;
+		int picked[3], n ;
+
+		if( !( ( Sys->new_side | Sys->play_side ) & pl_w->side_bit ) || pl_w->routine_0 < 3 ) continue ;
+		n = ratio_picked( side, picked ) ;
+		host_ratio_points( side, ratio_left( &r, picked, n ) ) ;
+		/* each face's cost in its card's top inside corner: the confirmed members', and the one being chosen */
+		for( i = 0 ; i < 3 && i <= pl_w->timer1 ; i ++ ){
+			PLAYER_WORK *face = sel_face_w[side][i] ;
+			int chr = pl_work[i * 2 + side].load_type ;
+			Float ox, oy, height ;
+			VEC3 q ;
+
+			if( !face || !face->base_mtx ) continue ;
+			/* the card's own units from its middle: across to the side facing the grid, and up */
+			q = face->pos ;
+			q.y += 10.0f ;
+			ratio_point( face->base_mtx, &face->pos, &ox, &oy ) ;
+			ratio_point( face->base_mtx, &q, &x, &y ) ;
+			height = ( oy > y ? oy - y : y - oy ) * 2.4f ;	/* smaller on the cards further back */
+			q = face->pos ;
+			q.x += side ? -RATIO_CORNER_X : RATIO_CORNER_X ;
+			q.y += RATIO_CORNER_Y ;
+			ratio_point( face->base_mtx, &q, &x, &y ) ;
+			host_ratio_cost( &r, chr, x, y - height * 0.5f, height,
+				( sel_w.pick_flag[side] & ( 1 << i ) ) || ratio_cost( r.list, chr ) <= ratio_left( &r, picked, n ) ) ;
+		}
+	}
+}
+#endif
+
 /*==============================================================*/
 static void sel_pl_move( PLAYER_WORK *pl_w )
 {
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	if( !pl_w->pl_index ) SysTransSet( ratio_disp ) ;
+#endif
 	static void ( *sel_pl_jmp[11] )( PLAYER_WORK *pl_w ) = {
 		sel_pl_join, sel_pl_face_set, sel_pl_face_wait, sel_pl_member_set, sel_pl_name_set, sel_pl_tag_set,
 		sel_pl_pick, sel_pl_speed, sel_pl_stage, sel_pl_09, sel_pl_end
@@ -911,6 +1034,9 @@ static void sel_pl_pick_char( PLAYER_WORK *pl_w )
 	sel_char_old = sel_char_w->load_type ;
 	if( sel_w.sel_timer == 0 ){
 		sel_sw_on[pl_w->pl_index] = KEY_LP ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+		ratio_force( pl_w ) ;
+#endif
 		sel_char_w->pl_type = sel_char_w->load_type ;
 		goto decide ;
 	}
@@ -937,6 +1063,10 @@ static void sel_pl_pick_char( PLAYER_WORK *pl_w )
 	if( 0 ) sel_w.sel_timer = 1 ;
 #endif
 	if( !( sel_sw_on[pl_w->pl_index] & KEY_BUTTON ) ) return ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	/* over the budget: the button does nothing */
+	if( !ratio_ok( pl_w->pl_index, sel_char_w->load_type ) ) return ;
+#endif
 decide :
 	na_req( pl_w->pl_index * 2 + 65 ) ;
 	sel_turn_set( sel_char_w, pl_w->pl_index ) ;

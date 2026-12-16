@@ -12,7 +12,7 @@ static unsigned step(void* s) {
 }
 
 int main(void) {
-    RatioRules r = { 1, RATIO_LIST_WONG, RATIO_BUDGET };
+    RatioRules r = { 1, RATIO_LIST_WONG, RATIO_BUDGET, 0 };
     int team[RATIO_TEAM], again[RATIO_TEAM], list, i, n;
     unsigned seed = 1, seed2;
 
@@ -32,6 +32,15 @@ int main(void) {
     assert(ratio_may_pick(&r, team, 1, PL_CYCLOPS) == 0);  /* 9, and at best -1 */
     assert(ratio_may_pick(&r, team, 1, PL_GUILE));         /* 8, and then one that gives a point back */
     assert(!ratio_may_pick(&r, team, 1, PL_CABLE));
+
+    /* repeats: the game's own rule once all are open */
+    r.repeats = 1;
+    assert(ratio_may_pick(&r, team, 1, PL_CABLE) == 0);
+    team[0] = PL_GUILE;
+    assert(ratio_may_pick(&r, team, 1, PL_GUILE));
+    r.repeats = 0;
+    assert(!ratio_may_pick(&r, team, 1, PL_GUILE));
+    team[0] = PL_CABLE;
 
     /* off: anyone not already there */
     r.on = 0;

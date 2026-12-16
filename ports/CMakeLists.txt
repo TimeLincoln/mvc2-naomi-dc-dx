@@ -235,6 +235,8 @@ set(NAOMI_SOURCES
     ${PORT}/nl/nl_lz.c
     ${PORT}/nl/nl_sprite.c
     ${PORT}/nl/mvc_fonts.c
+    ${PORT}/nl/ratio_game.c
+    ${PORT}/sys/ratio.c
     ${PORT}/nl/nl_strip.c
     ${PORT}/nl/nl_fog.c
     ${PORT}/nl/nl_sys.c
@@ -466,6 +468,10 @@ if(NINTENDO_3DS)
     endif()
 endif()
 add_library(mvc2_port OBJECT ${NAOMI_SOURCES} ${HOST_SOURCES})
+if(MVC2_NETPLAY)
+    # no ratio rules in a netplay session
+    set_source_files_properties(${PORT}/nl/ratio_game.c PROPERTIES COMPILE_DEFINITIONS MVC2_NETPLAY)
+endif()
 target_include_directories(mvc2_port PRIVATE ${PORT}/include ${PORT}/sys ${PORT}/render ${PORT}/nl ${PORT}/snd)
 # the library routines take the game's own types from its headers
 set_source_files_properties(${PORT}/naomi/nl_am.c PROPERTIES INCLUDE_DIRECTORIES ${GAME}/include)
