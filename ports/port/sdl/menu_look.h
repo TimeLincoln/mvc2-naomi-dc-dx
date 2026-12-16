@@ -24,6 +24,7 @@
 #define LOOK_CONTROLS 0xFF5FAFFFu
 #define LOOK_NETPLAY 0xFFFF5F87u
 #define LOOK_UPDATE 0xFF5FD7AFu
+#define LOOK_STATES 0xFFFFD75Fu     /* the fork's STATES tab */
 
 /* the game's frame darkened to a sixteenth and tinted; a frame of 0 (the GPU's layer) left black, for its own
    see-through tint (look_clear) */

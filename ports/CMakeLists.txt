@@ -89,6 +89,9 @@ add_compile_options(-ffp-contract=off)
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
     add_compile_options(-fno-pie)
     add_link_options(-no-pie)
+    # a save state (savestate.c) put back in a later run holds the game's stack as it was: the stack protector's
+    # canary there is the earlier run's own, and the checks on the stack's functions would fail
+    add_compile_options(-fno-stack-protector)
 endif()
 # on x86 at Windows' address, its heap far below the RAM; on x86 and the MiSTer, 64-bit file offsets and inode
 # numbers (a stat on btrfs or a network share, or a disc image past 2 GB)
@@ -393,9 +396,9 @@ else()
                          -fprofile-use=${PORT}/mister/pgo -fprofile-correction -Wno-missing-profile -Wno-coverage-mismatch)
         endif()
     else()
-    set(FRONT_SOURCES ${PORT}/sdl/main_sdl.c ${PORT}/sdl/hunt.c ${PORT}/sdl/start.c ${PORT}/sdl/input_sdl.c ${PORT}/sdl/menu_sdl.c
+    set(FRONT_SOURCES ${PORT}/sdl/main_sdl.c ${PORT}/sdl/hunt.c ${PORT}/sdl/start.c ${PORT}/sdl/input_sdl.c ${PORT}/sdl/menu_sdl.c ${PORT}/sdl/savestate.c
         ${PORT}/sdl/sdl_audio.c ${PORT}/sdl/sdl_save.c ${PORT}/sdl/test_mode.c ${PORT}/sdl/menu_font.c ${PORT}/sdl/menu_look.c
-        ${PORT}/sdl/diag.c ${PORT}/sdl/update_check.c ${PORT}/sdl/update_install.c ${PORT}/sdl/post_filter.c)
+        ${PORT}/sdl/diag.c ${PORT}/sdl/update_check.c ${PORT}/sdl/update_install.c ${PORT}/sdl/post_filter.c ${PORT}/sdl/savestate.c)
     # the update check knows the build's version (a release's 0.9.8; dev, or a commit's, checks nothing)
     if(DEFINED MVC2_VERSION)
         set_property(SOURCE ${PORT}/sdl/update_check.c APPEND PROPERTY COMPILE_DEFINITIONS MVC2_VERSION_STR="${MVC2_VERSION}")

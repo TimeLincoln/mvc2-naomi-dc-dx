@@ -234,6 +234,12 @@ audio_exclusive = on
   sample rate. Fix that by setting the output's format to that rate, such as 44100 Hz (Windows Sound settings, the
   output's Properties, Advanced).
 
+## Save states
+
+Ten slots, on F1's **STATES** page, each with a picture: Enter or A loads, S or X saves, Delete or Y clears. F5 saves
+and F8 loads the current slot; F6 and F7 change it. The slots are files in `states/` next to the game, about 16 MB
+each, and load in later runs of the same build: another version of the game ignores them. Off in netplay.
+
 ## Netplay
 
 Two players over a LAN or the internet ([GekkoNet](https://github.com/HeatXD/GekkoNet)), each using their own

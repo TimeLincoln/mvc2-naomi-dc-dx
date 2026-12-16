@@ -43,6 +43,8 @@ void board_state_on(void);              /* before the game starts: it then waits
 int board_waited(void);                 /* the game has waited where a load can put it back */
 size_t board_stack_used(void);
 size_t board_stack_save(void* to);
+uintptr_t board_stack_top(void);
+void board_stack_rebase(void* data, size_t n, uintptr_t old_top);
 void board_stack_load(const void* from, size_t n);
 const HOST_PROGRAM* board_program(void);
 extern int board_resim;                 /* frames run again after a load: none drawn */
@@ -118,6 +120,11 @@ int state_load(const STATE* s);         /* 0, nothing changed, when it holds no 
 void state_tag(STATE* s, int tag);      /* the caller's own number for it (netplay's frame); -1 when made */
 int state_tag_of(const STATE* s);
 size_t state_size(const STATE* s);
+/* a state's bytes for a file, and a state made from such bytes in a later run (NULL if they don't fit this build's
+   regions): old_top is where the saving run's game stack ended */
+const void* state_bytes(const STATE* s, size_t* n, uintptr_t* stack_top);
+size_t state_bytes_max(void);
+STATE* state_import(const void* data, size_t n, unsigned frame, uintptr_t stack_top);
 size_t state_most(void);                /* the bytes a STATE may take */
 uint32_t state_checksum(const STATE* s);        /* right after its save */
 int state_resim_nodraw(void);           /* 1: replayed frames aren't drawn */

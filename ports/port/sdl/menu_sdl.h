@@ -37,6 +37,7 @@ void menu_mouse_event(SDL_Event* e);        /* main_sdl.c: a mouse event's place
 void sdl_progress(const char* job, const char* text, uint32_t done, uint32_t total);
 void page_show(const uint32_t* pixels);     /* main_sdl.c: a screen of the front end's own, RD_WIDTH by RD_HEIGHT */
 int page_window_event(const SDL_Event* e);  /* the window's keys and changes on such a screen: 1 when it took one */
+void menu_open_states(void);                /* menu_sdl.c: the menu opened on its STATES tab (a test run's MVC2_SS_MENU) */
 int sdl_audio_outputs(void);                /* sdl_audio.c: the outputs, listed again */
 const char* sdl_audio_output(int i);        /* each one's name */
 void sdl_audio_use(const char* name);       /* at once; NULL or "default", the system's default */

@@ -15,6 +15,7 @@
 #include "rd.h"
 #include "input_sdl.h"
 #include "menu_sdl.h"
+#include "savestate.h"
 #include "menu_font.h"
 #include "menu_look.h"
 #include "snd.h"
@@ -52,6 +53,7 @@ enum {
 #ifdef MVC2_NETPLAY
     PAGE_NETPLAY,
 #endif
+    PAGE_STATES,
     PAGES
 };
 /* the controls' first rows, over the actions': the player, and the player's controller */
@@ -515,6 +517,10 @@ void menu_open_join(const char* code) {
 }
 #endif
 
+void menu_open_states(void) {
+    open_ = 1, page = PAGE_STATES, player = 0, row = 0, waiting = 0, news_on = 0;
+}
+
 /* a controller's buttons by their usual letters */
 static const char* shown(const BINDING* b, char* buf, size_t size) {
     static const char* const buttons[SDL_GAMEPAD_BUTTON_COUNT] = {
@@ -581,12 +587,14 @@ static const char* const page_names[PAGES] = {
 #ifdef MVC2_NETPLAY
     "NETPLAY",
 #endif
+    "STATES",
 };
 static const uint32_t page_accents[PAGES] = {
     LOOK_CONTROLS, LOOK_SOUND, LOOK_SCREEN,
 #ifdef MVC2_NETPLAY
     LOOK_NETPLAY,
 #endif
+    LOOK_STATES,
 };
 static int tab_left[PAGES], tab_right[PAGES];     /* where each tab was drawn, for the mouse */
 static int tabs_next;                             /* and the arrow after them; the one before is at the screen's left */
@@ -999,6 +1007,53 @@ static void draw_test(void) {
     centred_text(dst_w / 2, 424, "START + SELECT (COIN) TO CLOSE", LOOK_WORD, SCALE);
 }
 
+/* the STATES tab: ten slots in two rows of five, each the picture it was saved at (or EMPTY) and when, the chosen one
+   edged in yellow */
+static void states_draw(int n) {
+    int i, c, r, x, y;
+    char line[64];
+    if (!ss_available()) {
+        draw_text(0, 2, "NO SAVE STATES DURING NETPLAY", LOOK_WORD);
+    }
+    for (i = 0; i < SS_SLOTS; i++) {
+        const uint32_t* t = ss_thumb(i);
+        int sel = i == ss_current();
+        c = i % 5, r = i / 5;
+        x = LEFT + c * (SS_THUMB_W + 4);
+        y = TOP + 2 * line_h + r * (SS_THUMB_H + line_h + 8);
+        for (int yy = -2; yy < SS_THUMB_H + 2; yy++) {
+            for (int xx = -2; xx < SS_THUMB_W + 2; xx++) {
+                int px = x + xx, py = y + yy;
+                int inside = xx >= 0 && xx < SS_THUMB_W && yy >= 0 && yy < SS_THUMB_H;
+                if (px < 0 || py < 0 || px >= dst_w || py >= dst_h) {
+                    continue;
+                }
+                if (inside) {
+                    dst[py * dst_w + px] = t != NULL ? t[yy * SS_THUMB_W + xx] : 0xFF202428u;
+                } else if (sel) {
+                    dst[py * dst_w + px] = LOOK_PICK;
+                }
+            }
+        }
+        if (t == NULL) {
+            menu_text(dst, dst_w, dst_h, x + (SS_THUMB_W - 5 * CW) / 2, y + (SS_THUMB_H - 16) / 2, "EMPTY", LOOK_WORD, SCALE);
+        }
+        if (t != NULL) {
+            unsigned s = ss_frame(i) / 60;
+            snprintf(line, sizeof line, "%d %u:%02u", i + 1, s / 60, s % 60);
+        } else {
+            snprintf(line, sizeof line, "%d", i + 1);
+        }
+        menu_text(dst, dst_w, dst_h, x, y + SS_THUMB_H + 4, line, sel ? LOOK_PICK : LOOK_VALUE, SCALE);
+    }
+    if (ss_message()[0] != 0) {
+        draw_text(0, n - 2, ss_message(), LOOK_PICK);
+    }
+    look_hint(dst, dst_w, dst_h, LEFT, line_y(n - 1), "ARROWS CHOOSE   ENTER/A LOAD   S/X SAVE", SCALE);
+    look_hint(dst, dst_w, dst_h, LEFT, line_y(n), "DEL/Y CLEAR   TAB/LB/RB PAGE   ESC/B DONE", SCALE);
+}
+
+
 void menu_draw(uint32_t* frame, int w, int h) {
     int p, x, n;
     dst = frame, dst_w = w, dst_h = h;
@@ -1021,7 +1076,7 @@ void menu_draw(uint32_t* frame, int w, int h) {
     for (p = 0, x = LEFT + 8; p < PAGES; p++) {
         tab_left[p] = x - 6;
         tab_right[p] = look_tab(frame, w, h, x, TOP, page_names[p], page_accents[p], p == page);
-        x = tab_right[p] + 18;
+        x = tab_right[p] + 14;
     }
     tabs_next = x - 8;
     menu_text(frame, w, h, tabs_next, TOP, ">", LOOK_PICK, SCALE);
@@ -1032,6 +1087,10 @@ void menu_draw(uint32_t* frame, int w, int h) {
         return;
     }
 #endif
+    if (page == PAGE_STATES) {
+        states_draw(n);
+        return;
+    }
     if (page == PAGE_SETTINGS || page == PAGE_DISPLAY) {
         draw_settings(n);
     } else {
@@ -1112,6 +1171,28 @@ static int closing(const SDL_Event* e) {
     return e->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN && e->gbutton.button == SDL_GAMEPAD_BUTTON_EAST;
 }
 #endif
+
+/* the STATES tab's keys: 1 when it took the event (the page keys it leaves alone) */
+static void states_act(int up, int down, int left, int right, int load, int save, int clear, int back) {
+    if (back) {
+        close_menu();
+    } else if (up || down) {
+        ss_select(ss_current() + 5);
+    } else if (left) {
+        ss_select(ss_current() - 1);
+    } else if (right) {
+        ss_select(ss_current() + 1);
+    } else if (load) {
+        ss_request_load(ss_current());
+        if (ss_used(ss_current())) {
+            close_menu();       /* back to the game, as it was */
+        }
+    } else if (save) {
+        ss_request_save(ss_current());
+    } else if (clear) {
+        ss_request_clear(ss_current());
+    }
+}
 
 /* up or down a row on this page, round, past the rows that are hidden or off */
 static void move(int way) {
@@ -1322,6 +1403,19 @@ static void mouse(SDL_Event* e) {
             return;
         }
     }
+    if (page == PAGE_STATES) {      /* a slot: under the mouse chosen, a click loads it */
+        for (p = 0; p < SS_SLOTS; p++) {
+            int sx = LEFT + p % 5 * (SS_THUMB_W + 4), sy = TOP + 2 * line_h + p / 5 * (SS_THUMB_H + line_h + 8);
+            if (x >= sx && x < sx + SS_THUMB_W && y >= sy && y < sy + SS_THUMB_H) {
+                news_on = 0;
+                ss_select(p);
+                if (click == SDL_BUTTON_LEFT) {
+                    states_act(0, 0, 0, 0, 1, 0, 0, 0);
+                }
+            }
+        }
+        return;
+    }
 #ifdef MVC2_NETPLAY
     if (page == PAGE_NETPLAY) {
         if (line > 1) {
@@ -1434,6 +1528,30 @@ int menu_event(const SDL_Event* e) {
     }
     if (page_way(e) != 0 && box == BOX_NONE) {
         turn_page(page_way(e));
+    } else if (page == PAGE_STATES && box == BOX_NONE && !news_on) {
+        if (e->type == SDL_EVENT_KEY_DOWN) {
+            SDL_Scancode k = key_scancode(e);
+            states_act(k == SDL_SCANCODE_UP, k == SDL_SCANCODE_DOWN, k == SDL_SCANCODE_LEFT, k == SDL_SCANCODE_RIGHT,
+                       (k == SDL_SCANCODE_RETURN || k == SDL_SCANCODE_KP_ENTER) && !e->key.repeat,
+                       k == SDL_SCANCODE_S && !e->key.repeat,
+                       (k == SDL_SCANCODE_DELETE || k == SDL_SCANCODE_BACKSPACE) && !e->key.repeat,
+                       (k == SDL_SCANCODE_ESCAPE || k == SDL_SCANCODE_F1) && !e->key.repeat);
+        } else if (e->type == SDL_EVENT_GAMEPAD_BUTTON_DOWN) {
+            int b = e->gbutton.button;
+            states_act(b == SDL_GAMEPAD_BUTTON_DPAD_UP, b == SDL_GAMEPAD_BUTTON_DPAD_DOWN,
+                       b == SDL_GAMEPAD_BUTTON_DPAD_LEFT, b == SDL_GAMEPAD_BUTTON_DPAD_RIGHT,
+                       b == SDL_GAMEPAD_BUTTON_SOUTH, b == SDL_GAMEPAD_BUTTON_WEST, b == SDL_GAMEPAD_BUTTON_NORTH,
+                       b == SDL_GAMEPAD_BUTTON_EAST);
+        } else if (e->type == SDL_EVENT_GAMEPAD_AXIS_MOTION &&
+                   (e->gaxis.axis == SDL_GAMEPAD_AXIS_LEFTX || e->gaxis.axis == SDL_GAMEPAD_AXIS_LEFTY)) {
+            int way = e->gaxis.value > 24000 ? 1 : e->gaxis.value < -24000 ? -1 : 0;
+            int* last = &nav_axis[e->gaxis.axis == SDL_GAMEPAD_AXIS_LEFTY];
+            if (way != *last && way != 0) {
+                int y = e->gaxis.axis == SDL_GAMEPAD_AXIS_LEFTY;
+                states_act(y && way < 0, y && way > 0, !y && way < 0, !y && way > 0, 0, 0, 0, 0);
+            }
+            *last = way;
+        }
     } else if (page_way(e) != 0) {
     } else if (e->type == SDL_EVENT_KEY_DOWN) {
         SDL_Scancode k = key_scancode(e);
