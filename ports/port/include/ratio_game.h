@@ -15,6 +15,9 @@ RatioRules host_ratio_rules(int home_mode);
 int host_set_to(void);
 void host_set_start(int to);        /* a set begins, the score at nothing */
 int host_set_win(int side);         /* a match won: 1 when it ends the set */
+int host_set_running(void);         /* a set is under way */
+int host_ex(void);                  /* VERSUS's EX cards, as the mode menu last chose (mvc2.cfg's vs_ex) */
+void host_ex_set(int on);
 void host_set_score_disp(void);     /* the running set's length and score, at the bottom of a screen */
 void host_set_result_disp(void);    /* the last set's winner, until a mode is chosen */
 

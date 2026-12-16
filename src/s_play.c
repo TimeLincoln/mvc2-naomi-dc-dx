@@ -50,6 +50,7 @@ void game_reset( void ) ;
 #if defined( HOST_PORT ) && defined( TARGET_DC )
 #include "../ports/port/include/ratio_game.h"
 extern void game_set_over( void ) ;	/* game.c */
+#include "../ports/port/include/vs_cards.h"
 #endif
 static void work_kill( Uint8 type, Uint8 no, int list ) ;
 void demo_pl_set( void ) ;
@@ -487,13 +488,21 @@ static void play_end( void )
 	case 1 :
 #ifdef HOST_PORT
 		/* a set's last match leaves for the mode menu; a draw counts for neither side */
-		if( host_set_win( vs_sys_work.winner_id ) ){
+		{
+			int over = host_set_win( vs_sys_work.winner_id ) ;
+
+			/* an EX set's match lost: its loser takes a card before the next, on the menu's page */
+			if( !over && host_set_running() && host_ex()
+			 && ( vs_sys_work.winner_id == 0 || vs_sys_work.winner_id == 1 ) ) vc_perk( vs_sys_work.winner_id ^ 1 ) ;
+			else if( !over ) goto next ;
+			if( over ) vc_reset() ;
 			sound_all_off() ;
 			se_all_off() ;
 			Vib_stop() ;
 			game_set_over() ;
 			return ;
 		}
+	next :
 #endif
 	case 2 :
 		game_reset() ;

@@ -3,6 +3,9 @@
 #include "player.h"
 #include "pl_char.h"
 #include "pl_color_old.h"
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+#include "../ports/port/include/vs_cards.h"	/* EX VERSUS */
+#endif
 
 /* the reaction routines take the attacker too */
 typedef void ( *DM_FUNC )( PLAYER_WORK *dm_w, PLAYER_WORK *at_w );
@@ -316,6 +319,11 @@ static void dm_data_set( register PLAYER_WORK *dm_w, PLAYER_WORK *at_w )
 	dmg = hd->damage ;
 	if( dmg ){
 		if( vs_sys_work.vs_st == VS_FIGHT ) dmg = dm_calc( dm_w, &pl_work[at_w->work_no], hd, dmg ) ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+		if( vs_sys_work.vs_st == VS_FIGHT ){
+			dmg = vc_hit( dmg, dm_w->pl_no ^ 1, dm_w->pl_no, vs_sys_work.combo_hit_total[dm_w->pl_no ^ 1] ) ;
+		}
+#endif
 	}
 	if( vs_sys_work.vs_st == VS_FIGHT && dm_w->vital_new ){
 		dm_red_set( dm_w, &dmg ) ;
@@ -612,6 +620,9 @@ static void gauge_add( PLAYER_WORK *pl_w, Sint16 no )
 	if( no > 0 ){
 		if( vs_sys_w->vs_st != VS_FIGHT ) return ;
 		if( pl_w->team_type == 3 ) return ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+		no = vc_gain( no, pl_w->pl_no ) ;
+#endif
 		if( *pl_w->gauge_level >= 5 ){
 			*pl_w->gauge = 0 ;
 			return ;
@@ -1032,6 +1043,9 @@ static void guard_ef_set( PLAYER_WORK *dm_w, PLAYER_WORK *at_w )
 	dmg = dm_calc( dm_w, em, hd, dmg ) ;
 	dmg = dmg / 8.0f ;
 	if( dmg < 1 ) dmg = 1 ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	dmg = vc_chip( dmg, dm_w->pl_no ^ 1, dm_w->pl_no ) ;
+#endif
 #ifdef TARGET_DC	/* a home rule: a guard takes no damage, or twice as much */
 	if( Sys->guard_dm_rule == 1 ) dmg = 0 ;
 	else if( Sys->guard_dm_rule == 2 ) dmg *= 2 ;
@@ -2114,6 +2128,10 @@ void vital_sub( PLAYER_WORK *pl_w, Sint16 dmg )
 	int lv ;
 
 	dmg = -dmg ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	/* throws and the scripts' hits */
+	dmg = vc_hit( dmg, pl_w->pl_no ^ 1, pl_w->pl_no, 0 ) ;
+#endif
 	lv = 1 ;
 	if( dmg > 13 ) lv = 3 ;
 	Vib_req( pl_w->pl_no, lv ) ;

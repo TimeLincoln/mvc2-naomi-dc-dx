@@ -246,6 +246,8 @@ static void game_exit( void )
 void game_set_over( void )
 {
 	game_exit() ;
+	stream_stop() ;
+	Sys->r_no_0 = 3 ;	/* the menu's task, not the attract */
 }
 #endif
 

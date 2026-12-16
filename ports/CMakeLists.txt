@@ -237,6 +237,7 @@ set(NAOMI_SOURCES
     ${PORT}/nl/mvc_fonts.c
     ${PORT}/nl/ratio_game.c
     ${PORT}/sys/ratio.c
+    ${PORT}/sys/vs_cards.c
     ${PORT}/nl/nl_strip.c
     ${PORT}/nl/nl_fog.c
     ${PORT}/nl/nl_sys.c

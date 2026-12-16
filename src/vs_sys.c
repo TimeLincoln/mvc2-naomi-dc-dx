@@ -2,6 +2,9 @@
    the scores, and the arcade's display of each side's score and wins. */
 #include "player.h"
 #include "pl_color.h"
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+#include "../ports/port/include/vs_cards.h"	/* EX VERSUS */
+#endif
 
 #define VS_ROUND_SIZE	0x94	/* the part of vs_sys_work set up again for each fight */
 #define FULL_VITAL	432	/* a team's three vitals, untouched */
@@ -198,6 +201,16 @@ static void vs_move_ready( VS_SYS_WORK *vs_w )
 	vs_w->vs_timer = 60 ;
 	vs_w->win_skip_flag = 0 ;
 	vs_w->vs_st = VS_FIGHT ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	/* EX VERSUS's start gauge cards, as the match begins */
+	if( !vs_w->round_cnt ){
+		int side ;
+
+		for( side = 0 ; side < 2 ; side ++ ){
+			if( vs_sys_work.gauge_level[side] < vc_start_levels( side ) ) vs_sys_work.gauge_level[side] = vc_start_levels( side ) ;
+		}
+	}
+#endif
 	if( vs_w->round_cnt && vs_w->game_mode == 8 && Sys->boss_flag ){
 		stream_stop() ;
 		s3l_fade_in_set( 1 ) ;
