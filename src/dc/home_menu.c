@@ -3,6 +3,15 @@
 #include "player.h"
 #include "shinobi.h"
 #include "dm.h"
+#ifdef HOST_PORT
+#include "../../ports/port/include/mvc_fonts.h"
+#include "../../ports/port/include/ratio_game.h"
+extern OBJ_FILE *obj_dm0c ;
+extern PLAYER_WORK *dm0c_menu_set( Uint8 kind, Uint8 no, Uint8 n ) ;
+extern PLAYER_WORK *headline_obj_set( Uint8 kind, Uint8 no ) ;
+#endif
+#ifdef HOST_PORT
+#endif
 
 extern void entry_init( PLAYER_WORK *pl_w ) ;
 extern void disp_menu( void ) ;
@@ -47,6 +56,35 @@ void option_key_move( OPTION_WORK *ow, Uint16 side ) ;
 int lr_select( Uint16 sw, int no, int max, int mode ) ;
 int ud_select_loop( Uint16 sw, int no, int max ) ;
 
+#ifdef HOST_PORT
+/****************************************************************/
+/*			Ratio setup, a page like GAME OPTION's, from the	*/
+/*			menu's own pieces: the wall paper, the header bars,	*/
+/*			the mode's bubble, label plates and capsules		*/
+/****************************************************************/
+enum { RM_MATCH, RM_FIRST, RM_TEAMS, RM_LIST, RM_POINTS, RM_START, RM_EXIT, RM_ROWS } ;
+enum { RP_IDLE, RP_OUT, RP_ON, RP_BACK } ;
+
+#define RM_PLATE_X	-7.0f	/* the label plates' middle */
+#define RM_DOT( x )	( 320.0f + ( x ) * 24.7f )	/* a place on the page, on the screen */
+#define RM_DOTY( y )	( 240.0f - ( y ) * 24.7f )
+
+static const Float ratio_wide[RM_START] = { 0.6f, 0.45f, 0.6f, 1.38f, 0.3f } ;	/* the capsules' middles */
+/* the rows' places: VERSUS has the match's two above the teams' three */
+static const Float ratio_vs_y[RM_ROWS] = { 3.5f, 2.05f, 0.6f, -0.85f, -2.3f, -3.9f, -5.4f } ;
+static const Float ratio_team_y[RM_ROWS] = { 0.0f, 0.0f, 2.8f, 0.8f, -1.2f, -3.4f, -5.2f } ;
+static const Float *ratio_row_y = ratio_team_y ;
+static int ratio_match ;	/* VERSUS: the wins a set needs, 0 for single matches */
+
+static int ratio_step ;
+static int ratio_row ;
+static int ratio_sides ;	/* who chose the mode */
+static int ratio_blink ;
+static RatioRules ratio_set ;
+static PLAYER_WORK *ratio_wall, *ratio_bar[3], *ratio_glow, *ratio_mark[RM_LIST + 1], *ratio_slash[RM_START][3] ;
+
+#endif
+
 static Sint32 stereo_keep ;	/* the sound output as OPTION found it */
 static Uint16 menu_trg ;	/* both sides' newly pressed buttons */
 static Uint16 menu_now ;	/* and those held */
@@ -72,6 +110,9 @@ void home_menu( void )
 	Work_move( 11 ) ;
 	Work_move( 12 ) ;
 	SysTransSet( disp_menu ) ;
+#ifdef HOST_PORT
+	if( ratio_step == RP_IDLE && Sys->r_no_1 == 1 ) SysTransSet( host_set_result_disp ) ;
+#endif
 }
 
 /****************************************************************/
@@ -91,6 +132,9 @@ void home_menu_init( void )
 		light_dir_set( &light_dir ) ;
 		light_amb_set( 1.0f ) ;
 		Sys->cnt_0 = 0 ;
+#ifdef HOST_PORT
+		ratio_step = RP_IDLE ;
+#endif
 		home_menu_set() ;
 		dm0c_wall_paper( 0 ) ;
 		fade_set( 0xff000000, 25, FADE_IN ) ;
@@ -121,6 +165,271 @@ int home_menu_2p_ck( void )
 	return 0 ;
 }
 
+#ifdef HOST_PORT
+/* a row the page's mode or choices leave out */
+static int ratio_skip( int row )
+{
+	if( row == RM_MATCH ) return Sys->home_mode != HOME_VERSUS ;
+	if( row == RM_FIRST ) return Sys->home_mode != HOME_VERSUS || !ratio_match ;
+	return ( row == RM_LIST || row == RM_POINTS ) && !ratio_set.on ;
+}
+
+static void ratio_piece_move( PLAYER_WORK *w )
+{
+}
+
+static PLAYER_WORK *ratio_piece( int obj, Float x, Float y, Float z, Float sx )
+{
+	PLAYER_WORK *w ;
+
+	if( ( w = work_get( 0, CHAIN_PIT, LIST_TOP ) ) ){
+		w->jmp_addr = ratio_piece_move ;
+		w->obj = obj_dm0c->obj[obj] ;
+		w->pos.x = x ;
+		w->pos.y = y ;
+		w->pos.z = z ;
+		w->scale.x = sx ;
+		w->scale.y = w->scale.z = 1.0f ;
+		w->fade.r = w->fade.g = w->fade.b = w->fade.trnsl = 1.0f ;
+		w->obj_flag = OBJ_POS | OBJ_SCALE | OBJ_TRNSL | OBJ_FADE ;
+		w->disp_flag = 1 ;
+	}
+	return w ;
+}
+
+/* a capsule whose left end is at x */
+static void ratio_capsule( Float x, Float y, Float wide )
+{
+	ratio_piece( 95, x, y, -13.0f, 1.0f ) ;
+	ratio_piece( 96, x + 5.0f * wide, y, -13.0f, wide ) ;
+	ratio_piece( 97, x + 10.0f * wide, y, -13.0f, 1.0f ) ;
+}
+
+static Float ratio_capsule_x( int row )
+{
+	return RM_PLATE_X + 4.1f + 5.0f * ratio_wide[row] ;
+}
+
+static void ratio_text( const char *str, Float x, Float y, Float height, Uint32 argb )
+{
+	host_style_text( MVC_FONT_MENU, x - host_style_width( MVC_FONT_MENU, str, height ) * 0.5f,
+		y - height * 0.5f, 0.2f, str, height, argb ) ;
+}
+
+/* a row's choices side by side in its capsule, the chosen one lit and marked */
+static void ratio_choices( int row, const char **word, int n, int sel )
+{
+	Float height = row == RM_LIST ? 12.0f : 13.0f, slash = row == RM_LIST ? 13.0f : 16.0f, gap = 0.0f, x, wide[4] ;
+	int i ;
+
+	for( i = 0 ; i < n ; i ++ ){
+		wide[i] = host_style_width( MVC_FONT_MENU, word[i], height ) ;
+		gap += wide[i] + ( i ? slash : 0.0f ) ;
+	}
+	x = RM_DOT( ratio_capsule_x( row ) ) - gap * 0.5f ;
+	for( i = 0 ; i < n ; i ++ ){
+		if( i ){
+			/* the menu's own stroke piece between them */
+			if( i <= 3 && ratio_slash[row][i - 1] ) ratio_slash[row][i - 1]->pos.x = ( x + slash * 0.5f - 320.0f ) / 24.7f ;
+			x += slash ;
+		}
+		ratio_text( word[i], x + wide[i] * 0.5f, RM_DOTY( ratio_row_y[row] ), height,
+			i == sel ? 0xff40f0ff : ratio_row == row ? 0xffe0e0e0 : 0xff606068 ) ;
+		if( i == sel && row <= RM_LIST && ratio_mark[row] ){
+			ratio_mark[row]->pos.x = ( x + wide[i] * 0.5f - 320.0f ) / 24.7f ;
+			ratio_mark[row]->scale.x = ( wide[i] + 14.0f ) / 74.0f ;
+		}
+		x += wide[i] ;
+	}
+}
+
+static void ratio_menu_disp( void )
+{
+	static const char *match[2] = { "SINGLE", "SET" } ;
+	static const char *first[3] = { "3", "5", "10" } ;
+	static const char *teams[2] = { "NORMAL", "RATIO" } ;
+	static const char *list[RATIO_LIST_COUNT] = { "WONG", "COLLECTION", "REBALANCE", "SHAOWEBB" } ;
+	static const char *label[RM_START] = { "MATCH", "FIRST TO", "TEAMS", "LIST", "POINTS" } ;
+	static const Uint32 colour[RM_START] = { 0xff60ff90, 0xffffc040, 0xff40e8ff, 0xffd070ff, 0xffff60d0 } ;
+	int vs = Sys->home_mode == HOME_VERSUS ;
+	char value[16] ;
+	const char *one[1] ;
+	int i ;
+
+	for( i = vs ? 0 : RM_TEAMS ; i < RM_START ; i ++ ){
+		/* single matches have no length, normal teams no list or points */
+		ratio_text( label[i], RM_DOT( RM_PLATE_X ), RM_DOTY( ratio_row_y[i] ), 15.0f,
+			ratio_skip( i ) ? 0xff707078 : colour[i] ) ;
+	}
+	if( vs ){
+		ratio_choices( RM_MATCH, match, 2, ratio_match != 0 ) ;
+		ratio_choices( RM_FIRST, first, 3, !ratio_match ? -1 : ratio_match == 3 ? 0 : ratio_match == 5 ? 1 : 2 ) ;
+	}
+	ratio_choices( RM_TEAMS, teams, 2, ratio_set.on ) ;
+	ratio_choices( RM_LIST, list, RATIO_LIST_COUNT, ratio_set.on ? ratio_set.list : -1 ) ;
+	sprintf( value, "%d", ratio_set.budget ) ;
+	one[0] = value ;
+	ratio_choices( RM_POINTS, one, 1, ratio_set.on ? 0 : -1 ) ;
+	ratio_text( "START", RM_DOT( 0.0f ), RM_DOTY( ratio_row_y[RM_START] ), 17.0f,
+		ratio_row == RM_START ? 0xff60ff60 : 0xff309030 ) ;
+	ratio_text( "EXIT", RM_DOT( 0.0f ), RM_DOTY( ratio_row_y[RM_EXIT] ), 17.0f,
+		ratio_row == RM_EXIT ? 0xffff4040 : 0xff902828 ) ;
+}
+
+/* the page built over the cleared ring */
+static void ratio_page_set( void )
+{
+	static const VEC3 tint[8] = {	/* by the mode, as its bubble's words */
+		{ 0.25f, 0.8f, 0.3f }, { 0.1f, 0.65f, 0.75f }, { 0.2f, 0.35f, 1.0f }, { 1.0f, 1.0f, 1.0f },
+		{ 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f }, { 1.0f, 1.0f, 1.0f }, { 1.0f, 0.55f, 0.05f }
+	} ;
+	static const Uint8 bar_part[3] = { 2, 3, 6 } ;
+	PLAYER_WORK *w ;
+	int i ;
+
+	Work_chain_init( CHAIN_PIT ) ;
+	Work_chain_init( CHAIN_FRONT ) ;
+	ratio_wall = dm0c_menu_set( 5, 0, 1 ) ;
+	/* GAME OPTION's header without its title */
+	for( i = 0 ; i < 7 ; i ++ ){
+		if( i == 4 ) continue ;
+		if( !( w = headline_obj_set( 0, i ) ) ) continue ;
+		w->sub_type = 0 ;
+		if( i == bar_part[0] ) ratio_bar[0] = w ;
+		if( i == bar_part[1] ) ratio_bar[1] = w ;
+		if( i == bar_part[2] ) ratio_bar[2] = w ;
+	}
+	ratio_piece( Sys->home_mode + 8, -9.1f, 6.4f, -12.9f, 1.0f ) ;
+	ratio_row_y = Sys->home_mode == HOME_VERSUS ? ratio_vs_y : ratio_team_y ;
+	memset( ratio_mark, 0, sizeof( ratio_mark ) ) ;
+	memset( ratio_slash, 0, sizeof( ratio_slash ) ) ;
+	for( i = Sys->home_mode == HOME_VERSUS ? 0 : RM_TEAMS ; i < RM_START ; i ++ ){
+		static const Uint8 strokes[RM_START] = { 1, 2, 1, 3, 0 } ;
+		int k ;
+
+		ratio_piece( 86, RM_PLATE_X, ratio_row_y[i], -13.0f, 1.0f ) ;
+		ratio_capsule( RM_PLATE_X + 4.1f, ratio_row_y[i], ratio_wide[i] ) ;
+		if( i <= RM_LIST ) ratio_mark[i] = ratio_piece( 117, 0.0f, ratio_row_y[i], -12.99f, 1.0f ) ;
+		for( k = 0 ; k < strokes[i] ; k ++ ) ratio_slash[i][k] = ratio_piece( 108, 0.0f, ratio_row_y[i], -12.98f, 1.0f ) ;
+	}
+	for( i = RM_START ; i <= RM_EXIT ; i ++ ) ratio_capsule( -2.0f, ratio_row_y[i], 0.4f ) ;
+	ratio_glow = ratio_piece( 87, RM_PLATE_X, ratio_row_y[ratio_row], -12.98f, 1.0f ) ;
+	ratio_blink = 0 ;
+	for( i = 0 ; i < 3 ; i ++ ){
+		if( ratio_bar[i] ){
+			ratio_bar[i]->work2 = ( Sint32 )&tint[Sys->home_mode] ;
+		}
+	}
+	if( ratio_wall ) ratio_wall->work2 = ( Sint32 )&tint[Sys->home_mode] ;
+}
+
+/* what moves: the header's colour, the cursor's glow, the marks */
+static void ratio_page_move( void )
+{
+	int i ;
+
+	for( i = 0 ; i < 3 ; i ++ ){
+		PLAYER_WORK *w = ratio_bar[i] ;
+
+		if( w && w->routine_0 && w->work2 ){
+			const VEC3 *c = ( const VEC3 * )w->work2 ;
+
+			w->fade.r = c->x ; w->fade.g = c->y ; w->fade.b = c->z ;
+		}
+	}
+	ratio_blink = ( ratio_blink + 9 ) % 360 ;
+	if( ratio_glow ){
+		ratio_glow->pos.x = ratio_row < RM_START ? RM_PLATE_X : 0.0f ;
+		ratio_glow->pos.y = ratio_row_y[ratio_row] ;
+		ratio_glow->fade.trnsl = nlCos( DEG_ANG( ratio_blink ) ) * 0.5f + 0.5f ;
+	}
+	for( i = 0 ; i <= RM_LIST ; i ++ ){
+		if( ratio_mark[i] ) ratio_mark[i]->disp_flag = !ratio_skip( i ) ;
+	}
+}
+
+/* a mode with teams to choose is decided: its page first */
+static int ratio_menu_opens( void )
+{
+	int sides = 0 ;
+
+	if( Sys->home_mode != HOME_ARCADE && Sys->home_mode != HOME_VERSUS && Sys->home_mode != HOME_TRAINING
+	 && Sys->home_mode != HOME_SCORE ) return 0 ;
+	if( ( sw_work[0].on & KEY_START ) || home_menu_sw_ck( 0 ) ) sides = 1 ;
+	if( ( sw_work[1].on & KEY_START ) || home_menu_sw_ck( 1 ) ) sides |= 2 ;
+	if( !sides ) return 0 ;
+	ratio_sides = sides ;
+	ratio_set = host_ratio_rules( Sys->home_mode ) ;
+	ratio_match = host_set_to() ;
+	ratio_row = RM_START ;
+	ratio_step = RP_OUT ;
+	na_req( 2 ) ;
+	fade_set( 0xff000000, 10, FADE_OUT ) ;
+	return 1 ;
+}
+
+static void ratio_menu( void )
+{
+	Uint16 sw = menu_sw_get( 3 ) ;
+	Uint16 lever = sw & KEY_LEVER ;
+	int step = lever == KEY_LEFT ? -1 : lever == KEY_RIGHT ? 1 : 0 ;
+	int decide = ( menu_trg & KEY_START ) || home_menu_sw_ck( 0 ) || home_menu_sw_ck( 1 ) ;
+
+	if( ratio_step == RP_OUT ){
+		if( fade_cnt() ) return ;
+		ratio_page_set() ;
+		ratio_step = RP_ON ;
+		fade_set( 0xff000000, 10, FADE_IN ) ;
+		return ;
+	}
+	if( ratio_step == RP_BACK ){
+		if( fade_cnt() ) return ;
+		Work_chain_init( CHAIN_PIT ) ;
+		Work_chain_init( CHAIN_FRONT ) ;
+		home_menu_set() ;
+		dm0c_wall_paper( 0 ) ;
+		ratio_step = RP_IDLE ;
+		fade_set( 0xff000000, 10, FADE_IN ) ;
+		return ;
+	}
+	SysTransSet( ratio_menu_disp ) ;
+	ratio_page_move() ;
+	if( fade_cnt() ) return ;
+	if( lever == KEY_UP || lever == KEY_DOWN ){
+		do {
+			ratio_row = ud_select_loop( sw, ratio_row, RM_ROWS - 1 ) ;
+		} while( ratio_skip( ratio_row ) ) ;
+	} else if( step && ratio_row < RM_START ){
+		if( ratio_row == RM_MATCH ) ratio_match = ratio_match ? 0 : 3 ;
+		else if( ratio_row == RM_FIRST ){
+			static const int length[3] = { 3, 5, 10 } ;
+			int at = ratio_match == 5 ? 1 : ratio_match == 10 ? 2 : 0 ;
+
+			ratio_match = length[( at + step + 3 ) % 3] ;
+		} else if( ratio_row == RM_TEAMS ) ratio_set.on ^= 1 ;
+		else if( ratio_row == RM_LIST ) ratio_set.list = ( ratio_set.list + step + RATIO_LIST_COUNT ) % RATIO_LIST_COUNT ;
+		else {
+			ratio_set.budget += step ;
+			if( ratio_set.budget < 3 ) ratio_set.budget = 3 ;
+			if( ratio_set.budget > 15 ) ratio_set.budget = 15 ;
+		}
+		na_req( 4 ) ;
+	} else if( ( decide && ratio_row == RM_EXIT ) || ( menu_trg & KEY_HK ) ){
+		ratio_step = RP_BACK ;
+		na_req( 3 ) ;
+		fade_set( 0xff000000, 10, FADE_OUT ) ;
+	} else if( decide ){
+		ratio_step = RP_IDLE ;
+		host_ratio_set( Sys->home_mode, &ratio_set ) ;
+		if( Sys->home_mode == HOME_VERSUS ) host_set_start( ratio_match ) ;
+		/* the mode is decided as by those who chose it; the page stays while the screen fades */
+		sw_work[0].on = ( ratio_sides & 1 ) ? KEY_START : 0 ;
+		sw_work[1].on = ( ratio_sides & 2 ) ? KEY_START : 0 ;
+		home_menu_decide() ;
+	}
+}
+#endif
+
 /****************************************************************/
 /*			The cursor on the ring of modes						*/
 /****************************************************************/
@@ -134,6 +443,12 @@ void home_menu_select( void )
 		Sys->cnt_1 = 8 ;
 		Sys->cnt_0 = Sys->home_mode ;
 	} else if( Sys->r_no_2 == 1 ){
+#ifdef HOST_PORT
+		if( ratio_step != RP_IDLE ){
+			ratio_menu() ;
+			return ;
+		}
+#endif
 		if( !Sys->cnt_1 ){
 			if( menu_trg & KEY_LEFT ){
 				if( Sys->cnt_0 >= 5 ){
@@ -173,6 +488,9 @@ void home_menu_select( void )
 			}
 			if( Sys->cnt_0 == 1 && home_menu_2p_ck() ) Sys->cnt_0 = 0 ;
 			Sys->home_mode = Sys->cnt_0 ;
+#ifdef HOST_PORT
+			if( ratio_menu_opens() ) return ;
+#endif
 			home_menu_decide() ;
 		} else {
 			if( -- Sys->cnt_1 < 0 ) Sys->cnt_1 = 0 ;

@@ -809,6 +809,7 @@ static void ratio_disp( void )
 	int side, i ;
 	Float x, y ;
 
+	if( Sys->home_mode == HOME_VERSUS ) host_set_score_disp() ;
 	if( !r.on ) return ;
 	scr_matrix_set() ;
 	for( side = 0 ; side < 2 ; side ++ ){

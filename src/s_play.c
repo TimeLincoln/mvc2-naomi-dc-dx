@@ -47,6 +47,10 @@ static void play_end( void ) ;
 static void team_no_init( int side ) ;
 static void team_no_set( int flag ) ;
 void game_reset( void ) ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+#include "../ports/port/include/ratio_game.h"
+extern void game_set_over( void ) ;	/* game.c */
+#endif
 static void work_kill( Uint8 type, Uint8 no, int list ) ;
 void demo_pl_set( void ) ;
 static void demo_start( void ) ;
@@ -481,6 +485,16 @@ static void play_end( void )
 		}
 		break ;
 	case 1 :
+#ifdef HOST_PORT
+		/* a set's last match leaves for the mode menu; a draw counts for neither side */
+		if( host_set_win( vs_sys_work.winner_id ) ){
+			sound_all_off() ;
+			se_all_off() ;
+			Vib_stop() ;
+			game_set_over() ;
+			return ;
+		}
+#endif
 	case 2 :
 		game_reset() ;
 		break ;
