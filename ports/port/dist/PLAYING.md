@@ -65,6 +65,14 @@ Controllers: the first one plugged in is player 1, the second is player 2.
 | Start                  | start              |
 | Back                   | coin               |
 
+## Cheats, overlays and filters
+
+On F1's **SETTINGS** page, CHEATS keeps each side's vitality or hyper gauge full, and the clock at 99; they are off in
+netplay. On the **DISPLAY** page, RETRO FILTERS has 2xSaI, xBR, scanlines, a phosphor mask and a curved screen, and
+OVERLAY has HITBOXES, FRAME DATA and SHOW INPUTS. FRAME DATA counts STARTUP, ACTIVE and RECOVERY as the
+animation's own frame durations (sf4remix.com/mvc2); SuperCombo's tables are mostly one more in each. In `mvc2.cfg`: `cheat_vitality_p1` (`_p2`), `cheat_gauge_p1` (`_p2`), `cheat_time`,
+`hitboxes`, `framedata` and `inputs`, each `on` or `off`.
+
 ## Settings
 
 F1 changes the picture while you play. `mvc2.cfg` next to the executable keeps every setting, with notes on each.

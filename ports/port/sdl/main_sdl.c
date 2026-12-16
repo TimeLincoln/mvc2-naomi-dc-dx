@@ -30,6 +30,7 @@
 #include "menu_sdl.h"
 #include "menu_font.h"
 #include "menu_look.h"
+#include "post_filter.h"
 #include "update_check.h"
 #include "test_mode.h"
 #include "hunt.h"
@@ -637,6 +638,73 @@ static int scaling;     /* 0 aspect, 1 integer, 2 stretch */
 static int scale_given; /* by mvc2.cfg or F10, else set_scaling's choice */
 static void set_scaling(void);
 
+/* the retro filters (post_filter.c), from mvc2.cfg: filter (off, sharp, 2xsai or xbr), scanlines, mask and curve (0 to 100
+   each); a name or number it doesn't know is off. The menu sets them in mvc2.cfg and has them read again here */
+#if defined(MVC2_SDL3) && SDL_VERSION_ATLEAST(3, 4, 0)
+/* pixel-art scaling keeps one-pixel scanlines and mask stripes crisp when the window isn't a whole multiple of the frame */
+#define FILTER_SMOOTH(scaler) ((void)(scaler), SDL_SCALEMODE_PIXELART)
+#else
+#define FILTER_SMOOTH(scaler) SDL_SCALEMODE_LINEAR
+#endif
+static PF_SETTINGS pf_now;
+static uint32_t* pf_out;        /* the filtered frame */
+static SDL_Texture* pf_tex;     /* shown in place of the frame's own */
+static const char* const filter_names[PF_SCALERS] = { "off", "sharp", "2xsai", "xbr" };
+
+static int pf_percent(const char* key) {
+    const char* v = config_get(key);
+    int n = v != NULL ? atoi(v) : 0;
+    return n < 0 ? 0 : n > 100 ? 100 : n;
+}
+
+void filter_load(void) {
+    const char* f = config_get("filter");
+    int i;
+    memset(&pf_now, 0, sizeof pf_now);
+    for (i = 0; i < PF_SCALERS && f != NULL; i++) {
+        if (strcmp(f, filter_names[i]) == 0) {
+            pf_now.scaler = i;
+        }
+    }
+    pf_now.scanlines = pf_percent("scanlines");
+    pf_now.size = config_get("scanline_size") != NULL ? atoi(config_get("scanline_size")) : 2;
+    pf_now.size = pf_now.size < 1 ? 1 : pf_now.size > 3 ? 3 : pf_now.size;
+    pf_now.mask = pf_percent("mask");
+    pf_now.curve = pf_percent("curve");
+    if (pf_active(&pf_now) || pf_now.scaler != PF_SCALER_OFF) {
+        host_log("filter: %s, scanlines %d%%, mask %d%%, curve %d%%", filter_names[pf_now.scaler], pf_now.scanlines, pf_now.mask,
+                 pf_now.curve);
+    }
+}
+
+const PF_SETTINGS* filter_get(void) {
+    return &pf_now;
+}
+
+/* the frame through the filters: read from the renderer (the GPU's and OpenGL's are in their own memory), made 2 by 2 as
+   large, and shown as a texture of its own */
+static SDL_Texture* filter_frame(SDL_Texture* t) {
+    const size_t n = (size_t)PF_WIDTH * PF_SCALE * PF_HEIGHT * PF_SCALE;
+    if (pf_out == NULL) {
+        pf_out = malloc(n * sizeof *pf_out);
+    }
+    if (pf_tex == NULL && pf_out != NULL) {
+        pf_tex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STREAMING, PF_WIDTH * PF_SCALE,
+                                   PF_HEIGHT * PF_SCALE);
+        if (pf_tex != NULL) {
+            SDL_SetTextureBlendMode(pf_tex, SDL_BLENDMODE_NONE);
+        }
+    }
+    if (pf_out == NULL || pf_tex == NULL) {
+        return t;
+    }
+    read_frame();
+    pf_apply(&pf_now, frame, pf_out);
+    SDL_UpdateTexture(pf_tex, NULL, pf_out, PF_WIDTH * PF_SCALE * 4);
+    SDL_SetTextureScaleMode(pf_tex, FILTER_SMOOTH(pf_now.scaler));
+    return pf_tex;
+}
+
 #ifdef MVC2_SDL3
 static SDL_GPUTexture* gpu_wrapped;     /* gpu_screen's */
 static int gpu_wrapped_w, gpu_wrapped_h;
@@ -645,6 +713,27 @@ static int gpu_one_to_one;  /* the frame shown pixel for pixel, in the middle of
 /* the GPU's picture settings from mvc2.cfg: resolution (auto or 1 to 12, 4.2 say), aa (1 to 4), sprites, hud */
 static float view_res;
 static int view_aa = 1, view_sprites = RD_SPRITES_SHARP, view_hud = RD_HUD_ARCADE, view_grid;
+/* the filters the GPU makes itself (rd_gpu_retro): scanlines, the mask and the bulge at any size of frame, the scalers
+   from the game's own 640 by 480 */
+static int retro_gpu(void) {
+    return (gpu != NULL && rd_gpu_retro_ok()) || (glr && gl_retro_ok());
+}
+
+/* the filters made on the CPU work on the game's own 640 by 480 frame, read back from the renderer: so while one is on the
+   renderer draws at that size, 1x with no aa, and not at the window's (a read of that and its average down is what was
+   slow). The GPU's scalers need that frame too, its other filters none */
+static int drawn_small(void) {
+    return pf_active(&pf_now) && (!retro_gpu() || pf_now.scaler == PF_SCALER_2XSAI || pf_now.scaler == PF_SCALER_XBR);
+}
+
+static float drawn_res(void) {
+    return drawn_small() ? 1.0f : view_res;
+}
+
+static int drawn_aa(void) {
+    return drawn_small() ? 1 : view_aa;
+}
+
 static const char* const sprite_names[] = { "arcade", "sharp", "pixel", "smooth", "texel" };
 static const char* const hud_names[] = { "sharp", "smooth", "arcade" };
 
@@ -688,8 +777,8 @@ static void view_size(int* w, int* h) {
 /* rd_gpu_view's resolution and aa, and the size the frame is shown at (w by h); 1 when shown pixel for pixel */
 static int view_args(float* res, int* aa, int* w, int* h) {
     view_size(w, h);
-    *res = view_res, *aa = view_aa;
-    if (view_sprites == RD_SPRITES_TEXEL && scaling == 1) {
+    *res = drawn_res(), *aa = drawn_aa();
+    if (view_sprites == RD_SPRITES_TEXEL && scaling == 1 && !drawn_small()) {
         /* texel sprites in whole pixels: 2688 by 2016 when it fits, 7 by 9 to a character's pixel, else the largest
            whole multiple of 640 by 480; each shown pixel for pixel */
         int ow, oh, fw, fh;
@@ -709,17 +798,37 @@ static int view_args(float* res, int* aa, int* w, int* h) {
 }
 
 /* the OpenGL renderer's: resolution times the game's 640 by 480, or (auto) enough for h; no aa */
-static void gl_size(int h, int* fw, int* fh) {
-    float k = view_res > 0 ? view_res : h <= 0 ? 1 : (float)((h + RD_HEIGHT - 1) / RD_HEIGHT);
+static void gl_size_for(float res, int h, int* fw, int* fh) {
+    float k = res > 0 ? res : h <= 0 ? 1 : (float)((h + RD_HEIGHT - 1) / RD_HEIGHT);
     k = k < 1 ? 1 : k > RD_GPU_MAX_SCALE ? RD_GPU_MAX_SCALE : k;
     *fh = 3 * (int)(RD_HEIGHT * k / 3 + 0.5f), *fw = *fh / 3 * 4;
+}
+
+static void gl_size(int h, int* fw, int* fh) {
+    gl_size_for(drawn_res(), h, fw, fh);
+}
+
+/* the picture the GPU's filters make: the size the renderer would draw at (the resolution's), 1280 by 960 at least, as the
+   CPU's */
+static void retro_size(int h, int* fw, int* fh) {
+    if (glr) {
+        gl_size_for(view_res, h, fw, fh);
+    } else {
+        rd_gpu_view_size(view_res, view_aa, h, view_sprites, fw, fh);
+    }
+    *fh = *fh < PF_HEIGHT * PF_SCALE ? PF_HEIGHT * PF_SCALE : *fh;
+    *fw = *fh / 3 * 4;
 }
 
 void view_drawn(int* fw, int* fh) {
     float res;
     int aa, w, h;
+    view_size(&w, &h);
+    if (pf_active(&pf_now) && retro_gpu()) {
+        retro_size(h, fw, fh);
+        return;
+    }
     if (glr) {
-        view_size(&w, &h);
         gl_size(h, fw, fh);
         return;
     }
@@ -741,6 +850,67 @@ static SDL_Texture* gl_picture(void) {
     return t;
 }
 
+static int gpu_retro_shown;     /* the last frame came out of the GPU's filters (the GPU renderer's or OpenGL's) */
+
+/* the filters asked of the GPU for a picture h tall in the window: none when they are off or it can't */
+static void retro_ask(RD_RETRO* r, int h) {
+    memset(r, 0, sizeof *r);
+    if (pf_active(&pf_now) && retro_gpu()) {
+        r->on = 1, r->scaler = pf_now.scaler, r->scanlines = pf_now.scanlines, r->size = pf_now.size;
+        r->mask = pf_now.mask, r->curve = pf_now.curve;
+        retro_size(h, &r->w, &r->h);
+    }
+}
+static int gpu_retro_modes;     /* its texture has the filters' scale mode: nearest again when they are off */
+
+/* MVC2_FILTER_CHECK=n: every nth frame, the GPU's filtered picture against the CPU's of the same frame (at 1280 by 960,
+   where they are the same picture), in the log: the pixels that differ and the largest step in a channel */
+static void filter_check(void) {
+    static uint32_t *gpu_px, *cpu_px, *src_px;
+    static int every = -1;
+    int w, h, i, c, diff = 0, worst = 0;
+    if (every < 0) {
+        every = getenv("MVC2_FILTER_CHECK") != NULL ? atoi(getenv("MVC2_FILTER_CHECK")) : 0;
+    }
+    if (every <= 0 || presented % (unsigned)every != 0) {
+        return;
+    }
+    if (glr) {
+        gl_retro_size(&w, &h);
+    } else {
+        rd_gpu_frame_size(&w, &h);
+    }
+    if (w != PF_WIDTH * PF_SCALE || h != PF_HEIGHT * PF_SCALE) {
+        host_log("filter check: the picture is %d by %d: only 1280 by 960 is compared", w, h);
+        return;
+    }
+    if (gpu_px == NULL) {
+        gpu_px = malloc((size_t)w * h * 4), cpu_px = malloc((size_t)w * h * 4), src_px = malloc((size_t)PF_WIDTH * PF_HEIGHT * 4);
+    }
+    if (gpu_px == NULL || cpu_px == NULL || src_px == NULL) {
+        return;
+    }
+    if (glr) {
+        gl_read(renderer, src_px);
+        if (!gl_retro_read(renderer, gpu_px)) {
+            return;
+        }
+    } else if (!rd_gpu_read_view(gpu_px) || !rd_gpu_read(src_px)) {
+        return;
+    }
+    pf_apply(&pf_now, src_px, cpu_px);
+    for (i = 0; i < w * h; i++) {
+        int d = 0;
+        for (c = 0; c < 24; c += 8) {
+            int e = (int)(gpu_px[i] >> c & 255) - (int)(cpu_px[i] >> c & 255);
+            d = (e < 0 ? -e : e) > d ? (e < 0 ? -e : e) : d;
+        }
+        diff += d > 0, worst = d > worst ? d : worst;
+    }
+    host_log("filter check: frame %u, the GPU's picture and the CPU's differ in %d of %d pixels, by %d at most", presented, diff,
+             w * h, worst);
+}
+
 static SDL_Texture* gpu_frame(void) {
     SDL_GPUCommandBuffer* cmd = SDL_AcquireGPUCommandBuffer(gpu);
     SDL_GPUTexture* t;
@@ -750,11 +920,18 @@ static SDL_Texture* gpu_frame(void) {
         return gpu_screen;
     }
     gpu_one_to_one = view_args(&res, &aa, &w, &h);
+    {
+        RD_RETRO retro;
+        retro_ask(&retro, h);
+        rd_gpu_retro(&retro);
+        gpu_one_to_one = gpu_one_to_one && !retro.on;
+    }
     rd_gpu_view(res, aa, w, h, view_sprites);
     rd_gpu_hud(view_hud);
     rd_gpu_texel_grid(view_grid);
     t = rd_gpu_end_frame(cmd);
     rd_gpu_submit(cmd);
+    gpu_retro_shown = rd_gpu_retro_shown();
     rd_gpu_frame_size(&w, &h);
     if (gpu_screen != NULL && (t != gpu_wrapped || w != gpu_wrapped_w || h != gpu_wrapped_h)) {
         SDL_DestroyTexture(gpu_screen);
@@ -923,11 +1100,24 @@ void host_present(void) {
     Uint64 start = SDL_GetPerformanceCounter();
     diag_at(DIAG_PRESENT);
 #ifdef MVC2_SDL3
+    gpu_retro_shown = 0;
     if (gpu) {
         t = gpu_frame();
         frame_read = 0;
     } else if (glr) {
         t = gl_picture();
+        if (t != screen && pf_active(&pf_now) && retro_gpu()) {
+            RD_RETRO retro;
+            SDL_Texture* made;
+            int vw, vh;
+            view_size(&vw, &vh);
+            retro_ask(&retro, vh);
+            made = gl_retro(renderer, &retro);
+            if (made != NULL) {
+                t = made;
+                gpu_retro_shown = 1;
+            }
+        }
         frame_read = 0;
     } else
 #endif
@@ -940,6 +1130,24 @@ void host_present(void) {
     if (!gpu && !glr) {
         SDL_UpdateTexture(screen, NULL, frame, RD_WIDTH * 4);
     }
+#ifndef MVC2_SDL3
+    if (pf_active(&pf_now)) {
+        t = filter_frame(t);
+    }
+#else
+    if (gpu_retro_shown) {
+        SDL_SetTextureScaleMode(t, FILTER_SMOOTH(pf_now.scaler));
+        gpu_retro_modes = 1;
+        filter_check();
+    } else if (pf_active(&pf_now)) {
+        t = filter_frame(t);
+    } else if (gpu_retro_modes && t == gpu_screen && gpu_screen != NULL) {
+        SDL_SetTextureScaleMode(t, SDL_SCALEMODE_NEAREST);
+        gpu_retro_modes = 0;
+    } else if (pf_sharp_only(&pf_now)) {
+        SDL_SetTextureScaleMode(t, FILTER_SMOOTH(PF_SCALER_SHARP));
+    }
+#endif
     if (getenv("MVC2_FRAMELOG")) {
         uint32_t h = 2166136261u;
         int i;
@@ -1742,6 +1950,7 @@ int main(int argc, char** argv) {
     }
     rd_quality(config_get("render"));   /* MVC2_RDQUALITY overrides it */
     pace_init();
+    filter_load();
 #ifdef MVC2_SDL3
     view_settings();
 #endif
@@ -1914,6 +2123,7 @@ int main(int argc, char** argv) {
 #ifdef MVC2_NETPLAY
         if (net_on()) {
             int shown;
+            host_cheats = 0;    /* never in a session: one side's cheats would part the two */
             diag_at(DIAG_NETPLAY);
             if (net_fixed) {
                 double s = net_step();

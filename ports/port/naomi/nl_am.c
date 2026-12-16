@@ -283,6 +283,9 @@ void host_clock(struct tm* out) {
 }
 
 int host_unlock;
+int host_cheats, host_hitboxes, host_framedata, host_inputs;    /* F1's (sys/overlay.c) */
+const uint32_t* host_icons[14];
+void (*host_text_fn)(uint32_t* buf, int w, int h, int x, int y, const char* s, uint32_t color, int scale);
 
 void nlaGetRTC(NLA_RTC_DATE* date) {
     struct tm now, *tm = &now;

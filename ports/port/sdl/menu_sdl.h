@@ -26,6 +26,9 @@ enum { FULL_OFF, FULL_DESKTOP, FULL_EXCLUSIVE };
 int fullscreen_kind(void);                  /* FULL_OFF, _DESKTOP or _EXCLUSIVE */
 void fullscreen_set(int kind);              /* exclusive where it can be (not on Wayland), else the desktop's */
 void pacing_changed(void);                  /* mvc2.cfg's rate, vsync and vrr, at once */
+#include "post_filter.h"
+void filter_load(void);                     /* the retro filters from mvc2.cfg (main_sdl.c) */
+const PF_SETTINGS* filter_get(void);        /* what they are now */
 int vsync_now(void);                        /* vsync as it is: 1 on, 0 off, -1 not set */
 int vrr_now(void);                          /* the pacing's VRR: 1 on, 0 off (locked), -1 not known or not used */
 void menu_draw(uint32_t* frame, int w, int h);

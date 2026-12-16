@@ -149,6 +149,17 @@ extern uint32_t host_frame_us;      /* netplay: each frame's length for the game
 extern long long host_shared_clock;
 extern int host_saves_off;     /* netplay: no save read or written; both sides start from the game's defaults */
 extern int host_unlock;             /* unlock = all */
+enum { HOST_CHEAT_VITAL_P1 = 1, HOST_CHEAT_VITAL_P2 = 2, HOST_CHEAT_GAUGE_P1 = 4, HOST_CHEAT_GAUGE_P2 = 8, HOST_CHEAT_TIME = 16 };
+extern int host_cheats;             /* HOST_CHEAT_*: each side's vital and gauge kept full, and the clock (sys/overlay.c) */
+extern int host_hitboxes;           /* the hit and body boxes drawn over the fight; these three only draw */
+extern int host_framedata;          /* each point's last move's frames and advantage */
+extern int host_inputs;             /* each side's input history */
+extern void (*host_text_fn)(uint32_t* buf, int w, int h, int x, int y, const char* s, uint32_t color, int scale);
+#define HOST_ICON 18                /* a glyph's side, in the game's dots */
+extern const uint32_t* host_icons[14];  /* ARGB: 0 to 7 the stick from up, clockwise; 8 to 10 the punches, 11 to 13 the kicks; NULL: none */
+void host_cheat_apply(void);
+void host_overlay_tick(void);
+void host_overlay_draw(void);
 extern int host_freeplay;           /* freeplay = on */
 extern int host_country;            /* region: the arcade board's NLA_COUNTRY */
 void* host_user_eeprom(void);       /* the game's settings, as the EEPROM keeps them (nl_am.c), or NULL */

@@ -200,6 +200,7 @@ if(WIN32 OR CMAKE_SYSTEM_PROCESSOR MATCHES "x86|i686|AMD64|i386")
     list(TRANSFORM ARC_SOURCES REPLACE "^${GAME}/src/set05_05\.c$" "${PORT}/game/set05_05_host.c")
 endif()
 list(APPEND ARC_SOURCES ${PORT}/game/shl23_00_host.c ${PORT}/game/at02_scene_host.c ${PORT}/game/pl_char_host.c)
+list(APPEND ARC_SOURCES ${PORT}/sys/overlay.c)     # F1's cheats and overlays, on each program's own works
 # the fight's state for the OSC output and netplay's auto delay (its fights' set-ups), read by each program with its
 # own headers
 if(MVC2_OSC OR MVC2_NETPLAY)
@@ -394,7 +395,7 @@ else()
     else()
     set(FRONT_SOURCES ${PORT}/sdl/main_sdl.c ${PORT}/sdl/hunt.c ${PORT}/sdl/start.c ${PORT}/sdl/input_sdl.c ${PORT}/sdl/menu_sdl.c
         ${PORT}/sdl/sdl_audio.c ${PORT}/sdl/sdl_save.c ${PORT}/sdl/test_mode.c ${PORT}/sdl/menu_font.c ${PORT}/sdl/menu_look.c
-        ${PORT}/sdl/diag.c ${PORT}/sdl/update_check.c ${PORT}/sdl/update_install.c)
+        ${PORT}/sdl/diag.c ${PORT}/sdl/update_check.c ${PORT}/sdl/update_install.c ${PORT}/sdl/post_filter.c)
     # the update check knows the build's version (a release's 0.9.8; dev, or a commit's, checks nothing)
     if(DEFINED MVC2_VERSION)
         set_property(SOURCE ${PORT}/sdl/update_check.c APPEND PROPERTY COMPILE_DEFINITIONS MVC2_VERSION_STR="${MVC2_VERSION}")
@@ -1008,6 +1009,7 @@ elseif(NOT NINTENDO_3DS AND NOT PSP)
 endif()
 if(NOT NINTENDO_3DS AND NOT PSP)
     install(FILES ${PORT}/dist/PLAYING.md DESTINATION .)
+    install(DIRECTORY ${PORT}/dist/glyphs DESTINATION .)    # SHOW INPUTS' (GPL-3.0, its LICENSE with it)
     if(MVC2_NETPLAY)
         install(FILES ${GEKKO}/LICENSE DESTINATION licenses RENAME GekkoNet.txt)
         install(FILES ${GEKKO}/thirdparty/zpp/LICENSE DESTINATION licenses RENAME zpp_bits.txt)

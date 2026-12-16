@@ -396,8 +396,14 @@ again:
 		side_flag_clr() ;
 		vs_sys_w->slow_step = ( vs_sys_w->slow_step + 1 ) & 15 ;
 		all_work_move() ;
+#ifdef HOST_PORT
+		host_cheat_apply() ;	/* before the hits */
+#endif
 		hit_ck0() ;
 		vs_sys_move() ;
+#ifdef HOST_PORT
+		host_overlay_tick() ;
+#endif
 		flash_move() ;
 		if( vs_sys_w->speed_rate && !vs_sys_w->speed_cnt ){
 			vs_sys_w->speed_cnt = vs_sys_w->speed_rate ;

@@ -458,6 +458,9 @@ void game_disp( void )
 		front_disp() ;
 	}
 	if( Sys->cpu_level_max == 1 ) spr_mark_disp() ;
+#ifdef HOST_PORT
+	host_overlay_draw() ;
+#endif
 }
 
 /*==============================================================*/

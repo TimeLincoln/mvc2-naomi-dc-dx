@@ -15,6 +15,7 @@
 #else
 #include "sdl_front.h"
 #include "menu_sdl.h"
+#include "menu_font.h"
 #endif
 
 #include "naomi_host.h"
@@ -566,6 +567,53 @@ const char* game_title(void) {
     return mode == DC ? "Marvel vs. Capcom 2 (Dreamcast)" : "Marvel vs. Capcom 2 (Arcade)";
 }
 
+/* the input history's glyphs, PNGs in glyphs/ beside the program, made HOST_ICON square; one that is missing leaves
+   the overlay to draw its own */
+#if defined(MVC2_SDL3) && SDL_VERSION_ATLEAST(3, 4, 0)
+static void glyphs_load(void) {
+    static const char* const names[14] = { "up", "up-right", "right", "down-right", "down", "down-left", "left", "up-left",
+                                           "1", "2", "3", "5", "6", "7" };
+    static uint32_t pixels[14][HOST_ICON * HOST_ICON];
+    int id, x, y, sx, sy;
+    for (id = 0; id < 14; id++) {
+        char file[64];
+        SDL_Surface *png, *argb;
+        if (host_icons[id] != NULL) {
+            continue;
+        }
+        snprintf(file, sizeof file, "glyphs/%s.png", names[id]);
+        png = SDL_LoadPNG(host_save_path(file));
+        argb = png != NULL ? SDL_ConvertSurface(png, SDL_PIXELFORMAT_ARGB8888) : NULL;
+        SDL_DestroySurface(png);
+        if (argb == NULL) {
+            continue;
+        }
+        /* each output pixel the average of the block of the picture under it, weighted by its alpha */
+        for (y = 0; y < HOST_ICON; y++) {
+            for (x = 0; x < HOST_ICON; x++) {
+                int x0 = x * argb->w / HOST_ICON, x1 = (x + 1) * argb->w / HOST_ICON;
+                int y0 = y * argb->h / HOST_ICON, y1 = (y + 1) * argb->h / HOST_ICON;
+                unsigned long r = 0, g = 0, b = 0, a = 0, n = 0;
+                for (sy = y0; sy < y1 || sy == y0; sy++) {
+                    for (sx = x0; sx < x1 || sx == x0; sx++) {
+                        const uint32_t p = *(const uint32_t*)((const uint8_t*)argb->pixels + (size_t)sy * argb->pitch + (size_t)sx * 4);
+                        unsigned pa = p >> 24;
+                        r += (p >> 16 & 255) * pa, g += (p >> 8 & 255) * pa, b += (p & 255) * pa, a += pa, n++;
+                    }
+                }
+                pixels[id][y * HOST_ICON + x] = a == 0 ? 0 : (uint32_t)(a / n) << 24 | (uint32_t)(r / a) << 16 |
+                                                             (uint32_t)(g / a) << 8 | (uint32_t)(b / a);
+            }
+        }
+        SDL_DestroySurface(argb);
+        host_icons[id] = pixels[id];
+    }
+}
+#else
+static void glyphs_load(void) {
+}
+#endif
+
 int start_game(void) {
     const char* unlock = getenv("MVC2_UNLOCK");
 #ifdef MVC2_NETPLAY
@@ -601,6 +649,36 @@ int start_game(void) {
 #ifdef MVC2_NETPLAY
     net_settings(&host_unlock, &host_freeplay, &host_country);
 #endif
+    /* F1's cheats and overlays, from mvc2.cfg (none in a test run unless MVC2_CHEATS, MVC2_HITBOXES, MVC2_FRAMEDATA or
+       MVC2_INPUTS says); no cheats in netplay */
+    {
+        static const char* const keys[5] = { "cheat_vitality_p1", "cheat_vitality_p2", "cheat_gauge_p1", "cheat_gauge_p2",
+                                             "cheat_time" };
+        static const struct {
+            const char *env, *key;
+            int* flag;
+        } overlays[3] = { { "MVC2_HITBOXES", "hitboxes", &host_hitboxes },
+                          { "MVC2_FRAMEDATA", "framedata", &host_framedata },
+                          { "MVC2_INPUTS", "inputs", &host_inputs } };
+        int i, test = getenv("MVC2_FRAMES") != NULL;
+        host_text_fn = menu_text;
+        glyphs_load();
+        host_cheats = getenv("MVC2_CHEATS") != NULL ? atoi(getenv("MVC2_CHEATS")) : 0;
+        for (i = 0; i < 5 && !test; i++) {
+            const char* v = config_get(keys[i]);
+            host_cheats |= v != NULL && strcmp(v, "on") == 0 ? 1 << i : 0;
+        }
+        for (i = 0; i < 3; i++) {
+            const char* v = getenv(overlays[i].env);
+            const char* c = test ? NULL : config_get(overlays[i].key);
+            *overlays[i].flag = v != NULL ? atoi(v) != 0 : c != NULL && strcmp(c, "on") == 0;
+        }
+#ifdef MVC2_NETPLAY
+        if (net_play()) {
+            host_cheats = 0;
+        }
+#endif
+    }
 #ifdef MVC2_ARCADE
     if (mode == ARCADE) {
         int started;

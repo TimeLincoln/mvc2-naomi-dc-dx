@@ -1,0 +1,447 @@
+/*
+ * overlay.c  F1's cheats and overlays (hit boxes, frame data, input history), over MvC2's own fight
+ *
+ * Built with the game's sources: it reads the fighters' works as the game holds them. The overlays only draw; the
+ * cheats write the point's and partners' vital, the sides' gauges and the clock, and are off in netplay.
+ */
+#include "player.h"
+#include "work.h"
+#include "vs_sys.h"
+#include "key.h"
+#include "naomi_host.h"
+#include <stdio.h>
+
+#define PLAYERS 6
+
+/* ---- drawing ---- */
+
+/* a filled quad from (x0, y0) to (x1, y1), in colour col */
+static void fill(Float x0, Float y0, Float x1, Float y1, Uint32 col) {
+    NLVERTEX00 v[4];
+    int i;
+    v[0].x = x0, v[0].y = y0;
+    v[1].x = x0, v[1].y = y1;
+    v[2].x = x1, v[2].y = y0;
+    v[3].x = x1, v[3].y = y1;
+    for (i = 0; i < 4; i++) {
+        v[i].z = 0.1f;
+        v[i].col = col;
+    }
+    nlDispStripTrnsl(4, v);
+}
+
+/* s in the menu's font, its top left at (x, y), each dot size pixels: a quad a run of lit dots */
+static void words(int x, int y, const char* s, Uint32 col, int size) {
+    static uint32_t dots[8][192];
+    int w, i, j, k;
+    for (w = 0; s[w / 6] != 0; w += 6) {
+    }
+    if (host_text_fn == 0 || w <= 0) {
+        return;
+    }
+    w = w > 192 ? 192 : w;
+    for (i = 0; i < 8 * 192; i++) {
+        dots[0][i] = 0;
+    }
+    host_text_fn(&dots[0][0], 192, 8, 0, 0, s, 0xFFFFFFFFu, 1);
+    for (j = 0; j < 8; j++) {
+        for (i = 0; i < w; i = k + 1) {
+            for (k = i; k < w && dots[j][k] != 0; k++) {
+            }
+            if (k > i) {
+                fill((Float)(x + i * size), (Float)(y + j * size), (Float)(x + k * size), (Float)(y + (j + 1) * size), col);
+            }
+        }
+    }
+}
+
+/* ---- the hit boxes ---- */
+
+/* box b of w's (as hit.c's box_ck places it), in screen pixels */
+static void box_draw(PLAYER_WORK* w, const HIT_BOX* b, int facing, int push, Uint32 body, Uint32 line) {
+    Float x, y, hw, hh, ax, ay, bx, by, x0, x1, y0, y1, z;
+    x = b->x * w->scale.x * 1.6666666f;
+    x = (facing ? -x : x) + w->pos.x;
+    y = b->y * w->scale.y * 2.142857f;
+    y = push ? w->pos.y + y : w->pos.y - y;     /* push_ck measures its box up, box_ck the others down */
+    hw = b->w * w->scale.x * 1.6666666f;
+    hh = b->h * w->scale.y * 2.142857f;
+    if (hw <= 0.0f || hh <= 0.0f) {
+        return;
+    }
+    z = vs_sys_work.team_w[0][0]->pos.z;        /* the fight's plane: an effect's own depth is only its drawing's */
+    nlScreenPoint(x - hw, y - hh, z, &ax, &ay, &hw);
+    nlScreenPoint(x + hw, y + hh, z, &bx, &by, &hh);
+    x0 = ax < bx ? ax : bx, x1 = ax < bx ? bx : ax;
+    y0 = ay < by ? ay : by, y1 = ay < by ? by : ay;
+    fill(x0, y0, x1, y1, body);
+    fill(x0, y0, x1, y0 + 2.0f, line);
+    fill(x0, y1 - 2.0f, x1, y1, line);
+    fill(x0, y0, x0 + 2.0f, y1, line);
+    fill(x1 - 2.0f, y0, x1, y1, line);
+}
+
+static void work_boxes(PLAYER_WORK* w, int player) {
+    FRAME_BOX* f = w->frame_box;
+    Uint16 hurt[4];
+    int i, no;
+    if (!w->be_flag || f == NULL || w->hit_box_tbl == NULL) {
+        return;
+    }
+    if (player) {
+        box_draw(w, w->hit_box_tbl + w->pl_stance + PUSH_BOX, w->pl_dir, 1, 0x20E0E000, 0xC0E0E000);
+    }
+    if (w->dm_flag) {
+        hurt[0] = (Uint16)f->body_box0, hurt[1] = (Uint16)f->body_box1, hurt[2] = (Uint16)f->body_box2, hurt[3] = f->body_box3;
+        for (i = 0; i < 4; i++) {
+            if ((no = hurt[i] & BOX_MASK) != 0) {
+                box_draw(w, w->hit_box_tbl + no, w->disp_dir, 0, 0x3030E060, 0xC030E060);
+            }
+        }
+    }
+    if (w->atck_flag) {
+        if ((no = f->atck_box & BOX_MASK) != 0) {
+            box_draw(w, w->hit_box_tbl + no, w->disp_dir, 0, 0x50FF3030, 0xFFFF3030);
+        }
+        if (f->atck_box2 > 0) {
+            box_draw(w, w->hit_box_tbl + (f->atck_box2 & BOX_MASK), w->disp_dir, 0, 0x50FF3030, 0xFFFF3030);
+        }
+    }
+}
+
+static void boxes_draw(void) {
+    int i, side;
+    scr_matrix_set();
+    nlMakeModelViewProjectMatrix(640.0f, 480.0f);
+    /* the boxes are placed by the fight's camera, then drawn flat */
+    {
+        static PLAYER_WORK* list[PLAYERS + 2 * HIT_W_MAX];
+        int n = 0;
+        for (i = 0; i < PLAYERS; i++) {
+            list[n++] = &pl_work[i];
+        }
+        for (side = 0; side < 2; side++) {
+            for (i = 0; i < hit_work_old[side]; i++) {
+                if (hit_work_w[side][i]->chain_no != 0) {
+                    list[n++] = hit_work_w[side][i];
+                }
+            }
+        }
+        for (i = 0; i < n; i++) {
+            work_boxes(list[i], i < PLAYERS);
+        }
+    }
+}
+
+/* ---- the frame data ---- */
+
+typedef struct {
+    int startup, active, recovery, total;
+} MOVE;
+
+typedef struct {
+    int busy, startup, active, recovery, gap;
+    int pend, att_free, def_free, def_out, guarded, pend_t, hit_prev;
+    int has_last, adv_ok, adv;
+    int state;
+    MOVE last;
+} FRAMES;
+
+#define BAR 74
+enum { F_IDLE, F_MOVE, F_STARTUP, F_ACTIVE, F_RECOVERY, F_STUN, F_BLOCK };
+static FRAMES frames[2];
+static Uint8 bar[2][BAR];
+static int fclock, quiet;
+
+/* standing, walking, crouching or turning: free to act */
+static int is_free(const PLAYER_WORK* w) {
+    return w->routine_0 == PL_FIGHT && w->routine_1 == PL_NORM &&
+           (w->act_st == N_STAND || w->act_st == N_WALK || w->act_st == N_CROUCH || w->act_st == N_CROUCHING ||
+            w->act_st == N_STAND_UP || w->act_st == N_TURN || w->act_st == N_CROUCH_TURN);
+}
+
+/* the frame carries an attack */
+static int is_live(const PLAYER_WORK* w) {
+    return w->frame_box != NULL && ((w->frame_box->atck_box & BOX_MASK) != 0 || w->frame_box->atck_box2 > 0);
+}
+
+static int is_attacking(const PLAYER_WORK* w) {
+    return w->routine_0 == PL_FIGHT && w->routine_1 == PL_NORM &&
+           (w->act_st == N_NML_ATCK || w->act_st == N_SPECIAL || w->act_st == N_SUPER || w->act_st == N_CMD_ATCK ||
+            is_live(w));
+}
+
+static void frames_tick(void) {
+    int s, k;
+    if (vs_sys_work.game_stop) {
+        return;         /* a hyper combo's flash isn't counted */
+    }
+    if (vs_sys_work.team_w[0][0]->hit_stop && vs_sys_work.team_w[1][0]->hit_stop) {
+        return;         /* a hit's stop holds both */
+    }
+    fclock++;
+    for (s = 0; s < 2; s++) {
+        PLAYER_WORK *w = vs_sys_work.team_w[s][0], *v = vs_sys_work.team_w[s ^ 1][0];
+        FRAMES* f = &frames[s];
+        if (!w->be_flag || w->hit_stop) {
+            continue;
+        }
+        if (!f->busy && is_attacking(w)) {
+            f->busy = 1;
+            f->startup = f->active = f->recovery = f->gap = 0;
+            if (f->att_free < 0) {
+                f->pend = 0;            /* a new move before the last was timed: its own count now */
+            }
+            if (!f->pend) {
+                f->adv_ok = 0;
+            }
+        }
+        if (f->busy) {
+            if (w->routine_1 != PL_NORM) {
+                f->busy = 0;            /* hit or thrown out of it, or a throw */
+            } else if (!is_attacking(w)) {
+                f->busy = 0;
+                if (f->active) {
+                    /* the animation's own durations (as sf4remix lists them): the frames without a box before, with one,
+                       and after */
+                    f->last.startup = f->startup;
+                    f->last.active = f->active;
+                    f->last.recovery = f->gap;
+                    f->last.total = f->startup + f->active + f->recovery;
+                    f->has_last = 1;
+                }
+                if (f->pend && f->att_free < 0) {
+                    f->att_free = fclock;
+                }
+            } else if (is_live(w)) {
+                f->active++;
+                f->gap = 0;
+            } else if (f->active == 0) {
+                f->startup++;
+            } else {
+                f->recovery++;
+                f->gap++;
+            }
+            if (f->busy && f->hit_prev == 0 && w->hit_flag != 0) {
+                f->pend = 1;
+                f->pend_t = fclock;
+                f->att_free = f->def_free = -1;
+                f->def_out = f->adv_ok = 0;
+                f->guarded = (w->hit_flag & HR_GUARD) != 0;
+            }
+        }
+        f->hit_prev = w->hit_flag;
+        f->state = w->routine_1 == PL_DAMAGE || w->routine_1 == PL_CAUGHT               ? F_STUN
+                   : w->act_st == N_GUARD || w->act_st == N_AIR_GUARD                   ? F_BLOCK
+                   : f->busy ? (is_live(w) ? F_ACTIVE : f->active == 0 ? F_STARTUP : F_RECOVERY)
+                   : is_free(w)                                                         ? F_IDLE
+                                                                                        : F_MOVE;
+        if (f->pend) {
+            if (!is_free(v)) {
+                f->def_out = 1;
+            } else if (f->def_out && f->def_free < 0) {
+                f->def_free = fclock;
+            }
+            if (f->att_free >= 0 && f->def_free >= 0) {
+                f->adv = f->def_free - f->att_free;
+                f->adv_ok = 1;
+                f->pend = 0;
+            } else if (fclock - f->pend_t > 240) {
+                f->pend = 0;
+            }
+        }
+    }
+    quiet = frames[0].state != F_IDLE || frames[1].state != F_IDLE ? 0 : quiet + 1;
+    if (quiet < BAR) {
+        for (s = 0; s < 2; s++) {
+            for (k = 0; k < BAR - 1; k++) {
+                bar[s][k] = bar[s][k + 1];
+            }
+            bar[s][BAR - 1] = (Uint8)frames[s].state;
+        }
+    }
+}
+
+static void frames_draw(void) {
+    static const Uint32 col[7] = { 0x40404040, 0xA0707080, 0xFF30C030, 0xFFE03030, 0xFF3070E0, 0xFFE0C030, 0xFFFF9020 };
+    int s, k;
+    fill(58.0f, 389.0f, 582.0f, 414.0f, 0xA0000000);
+    for (s = 0; s < 2; s++) {
+        Float y = 391.0f + s * 11.0f;
+        for (k = 0; k < BAR; k++) {
+            Float x = 62.0f + k * 7.0f;
+            fill(x, y, x + 6.0f, y + 9.0f, col[bar[s][k]]);
+        }
+    }
+    for (s = 0; s < 2; s++) {
+        FRAMES* f = &frames[s];
+        char line[6][32];
+        int n = 0, x = s ? 456 : 12;
+        sprintf(line[n++], "P%d", s + 1);
+        if (f->has_last) {
+            sprintf(line[n++], "STARTUP  %d", f->last.startup);
+            sprintf(line[n++], "ACTIVE   %d", f->last.active);
+            sprintf(line[n++], "RECOVERY %d", f->last.recovery);
+            sprintf(line[n++], "TOTAL    %d", f->last.total);
+            if (f->adv_ok) {
+                sprintf(line[n++], "%s  %+d", f->guarded ? "ADV BLK" : "ADV HIT", f->adv);
+            } else {
+                sprintf(line[n++], "ADV      --");
+            }
+        }
+        fill(x - 4.0f, 284.0f, x + 176.0f, 288.0f + n * 16.0f, 0xA0000000);
+        for (k = 0; k < n; k++) {
+            words(x, 288 + k * 16, line[k], 0xFFFFFFFF, 2);
+        }
+    }
+}
+
+/* ---- the input history: a row each time a side's input changes to something held, the newest at the top ---- */
+
+#define ROWS_ 10
+static Uint16 history[2][ROWS_], was[2];
+
+static void inputs_tick(void) {
+    int s, i;
+    for (s = 0; s < 2; s++) {
+        PLAYER_WORK* w = vs_sys_work.team_w[s][0];
+        Uint16 now = w->be_flag ? (Uint16)(w->pad_sw.now & (KEY_LEVER | KEY_BUTTON)) : 0;
+        if (now != was[s] && now) {
+            for (i = ROWS_ - 1; i > 0; i--) {
+                history[s][i] = history[s][i - 1];
+            }
+            history[s][0] = now;
+        }
+        was[s] = now;
+    }
+}
+
+/* a triangle-headed arrow at (cx, cy) toward (dx, dy), each -1, 0 or 1 */
+static void arrow(Float cx, Float cy, int dx, int dy) {
+    Float k = dx && dy ? 0.70711f : 1.0f, ux = dx * k, uy = dy * k;
+    int i;
+    for (i = 0; i < 9; i++) {           /* the head, in slices from its tip */
+        Float px = cx + ux * (8 - i), py = cy + uy * (8 - i), h = i * 0.5f + 0.5f;
+        fill(px - (uy < 0 ? -uy : uy) * h - 1.0f, py - (ux < 0 ? -ux : ux) * h - 1.0f, px + (uy < 0 ? -uy : uy) * h + 1.0f,
+             py + (ux < 0 ? -ux : ux) * h + 1.0f, 0xFFFFFFFF);
+    }
+    for (i = 0; i < 7; i++) {           /* the shaft */
+        fill(cx - ux * i - 2.0f, cy - uy * i - 2.0f, cx - ux * i + 2.0f, cy - uy * i + 2.0f, 0xFFFFFFFF);
+    }
+}
+
+/* glyph id at (x, y): a quad a run of like dots, the colours rounded so the runs are longer */
+static void icon(int id, int x, int y) {
+    const uint32_t* p = host_icons[id];
+    int i, j, k;
+    for (j = 0; j < HOST_ICON; j++, p += HOST_ICON) {
+        for (i = 0; i < HOST_ICON; i = k) {
+            Uint32 c = p[i] & 0xE0E0E0E0u;
+            for (k = i + 1; k < HOST_ICON && (p[k] & 0xE0E0E0E0u) == c; k++) {
+            }
+            if (c >> 24) {
+                c |= c >> 3 & 0x1C1C1C1Cu;
+                c |= c >> 6 & 0x03030303u;
+                fill((Float)(x + i), (Float)(y + j), (Float)(x + k), (Float)(y + j + 1), c);
+            }
+        }
+    }
+}
+
+static void inputs_draw(void) {
+    static const struct {
+        Uint16 key;
+        int glyph;              /* -1: the assists have none, their name instead */
+        const char* name;
+        Uint32 col;
+    } button[6] = {
+        { KEY_LP, 8, "LP", 0xFF30B0FF }, { KEY_HP, 10, "HP", 0xFFFF3030 }, { KEY_A1, -1, "A1", 0xFF30C030 },
+        { KEY_LK, 11, "LK", 0xFF30B0FF }, { KEY_HK, 13, "HK", 0xFFFF3030 }, { KEY_A2, -1, "A2", 0xFF30C030 },
+    };
+    /* the glyph of each stick way, by (dy + 1) * 3 + dx + 1 */
+    static const int way[9] = { 7, 0, 1, 6, -1, 2, 5, 4, 3 };
+    int s, i, b;
+    for (s = 0; s < 2; s++) {
+        for (i = 0; i < ROWS_; i++) {
+            Uint16 k = history[s][i];
+            int y = 90 + i * (HOST_ICON + 1), left = s ? 640 - 144 : 10, x = left + HOST_ICON + 4;
+            int dx = (k & KEY_RIGHT) ? 1 : (k & KEY_LEFT) ? -1 : 0, dy = (k & KEY_DOWN) ? 1 : (k & KEY_UP) ? -1 : 0;
+            if (dx || dy) {
+                int id = way[(dy + 1) * 3 + dx + 1];
+                if (host_icons[id]) {
+                    icon(id, left, y);
+                } else {
+                    arrow((Float)(left + HOST_ICON / 2), (Float)(y + HOST_ICON / 2), dx, dy);
+                }
+            }
+            for (b = 0; b < 6; b++) {
+                if (k & button[b].key) {
+                    if (button[b].glyph >= 0 && host_icons[button[b].glyph]) {
+                        icon(button[b].glyph, x, y);
+                    } else {
+                        fill((Float)x, (Float)(y + 2), (Float)(x + 18), (Float)(y + 16), 0xC0000000);
+                        words(x + 3, y + 5, button[b].name, button[b].col, 1);
+                    }
+                    x += HOST_ICON + 2;
+                }
+            }
+        }
+    }
+}
+
+/* ---- the game's hooks ---- */
+
+/* each frame of a fight, before the hits: so none takes a fighter from full to beaten */
+void host_cheat_apply(void) {
+    int i, s;
+    if (vs_sys_work.vs_st != VS_FIGHT) {
+        return;
+    }
+    for (i = 0; i < PLAYERS; i++) {
+        PLAYER_WORK* w = &pl_work[i];
+        if ((host_cheats & (w->pl_no ? HOST_CHEAT_VITAL_P2 : HOST_CHEAT_VITAL_P1)) && w->be_flag && w->vital_new > 0) {
+            w->vital_new = w->vital_red = 144;
+        }
+    }
+    for (s = 0; s < 2; s++) {
+        if (host_cheats & (s ? HOST_CHEAT_GAUGE_P2 : HOST_CHEAT_GAUGE_P1)) {
+            vs_sys_work.gauge_level[s] = 5;
+            vs_sys_work.gauge[s] = 0;
+        }
+    }
+    if ((host_cheats & HOST_CHEAT_TIME) && vs_sys_work.round_time > 0) {
+        vs_sys_work.round_time = 99;
+    }
+}
+
+/* once a game frame of a fight, after the works have moved */
+void host_overlay_tick(void) {
+    if (vs_sys_work.vs_st != VS_FIGHT) {
+        return;
+    }
+    if (host_framedata) {
+        frames_tick();
+    }
+    if (host_inputs) {
+        inputs_tick();
+    }
+}
+
+/* over the fight's picture */
+void host_overlay_draw(void) {
+    if (vs_sys_work.vs_st < VS_FIGHT || !(host_hitboxes | host_framedata | host_inputs)) {
+        return;
+    }
+    if (host_hitboxes) {
+        boxes_draw();
+    }
+    scr_2d_matrix_set();
+    nlDispStripCoordMode(0);
+    nlSetCommonTextureOffset(0);
+    if (host_inputs) {
+        inputs_draw();
+    }
+    if (host_framedata) {
+        frames_draw();
+    }
+}

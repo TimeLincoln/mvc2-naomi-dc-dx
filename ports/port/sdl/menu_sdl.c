@@ -57,9 +57,24 @@ enum {
 /* the controls' first rows, over the actions': the player, and the player's controller */
 #define ROW_PLAYER (-2)
 #define ROW_PAD (-1)
+/* the cheats are SETTINGS' rows, each a bit of host_cheats (sys/overlay.c) and its key in mvc2.cfg */
+enum { CHEATS = 5 };
 enum {
     ROW_BUTTONS = ACTIONS, ROW_DEFAULTS, ROW_RENDERER, ROW_PICTURE, ROW_SPRITES, ROW_HUD, ROW_FULL, ROW_RATE, ROW_VSYNC, ROW_VRR,
-    ROW_OUTPUT, ROW_MODE, ROW_VOLUME, ROW_UNLOCK, ROW_REGION, ROW_TEST, ROW_RESTART, ROW_UPDATE, ROW_DONE, ROW_EXIT, ROWS
+    ROW_SCALER, ROW_SCANLINES, ROW_SCANSIZE, ROW_MASK, ROW_CURVE, ROW_HITBOXES, ROW_FRAMEDATA, ROW_INPUTS,
+    ROW_OUTPUT, ROW_MODE, ROW_VOLUME, ROW_UNLOCK, ROW_REGION, ROW_TEST, ROW_RESTART, ROW_CHEAT_FIRST,
+    ROW_UPDATE = ROW_CHEAT_FIRST + CHEATS, ROW_DONE, ROW_EXIT, ROWS
+};
+static const struct {
+    const char* name;
+    int bit;
+    const char* key;
+} cheats[CHEATS] = {
+    { "VITALITY P1", HOST_CHEAT_VITAL_P1, "cheat_vitality_p1" },
+    { "VITALITY P2", HOST_CHEAT_VITAL_P2, "cheat_vitality_p2" },
+    { "GAUGE P1", HOST_CHEAT_GAUGE_P1, "cheat_gauge_p1" },
+    { "GAUGE P2", HOST_CHEAT_GAUGE_P2, "cheat_gauge_p2" },
+    { "TIME", HOST_CHEAT_TIME, "cheat_time" },
 };
 
 /* a row left out: the sound's mode but on Windows */
@@ -99,7 +114,10 @@ static int row_off(int a) {
 static const char* group(int a) {
     return a == ROW_RENDERER     ? "SCREEN"
            : a == ROW_RATE       ? "TIMING"
+           : a == ROW_SCALER     ? "RETRO FILTERS"
+           : a == ROW_HITBOXES   ? "OVERLAY"
            : a == ROW_OUTPUT     ? "SOUND"
+           : a == ROW_CHEAT_FIRST ? "CHEATS (OFF IN NETPLAY)"
            : a == ROW_UNLOCK     ? "GAME"
            : a == ROW_UPDATE     ? "UPDATES"
            : a == ROW_DONE       ? ""
@@ -222,6 +240,52 @@ static void change_picture(int way) {
     now = now < 0 ? 0 : (now + way + PICTURES) % PICTURES;
     config_set("render", pictures[now]);
     rd_quality(pictures[now]);
+}
+
+/* the cheats and overlays, at once, kept in mvc2.cfg */
+static void change_cheat(int bit, const char* key) {
+#ifdef MVC2_NETPLAY
+    if (net_on()) {
+        host_cheats = 0;    /* none in a netplay session */
+        return;
+    }
+#endif
+    host_cheats ^= bit;
+    config_set(key, host_cheats & bit ? "on" : "off");
+}
+
+/* the retro filters, at once, kept in mvc2.cfg as filter (off, sharp, 2xsai, xbr), and scanlines, mask and curve: how much,
+   0 (off) to 100 in tens */
+static void change_video(int a, int way) {
+    static const char* const names[PF_SCALERS] = { "off", "sharp", "2xsai", "xbr" };
+    char value[16];
+    if (a == ROW_HITBOXES) {
+        host_hitboxes = !host_hitboxes;
+        config_set("hitboxes", host_hitboxes ? "on" : "off");
+        return;
+    } else if (a == ROW_FRAMEDATA) {
+        host_framedata = !host_framedata;
+        config_set("framedata", host_framedata ? "on" : "off");
+        return;
+    } else if (a == ROW_INPUTS) {
+        host_inputs = !host_inputs;
+        config_set("inputs", host_inputs ? "on" : "off");
+        return;
+    } else if (a == ROW_SCALER) {
+        config_set("filter", names[(filter_get()->scaler + way + PF_SCALERS) % PF_SCALERS]);
+    } else if (a == ROW_SCANSIZE) {
+        snprintf(value, sizeof value, "%d", (filter_get()->size - 1 + way + 3) % 3 + 1);
+        config_set("scanline_size", value);
+    } else {
+        int v = a == ROW_SCANLINES ? filter_get()->scanlines : a == ROW_MASK ? filter_get()->mask : filter_get()->curve;
+        v = (v / 10 * 10 + way * 10 + 110) % 110;       /* 0, 10 ... 100, round */
+        snprintf(value, sizeof value, "%d", v);
+        config_set(a == ROW_SCANLINES ? "scanlines" : a == ROW_MASK ? "mask" : "curve", value);
+    }
+    filter_load();
+#ifdef MVC2_SDL3
+    view_settings();
+#endif
 }
 
 /* the sound's output (sdl_audio.c), at once, kept in mvc2.cfg as audio_device: the default, then each output SDL
@@ -377,6 +441,22 @@ static const char* setting(int a, char* buf, size_t size) {
                  fullscreen_kind() == FULL_EXCLUSIVE ? "" : "  (EXCLUSIVE ONLY)");
     } else if (a == ROW_UNLOCK) {
         snprintf(buf, size, "%s", unlock_saved() ? "ON" : "OFF");
+    } else if (a == ROW_SCALER) {
+        static const char* const names[PF_SCALERS] = { "OFF", "SHARP BILINEAR", "2XSAI", "XBR" };
+        snprintf(buf, size, "%s", names[filter_get()->scaler]);
+    } else if (a == ROW_SCANSIZE) {
+        snprintf(buf, size, "%dX", filter_get()->size);
+    } else if (a == ROW_SCANLINES || a == ROW_MASK || a == ROW_CURVE) {
+        int v = a == ROW_SCANLINES ? filter_get()->scanlines : a == ROW_MASK ? filter_get()->mask : filter_get()->curve;
+        if (v > 0) {
+            snprintf(buf, size, "%d%%", v);
+        } else {
+            snprintf(buf, size, "OFF");
+        }
+    } else if (a == ROW_HITBOXES || a == ROW_FRAMEDATA || a == ROW_INPUTS) {
+        snprintf(buf, size, "%s", (a == ROW_HITBOXES ? host_hitboxes : a == ROW_FRAMEDATA ? host_framedata : host_inputs) ? "ON" : "OFF");
+    } else if (a >= ROW_CHEAT_FIRST && a < ROW_UPDATE) {
+        snprintf(buf, size, "%s", host_cheats & cheats[a - ROW_CHEAT_FIRST].bit ? "ON" : "OFF");
     } else if (a == ROW_UPDATE) {
         snprintf(buf, size, "%s", update_remind() ? "ON" : "OFF");
     } else if (a == ROW_OUTPUT) {
@@ -458,9 +538,20 @@ static const char* shown(const BINDING* b, char* buf, size_t size) {
 }
 
 static const char* row_name(int a) {
+    if (a >= ROW_CHEAT_FIRST && a < ROW_UPDATE) {
+        return cheats[a - ROW_CHEAT_FIRST].name;
+    }
     switch (a) {
     case ROW_RENDERER: return "RENDERER";
     case ROW_PICTURE: return "PICTURE";
+    case ROW_SCALER: return "FILTER";
+    case ROW_SCANLINES: return "SCANLINES";
+    case ROW_SCANSIZE: return "SCANLINE SIZE";
+    case ROW_MASK: return "PHOSPHOR MASK";
+    case ROW_CURVE: return "CURVED SCREEN";
+    case ROW_HITBOXES: return "HITBOXES";
+    case ROW_FRAMEDATA: return "FRAME DATA";
+    case ROW_INPUTS: return "SHOW INPUTS";
     case ROW_SPRITES: return "SPRITES";
     case ROW_HUD: return "HUD";
     case ROW_FULL: return "FULL SCREEN";
@@ -520,8 +611,9 @@ static int box_right(void) {
 }
 
 static uint32_t group_accent(int a) {
-    return a < ROW_RENDERER ? LOOK_CONTROLS : a < ROW_RATE ? LOOK_SCREEN : a < ROW_OUTPUT ? LOOK_TIMING
-           : a < ROW_UNLOCK ? LOOK_SOUND : a < ROW_UPDATE ? LOOK_GAME : LOOK_UPDATE;
+    return a < ROW_RENDERER ? LOOK_CONTROLS : a < ROW_RATE ? LOOK_SCREEN : a < ROW_SCALER ? LOOK_TIMING
+           : a < ROW_HITBOXES ? LOOK_SCREEN : a < ROW_OUTPUT ? LOOK_NETPLAY : a < ROW_UNLOCK ? LOOK_SOUND
+           : a < ROW_CHEAT_FIRST ? LOOK_GAME : a < ROW_UPDATE ? LOOK_CONTROLS : LOOK_UPDATE;
 }
 
 /* the chosen row's bar, across its box */
@@ -750,7 +842,7 @@ static void draw_settings(int n) {
             draw_text(VALUE, last, row_off(a) ? "F2  (ARCADE ONLY)" : "F2", row_off(a) ? LOOK_OFF : LOOK_ARROW);
         } else if (row_off(a)) {     /* the region in the Dreamcast version; the rate in netplay */
             draw_text(VALUE, last, a == ROW_RATE ? "NETPLAY'S" : "USA  (ARCADE ONLY)", LOOK_OFF);
-        } else if (a < ROW_TEST || a == ROW_UPDATE) {
+        } else if (a < ROW_TEST || (a >= ROW_CHEAT_FIRST && a <= ROW_UPDATE)) {
             int col = draw_value(last, setting(a, one, sizeof one), a == row && !news_on);
             if (row_new(a)) {
                 draw_text(col + 1, last, "(NEW)", LOOK_PICK);
@@ -910,6 +1002,8 @@ void menu_draw(uint32_t* frame, int w, int h) {
     int p, x, n;
     dst = frame, dst_w = w, dst_h = h;
     n = row_line(ROWS) + 3;     /* the last line, the help's second, after the footnote: the same on every tab */
+    x = row_line(ROW_INPUTS) + 4;               /* DISPLAY's rows */
+    n = n > x ? n : x;
     n = n > ACTIONS + 11 ? n : ACTIONS + 12;     /* CONTROLS' rows */
     line_h = (h - TOP - 7 * SCALE) / n < CH ? (h - TOP - 7 * SCALE) / n : CH;
     look_back(frame, w, h);     /* so the menu reads over anything */
@@ -1106,6 +1200,10 @@ static void act(int up, int down, int left, int right, int enter, int reset, int
     } else if ((left || right || enter) && (row == ROW_VSYNC || row == ROW_VRR)) {
         turn_word(row == ROW_VSYNC ? "vsync" : "vrr", three, 3, left ? -1 : 1);
         pacing_changed();
+    } else if ((left || right || enter) && row >= ROW_SCALER && row <= ROW_INPUTS) {
+        change_video(row, left ? -1 : 1);
+    } else if ((left || right || enter) && row >= ROW_CHEAT_FIRST && row < ROW_UPDATE) {
+        change_cheat(cheats[row - ROW_CHEAT_FIRST].bit, cheats[row - ROW_CHEAT_FIRST].key);
     } else if ((left || right || enter) && row == ROW_OUTPUT) {
         change_output(left ? -1 : 1);
     } else if ((left || right || enter) && row == ROW_MODE) {
