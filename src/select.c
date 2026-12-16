@@ -837,7 +837,7 @@ static void ratio_disp( void )
 			q.y += RATIO_CORNER_Y ;
 			ratio_point( face->base_mtx, &q, &x, &y ) ;
 			host_ratio_cost( &r, chr, x, y - height * 0.5f, height,
-				( sel_w.pick_flag[side] & ( 1 << i ) ) || ratio_cost( r.list, chr ) <= ratio_left( &r, picked, n ) ) ;
+				( sel_w.pick_flag[side] & ( 1 << i ) ) || ratio_ok( side, chr ) ) ;
 		}
 	}
 }

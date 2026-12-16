@@ -63,7 +63,7 @@ void host_ratio_cost(const RatioRules* r, int chr, float x, float y, float heigh
     }
     snprintf(text, sizeof text, "%d", cost);
     host_style_text(MVC_FONT_BOLD, x - host_style_width(MVC_FONT_BOLD, text, height) * 0.5f, y, 0.3f, text, height,
-                    may ? 0xffffffffu : 0xffff4040u);
+                    may ? 0xffffff40u : 0xffff4040u);
 }
 
 void host_ratio_points(int side, int left) {
@@ -71,5 +71,5 @@ void host_ratio_points(int side, int left) {
     float w;
     snprintf(text, sizeof text, "%d %s", left, left == 1 ? "POINT" : "POINTS");
     w = host_style_width(MVC_FONT_BOLD, text, 20.0f);
-    host_style_text(MVC_FONT_BOLD, side ? 624.0f - w : 16.0f, 448.0f, 0.3f, text, 20.0f, 0xffffff60u);
+    host_style_text(MVC_FONT_BOLD, side ? 624.0f - w : 16.0f, 448.0f, 0.3f, text, 20.0f, 0xffffffffu);
 }
