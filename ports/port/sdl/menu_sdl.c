@@ -1103,7 +1103,7 @@ static void draw_tabs(uint32_t* frame, int w, int h) {
 }
 
 void menu_draw(uint32_t* frame, int w, int h) {
-    int p, x, n;
+    int x, n;
     dst = frame, dst_w = w, dst_h = h;
     n = row_line(ROWS) + 3;     /* the last line, the help's second, after the footnote: the same on every tab */
     x = row_line(ROW_INPUTS) + 4;               /* DISPLAY's rows */
