@@ -819,14 +819,33 @@ static void ratio_disp( void )
 		if( !( ( Sys->new_side | Sys->play_side ) & pl_w->side_bit ) || pl_w->routine_0 < 3 ) continue ;
 		n = ratio_picked( side, picked ) ;
 		host_ratio_points( side, ratio_left( &r, picked, n ) ) ;
-		/* each face's cost in its card's top inside corner: the confirmed members', and the one being chosen */
+		/* while a member is being chosen, its cost under the cell the side's cursor is on */
+		if( pl_w->routine_0 == 6 && pl_w->routine_1 == 1 && sel_back_w ){
+			int chr = pl_work[pl_w->timer1 * 2 + side].load_type ;
+
+			if( chr >= 0 && chr < 59 ){
+				Float oy, height ;
+				VEC3 q ;
+
+				q = ef05_pos_tbl[chr] ;
+				q.z += 8.5f ;	/* the cell under a cursor stands forward */
+				ratio_point( &sel_back_w->obj_mtx, &q, &x, &oy ) ;
+				q.y += 10.0f ;
+				ratio_point( &sel_back_w->obj_mtx, &q, &x, &y ) ;
+				height = ( oy > y ? oy - y : y - oy ) * 2.0f ;
+				q.y -= 10.0f + 20.0f ;
+				ratio_point( &sel_back_w->obj_mtx, &q, &x, &y ) ;
+				host_ratio_cost( &r, chr, x, y - height * 0.5f, height, ratio_ok( side, chr ) ) ;
+			}
+		}
+		/* each chosen member's cost in its card's top inside corner */
 		for( i = 0 ; i < 3 && i <= pl_w->timer1 ; i ++ ){
 			PLAYER_WORK *face = sel_face_w[side][i] ;
 			int chr = pl_work[i * 2 + side].load_type ;
 			Float ox, oy, height ;
 			VEC3 q ;
 
-			if( !face || !face->base_mtx ) continue ;
+			if( !( sel_w.pick_flag[side] & ( 1 << i ) ) || !face || !face->base_mtx ) continue ;
 			/* the card's own units from its middle: across to the side facing the grid, and up */
 			q = face->pos ;
 			q.y += 10.0f ;
@@ -837,8 +856,7 @@ static void ratio_disp( void )
 			q.x += side ? -RATIO_CORNER_X : RATIO_CORNER_X ;
 			q.y += RATIO_CORNER_Y ;
 			ratio_point( face->base_mtx, &q, &x, &y ) ;
-			host_ratio_cost( &r, chr, x, y - height * 0.5f, height,
-				( sel_w.pick_flag[side] & ( 1 << i ) ) || ratio_ok( side, chr ) ) ;
+			host_ratio_cost( &r, chr, x, y - height * 0.5f, height, 1 ) ;
 		}
 	}
 }
