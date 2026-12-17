@@ -284,4 +284,9 @@ void* host_try_malloc(size_t bytes);
 void* host_try_calloc(size_t n, size_t size);
 void host_out_of_memory(const char* what, size_t bytes);   /* says so, and the program ends */
 
+int game_choice(void);              /* 1 when both versions are built and found: F1's GAME row can pick */
+int game_next(void);                /* the version F1 has picked for the next restart (0 arcade, 1 Dreamcast); the running one if none */
+void game_next_set(int next);       /* picks it, and keeps it as mvc2.cfg's mode */
+int game_next_waits(void);          /* 1 when the pick is not the running version: a restart switches */
+
 #endif

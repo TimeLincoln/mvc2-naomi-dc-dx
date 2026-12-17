@@ -101,6 +101,7 @@ resolution. In `mvc2.cfg`:
   pixels as blocks, `smooth` filters them like the game does, and `sharp` draws them like sprites.
 
 If SDL_GPU can't start (no Vulkan or Direct3D 12), OpenGL draws the game instead, the same way the MiSTer does
+- `early = on`: a press shows the next frame early (needs vsync off; `PLAYING.md` has the details)
 (`port/render/rd_gl1.c`, `port/sdl/gl_sdl.c`). It draws at the same sizes, but without `aa`, `sprites` or `hud`.
 `renderer = gl` picks it.
 

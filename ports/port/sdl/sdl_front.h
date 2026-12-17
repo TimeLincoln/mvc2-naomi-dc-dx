@@ -149,4 +149,8 @@ static inline int key_held(SDL_Scancode k) {
     return SDL_GetKeyboardState(NULL)[k] != 0;
 }
 
+/* the picture's scaling (main_sdl.c): 0 aspect, 1 integer, 2 stretch */
+int scale_mode(void);
+void scale_set(int mode);
+
 #endif

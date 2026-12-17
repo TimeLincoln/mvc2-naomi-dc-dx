@@ -62,9 +62,9 @@ enum {
 /* the cheats are SETTINGS' rows, each a bit of host_cheats (sys/overlay.c) and its key in mvc2.cfg */
 enum { CHEATS = 5 };
 enum {
-    ROW_BUTTONS = ACTIONS, ROW_DEFAULTS, ROW_RENDERER, ROW_PICTURE, ROW_SPRITES, ROW_HUD, ROW_FULL, ROW_RATE, ROW_VSYNC, ROW_VRR,
-    ROW_SCALER, ROW_SCANLINES, ROW_SCANSIZE, ROW_MASK, ROW_CURVE, ROW_HITBOXES, ROW_FRAMEDATA, ROW_INPUTS,
-    ROW_OUTPUT, ROW_MODE, ROW_VOLUME, ROW_UNLOCK, ROW_REGION, ROW_TEST, ROW_RESTART, ROW_CHEAT_FIRST,
+    ROW_BUTTONS = ACTIONS, ROW_DEFAULTS, ROW_RENDERER, ROW_PICTURE, ROW_SPRITES, ROW_HUD, ROW_SCALE, ROW_FULL, ROW_RATE, ROW_VSYNC, ROW_VRR,
+    ROW_EARLY, ROW_SCALER, ROW_SCANLINES, ROW_SCANSIZE, ROW_MASK, ROW_CURVE, ROW_HITBOXES, ROW_FRAMEDATA, ROW_INPUTS,
+    ROW_OUTPUT, ROW_MODE, ROW_VOLUME, ROW_UNLOCK, ROW_GAME, ROW_REGION, ROW_TEST, ROW_RESTART, ROW_CHEAT_FIRST,
     ROW_UPDATE = ROW_CHEAT_FIRST + CHEATS, ROW_DONE, ROW_EXIT, ROWS
 };
 static const struct {
@@ -79,9 +79,9 @@ static const struct {
     { "TIME", HOST_CHEAT_TIME, "cheat_time" },
 };
 
-/* a row left out: the sound's mode but on Windows */
+/* a row left out: the sound's mode but on Windows; the version with only one to pick */
 static int row_hidden(int a) {
-    return a == ROW_MODE && sdl_audio_mode() < 0;
+    return (a == ROW_MODE && sdl_audio_mode() < 0) || (a == ROW_GAME && !game_choice());
 }
 
 /* the arcade's region and test menu: greyed out in the Dreamcast version */
@@ -109,6 +109,9 @@ static int netting(void) {
 
 /* rows that can't be chosen now: the region and the test menu are the arcade's, the rate netplay's */
 static int row_off(int a) {
+    if (a == ROW_EARLY) {     /* a frame waits for its refresh with vsync, and netplay's frames keep their times */
+        return netting() || vsync_now() == 1;
+    }
     return a == ROW_RATE ? netting() : (a == ROW_REGION || a == ROW_TEST) && !arcade();
 }
 
@@ -343,12 +346,20 @@ static int region_waiting(void) {
     return arcade() && config_region() != host_country;
 }
 
+/* the version for the next restart (start.c's), kept as mvc2.cfg's mode: the arcade or the Dreamcast */
+static void change_game(void) {
+    game_next_set(game_next() == 0 ? 1 : 0);
+}
+
 /* a row whose change waits for a restart: its "*", and "(NEW)" while the change waits */
 static int row_star(int a) {
-    return a == ROW_UNLOCK || a == ROW_REGION;
+    return a == ROW_UNLOCK || a == ROW_REGION || a == ROW_GAME;
 }
 
 static int row_new(int a) {
+    if (a == ROW_GAME) {
+        return game_next_waits();
+    }
     return a == ROW_UNLOCK ? unlock_waiting() : a == ROW_REGION ? region_waiting() : 0;
 }
 
@@ -427,6 +438,13 @@ static const char* setting(int a, char* buf, size_t size) {
         snprintf(buf, size, "%s%s", sprite_modes[sprites()], renderer_gpu() ? "" : "  (GPU ONLY)");
     } else if (a == ROW_HUD) {
         snprintf(buf, size, "%s%s", hud(), renderer_gpu() ? "" : "  (GPU ONLY)");
+    } else if (a == ROW_SCALE) {
+        static const char* const names[] = { "ASPECT", "INTEGER", "STRETCH" };
+        snprintf(buf, size, "%s", names[scale_mode()]);
+    } else if (a == ROW_GAME) {
+        snprintf(buf, size, "%s", game_next() == 0 ? "ARCADE" : "DREAMCAST");
+    } else if (a == ROW_EARLY) {
+        snprintf(buf, size, "%s", config_get("early") != NULL && strcmp(config_get("early"), "on") == 0 ? "ON" : "OFF");
     } else if (a == ROW_FULL) {
         static const char* const kinds[] = { "OFF", "DESKTOP", "EXCLUSIVE" };
         snprintf(buf, size, "%s", kinds[fullscreen_kind()]);
@@ -560,6 +578,8 @@ static const char* row_name(int a) {
     case ROW_INPUTS: return "SHOW INPUTS";
     case ROW_SPRITES: return "SPRITES";
     case ROW_HUD: return "HUD";
+    case ROW_SCALE: return "SCALE";
+    case ROW_EARLY: return "EARLY FRAME";
     case ROW_FULL: return "FULL SCREEN";
     case ROW_RATE: return "RATE";
     case ROW_VSYNC: return "VSYNC";
@@ -569,6 +589,7 @@ static const char* row_name(int a) {
     case ROW_VOLUME: return "VOLUME";
     case ROW_UNLOCK: return "UNLOCK ALL*";
     case ROW_REGION: return "REGION*";
+    case ROW_GAME: return "VERSION*";
     case ROW_TEST: return "TEST MENU";
     case ROW_RESTART: return changes_waiting() ? "RESTART TO TAKE THE CHANGES" : "RESTART THE GAME";
     case ROW_UPDATE: return "REMIND ME";
@@ -851,7 +872,8 @@ static void draw_settings(int n) {
         if (a == ROW_TEST) {
             draw_text(VALUE, last, row_off(a) ? "F2  (ARCADE ONLY)" : "F2", row_off(a) ? LOOK_OFF : LOOK_ARROW);
         } else if (row_off(a)) {     /* the region in the Dreamcast version; the rate in netplay */
-            draw_text(VALUE, last, a == ROW_RATE ? "NETPLAY'S" : "USA  (ARCADE ONLY)", LOOK_OFF);
+            draw_text(VALUE, last, a == ROW_RATE || (a == ROW_EARLY && netting()) ? "NETPLAY'S"
+                                   : a == ROW_EARLY ? "OFF WITH VSYNC" : "USA  (ARCADE ONLY)", LOOK_OFF);
         } else if (a < ROW_TEST || (a >= ROW_CHEAT_FIRST && a <= ROW_UPDATE)) {
             int col = draw_value(last, setting(a, one, sizeof one), a == row && !news_on);
             if (row_new(a)) {
@@ -1304,6 +1326,14 @@ static void act(int up, int down, int left, int right, int enter, int reset, int
         } else if (reset && row >= 0 && row < ACTIONS) {
             input_defaults(player, row);
         }
+    } else if ((left || right || enter) && row == ROW_GAME && !row_off(row)) {
+        change_game();
+    } else if ((left || right || enter) && row == ROW_SCALE) {
+        scale_set((scale_mode() + (left ? 2 : 1)) % 3);
+    } else if ((left || right || enter) && row == ROW_EARLY && !row_off(row)) {
+        const char* v = config_get("early");
+        config_set("early", v != NULL && strcmp(v, "on") == 0 ? "off" : "on");
+        pacing_changed();
     } else if ((left || right || enter) && row == ROW_UNLOCK) {
         config_set("unlock", unlock_saved() ? "off" : "all");
     } else if (enter && row == ROW_TEST) {

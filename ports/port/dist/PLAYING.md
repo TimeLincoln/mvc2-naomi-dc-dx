@@ -28,6 +28,8 @@ tells you what and where. Put it there and press Enter.
 | punch (L, H)    | A S             | R T             |
 | assist 1        | D               | Y               |
 | kick (L, H)     | Z X             | F G             |
+F1's SETTINGS tab has a VERSION row to change it later (the arcade or the Dreamcast): it takes the next restart, which
+switches to that version and keeps it as `mode`. F9 still switches at once, for this run only.
 | assist 2        | C               | H               |
 | start           | 1               | 2               |
 
@@ -159,6 +161,10 @@ The timer, gauges, words and menus:
   [As the arcade](#as-the-arcade) below.
 - **Sound output:** F1's OUTPUT, or `audio_device`, by name. On Windows the game shares the output by default; MODE
   (`audio_exclusive = on`) takes it for the game alone, for the least delay. See [As the arcade](#as-the-arcade).
+- `early = on` (or F1's EARLY FRAME): a key or button pressed while the game waits for its next frame shows that frame
+  at once, and the next one, which has the press, right after it, so the press shows up to a frame sooner. The game's
+  speed stays the same. Off by default, and not available with vsync on or in netplay. Sticks aren't watched, only
+  keys, buttons and the D-pad.
 - **Volume:** F1's VOLUME, or `volume`, from 0 (off) to 100 (the default). In exclusive mode some sound cards
   ignore Windows' volume, so turn the game down here.
 
@@ -318,6 +324,12 @@ The feel:
 The two sides play the lower of their settings: if one plays delay-based, both do, with the longer delay. The
 smaller prediction wins, and both run at the slower side's frame rate. A button pressed while the game holds a frame
 or waits on a late packet counts in the next frame instead of being lost.
+- **The lobby:** once the other player is in, both of you see the game, the mode and whether unlock all is on. The
+  joining player presses Enter (A on a pad) to get ready. The host presses Enter (A) to start once they are ready.
+  The host moves down the list with up and down, changes the game, rollback or delay-based, or unlock all with left,
+  right or Enter (A on a pad), and starts from the last row.
+  A change makes the joining player ready again. Escape (B) leaves. If the joining player can't play what the host
+  chose (its data isn't here), the lobby says so and the host can't start until it is changed.
 
 **A LAN tournament:** go wired, with both sides on delay-based and one frame of delay (`net_mode = delay`,
 `net_delay = 1`). On a wired LAN the inputs arrive within a few milliseconds, so nothing is ever replayed, and a late

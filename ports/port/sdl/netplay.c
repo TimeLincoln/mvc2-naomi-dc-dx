@@ -60,6 +60,17 @@ static int waiting(void) {
         redraw |= ev.type == SDL_EVENT_KEY_DOWN || ev.type == SDL_EVENT_GAMEPAD_BUTTON_DOWN ||
                   ev.type >= SDL_EVENT_WINDOW_FIRST;
     }
+    if (screens()) {
+        /* what the lobby shows changes with no key pressed: the other side joins, readies, leaves */
+        static int shown;
+        int now_shown = net_lobby_joined() | net_lobby_self_ready() << 1 | net_lobby_peer_ready() << 2 |
+                        net_lobby_cant() << 3 | net_lobby_unlock() << 4 | (net_code()[0] != 0) << 5 |
+                        (int)(net_lobby_game()[0] + net_lobby_mode()[0] * 256) << 6;
+        if (now_shown != shown) {
+            shown = now_shown;
+            redraw = 1;
+        }
+    }
     if (screens() && redraw) {
         netmenu_lobby_draw(page, RD_WIDTH, RD_HEIGHT);
         page_show(page);
@@ -119,7 +130,7 @@ static void front_tell(const char* text) {
     net_said(text, back_to_game);
 }
 
-static NET_FRONT front = { now, wait_ms, waiting, title, front_tell, hunt_keep, hunt_again, 1, 0, 0, net_set_rate };
+static NET_FRONT front = { now, wait_ms, waiting, title, front_tell, hunt_keep, hunt_again, 1, 0, 0, net_set_rate, 1 };
 
 int net_connect(SDL_Window* window, int back) {
     win = window;

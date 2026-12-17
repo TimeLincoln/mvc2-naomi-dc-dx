@@ -160,3 +160,5 @@ A test run (`MVC2_FRAMES`) keeps its own `MVC2_CLOCK`, not the session's, so set
 starts the arcade version when both are there; `MVC2_ROM=sdmc:/3ds/mvc2/no-arcade` makes it start the Dreamcast one.
 With no frame limit, Azahar's clock runs fast, so a minute's wait for the other side lasts only a few seconds: start
 the PC side first. For pacing tests, run it at real speed (`frame_limit=100`).
+- `MVC2_NET_LOBBY=0|1`: the lobby off or on. Test runs (`MVC2_FRAMES`) have none unless it is 1.
+- `MVC2_NET_LOBBY_AUTO=1`: the lobby's keys pressed a second after both are in (ready, then start).

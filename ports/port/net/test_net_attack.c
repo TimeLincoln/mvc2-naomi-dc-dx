@@ -37,7 +37,7 @@
 #include "net_code.h"
 
 /* net_play.c's packets */
-#define PROTO 13
+#define PROTO 14
 enum { M_HELLO = 1, M_WELCOME, M_REFUSE, M_READY = 6, M_GO, M_DATA, M_FIND, M_HERE, M_PUNCH };
 #define HELLO_SIZE 103
 #define WELCOME_SIZE 103
@@ -847,7 +847,7 @@ static int middle(double seconds, unsigned short port, const char* host_text) {
                 }
                 header(go, M_GO);
                 memcpy(go + 5, j.token, 8);
-                memcpy(go + 13, p + 13, 9);
+                memcpy(go + 13, p + 13, 13);
                 if (level >= 1 && !have_go) {
                     /* a go with a wrong MAC, and one with another token: both ignored */
                     u8 g[GO_SIZE];
