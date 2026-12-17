@@ -76,6 +76,7 @@ static int ratio_ex ;		/* ARCADE and VERSUS: cards */
 static int ratio_draft ;	/* the page is the cards' : 1 before the first match, 2 a loser's pick */
 static int ratio_card ;		/* the cursor on the cards */
 static int ratio_hold ;		/* frames left on the table after the last pick */
+static int ratio_clock ;	/* frames left to pick; 0 starts a turn's */
 static unsigned ratio_seed ;
 static int ratio_match ;	/* VERSUS: the wins a set needs, 0 for single matches */
 
@@ -246,8 +247,10 @@ static void ratio_menu_disp( void )
 static void draft_disp( void )
 {
 	extern void host_cards_disp( const char *head, unsigned head_col, int cursor, const char *foot, const char *keys ) ;
+	extern void host_cards_clock( int seconds ) ;
 	int side = vc_turn() ;
 
+	host_cards_clock( side < 0 ? 0 : ratio_clock ? ( ratio_clock + 59 ) / 60 : vc_count() > VC_OFFER ? 3 : 10 ) ;
 	host_cards_disp( side < 0 ? "READY" : side ? "PLAYER 2 PICKS" : "PLAYER 1 PICKS",
 		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : ratio_card, 0, 0 ) ;
 }
@@ -257,6 +260,7 @@ static void draft_menu( void )
 {
 	int side = vc_turn(), i, n = vc_count() ;
 	Uint16 sw, lever ;
+	int late ;
 
 	SysTransSet( draft_disp ) ;
 	if( fade_cnt() ) return ;
@@ -275,6 +279,8 @@ static void draft_menu( void )
 		ratio_card = i < n ? i : 0 ;
 		return ;
 	}
+	if( ratio_clock <= 0 ) ratio_clock = ( n > VC_OFFER ? 3 : 10 ) * 60 ;
+	late = -- ratio_clock <= 0 ;	/* out of time: the card under the cursor is taken */
 	sw = menu_sw_get( 1 << side ) ;
 	lever = sw & KEY_LEVER ;
 	if( lever == KEY_UP || lever == KEY_DOWN || lever == KEY_LEFT || lever == KEY_RIGHT ){
@@ -294,8 +300,14 @@ static void draft_menu( void )
 		}
 		ratio_card = i ;
 		na_req( 4 ) ;
-	} else if( ( sw_work[side].on & ( KEY_START | KEY_LP ) ) || home_menu_sw_ck( side ) ){
-		if( vc_take( ratio_card ) ){
+	}
+	if( late || ( sw_work[side].on & ( KEY_START | KEY_LP ) ) || home_menu_sw_ck( side ) ){
+		if( late && !vc_take( ratio_card ) ){
+			for( i = 0 ; i < n && !vc_take( i ) ; i ++ ) ;
+			ratio_clock = 0 ;
+			ratio_hold = 90 ;
+		} else if( late || vc_take( ratio_card ) ){
+			ratio_clock = 0 ;
 			na_req( 2 ) ;
 			ratio_hold = 90 ;
 		}
@@ -470,6 +482,7 @@ static void ratio_menu( void )
 				/* the snake draft first */
 				vc_draft( ratio_seed ) ;
 				ratio_draft = 1 ;
+				ratio_clock = 0 ;
 				ratio_card = 0 ;
 				ratio_step = RP_OUT ;
 				fade_set( 0xff000000, 10, FADE_OUT ) ;

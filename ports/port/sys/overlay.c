@@ -484,6 +484,8 @@ void host_overlay_draw(void) {
 
 /* ---- the EX cards ---- */
 
+static Float card_lift; /* how far the card being drawn stands in front of the others */
+
 static void card_box(Float x0, Float y0, Float x1, Float y1, Float z, Uint32 col) {
     NLVERTEX00 v[4];
     int i;
@@ -492,7 +494,7 @@ static void card_box(Float x0, Float y0, Float x1, Float y1, Float z, Uint32 col
     v[2].x = x1, v[2].y = y0;
     v[3].x = x1, v[3].y = y1;
     for (i = 0; i < 4; i++) {
-        v[i].z = z;
+        v[i].z = z - card_lift;
         v[i].col = col;
     }
     nlDispStripTrnsl(4, v);
@@ -506,11 +508,12 @@ static void card_line(Float cx, Float y, const char* s, Float height, Float most
         height = height * most / w;
         w = most;
     }
-    host_style_text(MVC_FONT_MENU, cx - w / 2.0f, y, 3.0f, s, height, argb);
+    host_style_text(MVC_FONT_MENU, cx - w / 2.0f, y, 3.0f - card_lift, s, height, argb);
 }
 
-/* one card: a framed box in its family's colour, its title on a band, the value large, what it does, and who has it */
-static void card_draw(int n, Float x0, Float y0, int sel) {
+/* one card: a framed box in its family's colour, its title on a band, the value large, what it does, and who has it.
+   (x0, y0) is its corner at full size k = 1; tall is its height there, and change shows what the stat becomes */
+static void card_draw(int n, Float x0, Float y0, Float k, Float tall, int sel, int change) {
     static const struct {
         Uint32 rgb;
         const char *l1, *l2;
@@ -521,7 +524,7 @@ static void card_draw(int n, Float x0, Float y0, int sel) {
         { 0xe0c020, "YOUR GAUGE", "FILLS FASTER" },  { 0xe08020, "A GAUGE LEVEL", "EACH MATCH" },
     };
     const VcCard* c = vc_card(n);
-    Float x1 = x0 + 142.0f, y1 = y0 + 196.0f, cx = x0 + 71.0f;
+    Float x1 = x0 + 142.0f * k, y1 = y0 + tall * k, cx = x0 + 71.0f * k, most = 134.0f * k;
     const char* title;
     char value[16], now[16], then[16], line[24];
     Uint32 edge = 0xff000000u | family[(int)c->family].rgb;
@@ -531,23 +534,56 @@ static void card_draw(int n, Float x0, Float y0, int sel) {
         card_box(x0 - 6.0f, y0 - 6.0f, x1 + 6.0f, y1 + 6.0f, 3.4f, 0xffffffff);
     }
     card_box(x0 - 3.0f, y0 - 3.0f, x1 + 3.0f, y1 + 3.0f, 3.3f, edge);
-    card_box(x0, y0, x1, y1, 3.2f, c->taken ? 0xff303030 : 0xf0181008);
-    card_box(x0, y0, x1, y0 + 28.0f, 3.1f, edge);
-    card_line(cx, y0 + 6.0f, title, 17.0f, 134.0f, 0xffffffff);
-    card_line(cx, y0 + 38.0f, value, 30.0f, 134.0f, 0xffffffff);
-    card_line(cx, y0 + 78.0f, family[(int)c->family].l1, 14.0f, 134.0f, 0xffe0e0e0);
-    card_line(cx, y0 + 98.0f, family[(int)c->family].l2, 14.0f, 134.0f, 0xffe0e0e0);
-    if (vc_change(n, now, then, sizeof now)) {
-        card_box(x0 + 12.0f, y0 + 124.0f, x1 - 12.0f, y0 + 126.0f, 3.1f, edge);
+    card_box(x0, y0, x1, y1, 3.2f, c->taken ? 0xff303030 : 0xf8181008);
+    card_box(x0, y0, x1, y0 + 28.0f * k, 3.1f, edge);
+    card_line(cx, y0 + 6.0f * k, title, 17.0f * k, most, 0xffffffff);
+    card_line(cx, y0 + 38.0f * k, value, 30.0f * k, most, 0xffffffff);
+    card_line(cx, y0 + 78.0f * k, family[(int)c->family].l1, 14.0f * k, most, 0xffe0e0e0);
+    card_line(cx, y0 + 98.0f * k, family[(int)c->family].l2, 14.0f * k, most, 0xffe0e0e0);
+    if (change && vc_change(n, now, then, sizeof now)) {
+        card_box(x0 + 12.0f * k, y0 + 124.0f * k, x1 - 12.0f * k, y0 + 124.0f * k + 2.0f, 3.1f, edge);
         sprintf(line, "NOW %s", now);
-        card_line(cx, y0 + 136.0f, line, 18.0f, 134.0f, 0xffffffff);
+        card_line(cx, y0 + 136.0f * k, line, 18.0f * k, most, 0xffffffff);
         sprintf(line, "NEW %s", then);
-        card_line(cx, y0 + 164.0f, line, 18.0f, 134.0f, 0xffffff00);
+        card_line(cx, y0 + 164.0f * k, line, 18.0f * k, most, 0xffffff00);
     }
     if (c->taken) {
-        card_line(cx, y0 + 150.0f, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f, 134.0f,
+        card_line(cx, y0 + (tall - 36.0f) * k, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f * k, most,
                   c->taken == 1 ? 0xffff5040 : 0xff50b0ff);
     }
+}
+
+#define ZOOM_FRAMES 5 /* the draft's card under the cursor comes forward this fast */
+
+/* the draft's card under the cursor: raised, a quarter larger, with what it changes; kept on the screen */
+static void card_zoom(int n, Float x0, Float y0) {
+    static int last = -1, frame;
+    char now[16], then[16];
+    Float t, k, tall, x, y;
+
+    if (n != last) {
+        last = n;
+        frame = 0;
+    }
+    if (frame < ZOOM_FRAMES) {
+        frame++;
+    }
+    t = (Float)frame / ZOOM_FRAMES;
+    k = 1.0f + 0.25f * t;
+    tall = 170.0f + (vc_change(n, now, then, sizeof now) ? 26.0f * t : 0.0f);
+    x = x0 + 71.0f - 71.0f * k;
+    y = y0 + 85.0f - tall * k / 2.0f - 4.0f * t;
+    x = x < 10.0f ? 10.0f : x > 630.0f - 142.0f * k ? 630.0f - 142.0f * k : x;
+    y = y < 60.0f ? 60.0f : y > 470.0f - tall * k ? 470.0f - tall * k : y;
+    card_lift = 0.7f;
+    card_draw(n, x, y, k, tall, 1, frame >= 3);
+    card_lift = 0.0f;
+}
+
+static int cards_clock; /* seconds left to choose, shown at the top right; 0 for none */
+
+void host_cards_clock(int seconds) {
+    cards_clock = seconds;
 }
 
 /* the whole table over a darkened screen: four to a row for the draft's eight, one row for three */
@@ -555,11 +591,20 @@ void host_cards_disp(const char* head, unsigned head_col, int cursor, const char
     int i, n = vc_count();
     card_box(0.0f, 0.0f, 640.0f, 480.0f, 3.5f, 0xb0000000);
     card_line(320.0f, 24.0f, head, 30.0f, 560.0f, head_col);
+    if (cards_clock > 0) {
+        char left[8];
+        sprintf(left, "%d", cards_clock);
+        card_line(604.0f, 24.0f, left, 30.0f, 50.0f, cards_clock <= (n > VC_OFFER ? 1 : 3) ? 0xffff4040 : 0xffffffff);
+    }
     for (i = 0; i < n; i++) {
-        if (n > VC_OFFER) {
-            card_draw(i, 22.0f + (i % 4) * 151.0f, 66.0f + (i / 4) * 204.0f, i == cursor);
+        Float x = 22.0f + (i % 4) * 151.0f, y = 74.0f + (i / 4) * 190.0f;
+
+        if (n <= VC_OFFER) {
+            card_draw(i, 97.0f + i * 151.0f, 140.0f, 1.0f, 196.0f, i == cursor, 1);
+        } else if (i != cursor || vc_turn() < 0) {
+            card_draw(i, x, y, 1.0f, 170.0f, 0, 0);
         } else {
-            card_draw(i, 97.0f + i * 151.0f, 140.0f, i == cursor);
+            card_zoom(i, x, y);
         }
     }
     if (foot != 0) {

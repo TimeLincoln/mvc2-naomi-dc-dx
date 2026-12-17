@@ -186,6 +186,7 @@ static void game_cpu_select( void )
 extern void host_cards_disp( const char *head, unsigned head_col, int cursor, const char *foot, const char *keys ) ;
 static Sint8 win_cards, win_cursor ;
 static Sint16 win_wait, win_msg ;
+static Sint16 win_clock ;	/* frames left to pick, rerolls and all: then the card under the cursor is taken */
 static Sint8 win_dealt ;	/* this ranking screen's cards are dealt */
 extern void disp_front_stage2( void ) ;
 
@@ -209,6 +210,7 @@ static void score_write( Uint32 *s, unsigned long long v )
 	for( i = 0 ; i < 16 ; i ++, v /= 10 ) s[i / 8] |= ( Uint32 )( v % 10 ) << ( i % 8 * 4 ) ;
 }
 
+extern void host_cards_clock( int seconds ) ;
 static void win_cards_disp( void )
 {
 	int side = vc_turn() ;
@@ -224,6 +226,7 @@ static void win_cards_disp( void )
 		else sprintf( foot, "POINTS %u%08u", ( unsigned )( v / 100000000 ), ( unsigned )( v % 100000000 ) ) ;
 		keys = win_msg > 0 ? "NOT ENOUGH POINTS TO REROLL" : "A  PICK     B  SKIP     X  REROLL  -80000000" ;
 	}
+	host_cards_clock( vc_turn() < 0 ? 0 : ( win_clock + 59 ) / 60 ) ;
 	host_cards_disp( side < 0 ? "READY" : Sys->home_mode == HOME_ARCADE ? "CHOOSE A CARD" :
 		side ? "PLAYER 2 TAKES A CARD" : "PLAYER 1 TAKES A CARD",
 		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor, keys ? foot : 0, keys ) ;
@@ -235,6 +238,7 @@ static void win_cards_open( int side )
 	win_cards = 1 ;
 	win_cursor = 0 ;
 	win_msg = 0 ;
+	win_clock = 10 * 60 ;
 	win_wait = 30 ;	/* the fight's last presses take nothing */
 }
 
@@ -254,6 +258,16 @@ static int win_cards_step( void )
 		return 0 ;
 	}
 	if( win_msg > 0 ) win_msg -- ;
+	if( -- win_clock <= 0 ){	/* out of time: the card under the cursor, or the first the side may take */
+		if( !vc_take( win_cursor ) ){
+			int i ;
+
+			for( i = 0 ; i < vc_count() && !vc_take( i ) ; i ++ ) ;
+		}
+		na_req( 2 ) ;
+		win_wait = 60 ;
+		return 1 ;
+	}
 	sw = sw_work[side].on ;
 	/* a solo run's winner may pass the cards over, or pay for three others */
 	if( Sys->home_mode == HOME_ARCADE && ( sw & KEY_HK ) ){
