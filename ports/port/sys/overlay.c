@@ -521,9 +521,9 @@ static void card_draw(int n, Float x0, Float y0, int sel) {
         { 0xe0c020, "YOUR GAUGE", "FILLS FASTER" },  { 0xe08020, "A GAUGE LEVEL", "EACH MATCH" },
     };
     const VcCard* c = vc_card(n);
-    Float x1 = x0 + 142.0f, y1 = y0 + 154.0f, cx = x0 + 71.0f;
+    Float x1 = x0 + 142.0f, y1 = y0 + 196.0f, cx = x0 + 71.0f;
     const char* title;
-    char value[16];
+    char value[16], now[16], then[16], line[24];
     Uint32 edge = 0xff000000u | family[(int)c->family].rgb;
 
     vc_face(n, &title, value, sizeof value);
@@ -537,22 +537,34 @@ static void card_draw(int n, Float x0, Float y0, int sel) {
     card_line(cx, y0 + 38.0f, value, 30.0f, 134.0f, 0xffffffff);
     card_line(cx, y0 + 78.0f, family[(int)c->family].l1, 14.0f, 134.0f, 0xffe0e0e0);
     card_line(cx, y0 + 98.0f, family[(int)c->family].l2, 14.0f, 134.0f, 0xffe0e0e0);
+    if (vc_change(n, now, then, sizeof now)) {
+        card_box(x0 + 12.0f, y0 + 124.0f, x1 - 12.0f, y0 + 126.0f, 3.1f, edge);
+        sprintf(line, "NOW %s", now);
+        card_line(cx, y0 + 136.0f, line, 18.0f, 134.0f, 0xffffffff);
+        sprintf(line, "NEW %s", then);
+        card_line(cx, y0 + 164.0f, line, 18.0f, 134.0f, 0xffffff00);
+    }
     if (c->taken) {
-        card_line(cx, y0 + 126.0f, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f, 134.0f,
+        card_line(cx, y0 + 150.0f, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f, 134.0f,
                   c->taken == 1 ? 0xffff5040 : 0xff50b0ff);
     }
 }
 
 /* the whole table over a darkened screen: four to a row for the draft's eight, one row for three */
-void host_cards_disp(const char* head, unsigned head_col, int cursor) {
+void host_cards_disp(const char* head, unsigned head_col, int cursor, const char* foot, const char* keys) {
     int i, n = vc_count();
     card_box(0.0f, 0.0f, 640.0f, 480.0f, 3.5f, 0xb0000000);
     card_line(320.0f, 24.0f, head, 30.0f, 560.0f, head_col);
     for (i = 0; i < n; i++) {
         if (n > VC_OFFER) {
-            card_draw(i, 22.0f + (i % 4) * 151.0f, 70.0f + (i / 4) * 170.0f, i == cursor);
+            card_draw(i, 22.0f + (i % 4) * 151.0f, 66.0f + (i / 4) * 204.0f, i == cursor);
         } else {
-            card_draw(i, 97.0f + i * 151.0f, 160.0f, i == cursor);
+            card_draw(i, 97.0f + i * 151.0f, 140.0f, i == cursor);
         }
+    }
+    if (foot != 0) {
+        card_box(40.0f, 368.0f, 600.0f, 434.0f, 3.2f, 0xb0000000);
+        card_line(320.0f, 374.0f, foot, 19.0f, 540.0f, 0xffffffff);
+        card_line(320.0f, 405.0f, keys, 18.0f, 540.0f, 0xffffffff);
     }
 }

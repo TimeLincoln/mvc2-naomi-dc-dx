@@ -33,8 +33,12 @@ int vc_turn(void);              /* the side to pick, -1 when nothing is being pi
 int vc_count(void);             /* cards on the table */
 const VcCard* vc_card(int i);
 int vc_take(int i);             /* the side to pick takes it: 0 when taken already or no pick is due */
+void vc_skip(void);             /* the pick due is passed over */
 int vc_held(int side, int family);      /* cards of a family the side has */
 void vc_face(int i, const char** title, char* value, int size);    /* e.g. "DAMAGE", "+10%" */
+/* the bonus of a card's family the side to pick has, and with the card: 0 when there is none to show (no pick due,
+   a card taken, START GAUGE) */
+int vc_change(int i, char* now, char* then, int size);
 
 /* the fight's questions, each returning its input with no cards */
 int vc_hit(int damage, int attacker, int defender, int combo_hits);    /* never below 1 for a hit */

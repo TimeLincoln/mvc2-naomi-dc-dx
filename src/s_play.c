@@ -182,18 +182,47 @@ static void game_cpu_select( void )
 #if defined( HOST_PORT ) && defined( TARGET_DC )
 /* EX: the cards come up over the winner's pose, which holds until one is taken: ARCADE EX's winner takes one of three
    after a stage won, a VERSUS EX set's loser after each match lost */
-extern void host_cards_disp( const char *head, unsigned head_col, int cursor ) ;
+extern void host_cards_disp( const char *head, unsigned head_col, int cursor, const char *foot, const char *keys ) ;
 static Sint8 win_cards, win_cursor ;
-static Sint16 win_wait ;
+static Sint16 win_wait, win_msg ;
+
+#define REROLL_COST	2000000	/* the score a reroll costs ARCADE EX's winner, and the least it must be */
+
+/* the side's score (eleven BCD digits, the low eight first) as a number, and back */
+static unsigned long long score_read( const Uint32 *s )
+{
+	unsigned long long v = 0 ;
+	int i ;
+
+	for( i = 15 ; i >= 0 ; i -- ) v = v * 10 + ( ( s[i / 8] >> ( i % 8 * 4 ) ) & 15 ) ;
+	return v ;
+}
+
+static void score_write( Uint32 *s, unsigned long long v )
+{
+	int i ;
+
+	s[0] = s[1] = 0 ;
+	for( i = 0 ; i < 16 ; i ++, v /= 10 ) s[i / 8] |= ( Uint32 )( v % 10 ) << ( i % 8 * 4 ) ;
+}
 
 static void win_cards_disp( void )
 {
 	int side = vc_turn() ;
+	char foot[48] ;
+	const char *keys = 0 ;
 
 	game_disp() ;
+	if( Sys->home_mode == HOME_ARCADE && side >= 0 ){
+		unsigned long long v = score_read( ( const Uint32 * )pl_work[side].score ) ;
+
+		if( v < 100000000 ) sprintf( foot, "POINTS %u", ( unsigned )v ) ;
+		else sprintf( foot, "POINTS %u%08u", ( unsigned )( v / 100000000 ), ( unsigned )( v % 100000000 ) ) ;
+		keys = win_msg > 0 ? "NOT ENOUGH POINTS TO REROLL" : "A  PICK     B  SKIP     X  REROLL  -2000000" ;
+	}
 	host_cards_disp( side < 0 ? "READY" : Sys->home_mode == HOME_ARCADE ? "CHOOSE A CARD" :
 		side ? "PLAYER 2 TAKES A CARD" : "PLAYER 1 TAKES A CARD",
-		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor ) ;
+		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor, keys ? foot : 0, keys ) ;
 }
 
 /* from vs_sys.c, once the pose is over: 1 while the cards hold the screen */
@@ -213,6 +242,7 @@ int host_win_cards( void )
 		} else return 0 ;
 		win_cards = 1 ;
 		win_cursor = 0 ;
+		win_msg = 0 ;
 		win_wait = 30 ;	/* the fight's last presses take nothing */
 		return 1 ;
 	}
@@ -225,14 +255,35 @@ int host_win_cards( void )
 		win_cards = 0 ;
 		return 0 ;
 	}
+	if( win_msg > 0 ) win_msg -- ;
 	sw = sw_work[side].on ;
+	/* a solo run's winner may pass the cards over, or pay for three others */
+	if( Sys->home_mode == HOME_ARCADE && ( sw & KEY_HK ) ){
+		vc_skip() ;
+		na_req( 2 ) ;
+		win_wait = 0 ;
+		return 1 ;
+	}
+	if( Sys->home_mode == HOME_ARCADE && ( sw & KEY_LP ) ){
+		Uint32 *score = ( Uint32 * )pl_work[side].score ;
+		unsigned long long v = score_read( score ) ;
+
+		if( v >= REROLL_COST ){
+			score_write( score, v - REROLL_COST ) ;
+			vc_perk( side ) ;
+			win_cursor = 0 ;
+			win_wait = 8 ;
+			na_req( 2 ) ;
+		} else win_msg = 90 ;
+		return 1 ;
+	}
 	if( sw & KEY_LEFT ){
 		win_cursor = ( win_cursor + vc_count() - 1 ) % vc_count() ;
 		na_req( 4 ) ;
 	} else if( sw & KEY_RIGHT ){
 		win_cursor = ( win_cursor + 1 ) % vc_count() ;
 		na_req( 4 ) ;
-	} else if( ( sw & ( KEY_START | KEY_LP | KEY_LK ) ) && vc_take( win_cursor ) ){
+	} else if( ( sw & ( Sys->home_mode == HOME_ARCADE ? KEY_START | KEY_LK : KEY_START | KEY_LP | KEY_LK ) ) && vc_take( win_cursor ) ){
 		na_req( 2 ) ;
 		win_wait = 60 ;
 	}

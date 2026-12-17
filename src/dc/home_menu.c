@@ -245,11 +245,11 @@ static void ratio_menu_disp( void )
 
 static void draft_disp( void )
 {
-	extern void host_cards_disp( const char *head, unsigned head_col, int cursor ) ;
+	extern void host_cards_disp( const char *head, unsigned head_col, int cursor, const char *foot, const char *keys ) ;
 	int side = vc_turn() ;
 
 	host_cards_disp( side < 0 ? "READY" : side ? "PLAYER 2 PICKS" : "PLAYER 1 PICKS",
-		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : ratio_card ) ;
+		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : ratio_card, 0, 0 ) ;
 }
 
 /* the cursor's mark, and the side to pick choosing */

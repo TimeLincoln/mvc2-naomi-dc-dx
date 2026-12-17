@@ -105,6 +105,10 @@ int vc_take(int i) {
     return 1;
 }
 
+void vc_skip(void) {
+    pick = picks;
+}
+
 int vc_held(int side, int family) {
     return side >= 0 && side < 2 && family >= 0 && family < VC_FAMILIES ? held[side][family] : 0;
 }
@@ -120,6 +124,33 @@ void vc_face(int i, const char** title, char* value, int size) {
         snprintf(value, size, "%s%d%%", c->family == VC_DEFENSE || c->family == VC_CHIP_DEF ? "-" : "+",
                  PCT[(int)c->value]);
     }
+}
+
+/* a family's multiplier as the bonus it makes: "+10%", or "-10%" for a guard's; a tenth shown only when there is one */
+static void bonus_text(char* out, int size, int family, double m) {
+    int less = family == VC_DEFENSE || family == VC_CHIP_DEF;
+    int tenths = (int)((less ? 1.0 - m : m - 1.0) * 1000.0 + 0.5);
+    const char* sign = tenths == 0 ? "" : less ? "-" : "+";
+    if (tenths % 10 != 0) {
+        snprintf(out, (size_t)size, "%s%d.%d%%", sign, tenths / 10, tenths % 10);
+    } else {
+        snprintf(out, (size_t)size, "%s%d%%", sign, tenths / 10);
+    }
+}
+
+int vc_change(int i, char* now, char* then, int size) {
+    const VcCard* c = vc_card(i);
+    int side = vc_turn(), f;
+    double m;
+    if (side < 0 || c == NULL || c->taken || c->family == VC_START) {
+        return 0;
+    }
+    f = c->family;
+    m = mult[side][f];
+    bonus_text(now, size, f, m);
+    m *= f == VC_DEFENSE || f == VC_CHIP_DEF ? 1.0 - PCT[(int)c->value] / 100.0 : 1.0 + PCT[(int)c->value] / 100.0;
+    bonus_text(then, size, f, m);
+    return 1;
 }
 
 static int sides(int a, int d) {
