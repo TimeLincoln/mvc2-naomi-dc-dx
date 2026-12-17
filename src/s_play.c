@@ -189,7 +189,7 @@ static Sint16 win_wait, win_msg ;
 static Sint8 win_dealt ;	/* this ranking screen's cards are dealt */
 extern void disp_front_stage2( void ) ;
 
-#define REROLL_COST	2000000	/* the score a reroll costs ARCADE EX's winner, and the least it must be */
+#define REROLL_COST	80000000	/* the score a reroll costs ARCADE EX's winner, and the least it must be */
 
 /* the side's score (eleven BCD digits, the low eight first) as a number, and back */
 static unsigned long long score_read( const Uint32 *s )
@@ -222,7 +222,7 @@ static void win_cards_disp( void )
 
 		if( v < 100000000 ) sprintf( foot, "POINTS %u", ( unsigned )v ) ;
 		else sprintf( foot, "POINTS %u%08u", ( unsigned )( v / 100000000 ), ( unsigned )( v % 100000000 ) ) ;
-		keys = win_msg > 0 ? "NOT ENOUGH POINTS TO REROLL" : "A  PICK     B  SKIP     X  REROLL  -2000000" ;
+		keys = win_msg > 0 ? "NOT ENOUGH POINTS TO REROLL" : "A  PICK     B  SKIP     X  REROLL  -80000000" ;
 	}
 	host_cards_disp( side < 0 ? "READY" : Sys->home_mode == HOME_ARCADE ? "CHOOSE A CARD" :
 		side ? "PLAYER 2 TAKES A CARD" : "PLAYER 1 TAKES A CARD",
