@@ -9,6 +9,8 @@
 #include "vs_sys.h"
 #include "key.h"
 #include "naomi_host.h"
+#include "mvc_fonts.h"
+#include "vs_cards.h"
 #include <stdio.h>
 
 #define PLAYERS 6
@@ -477,5 +479,80 @@ void host_overlay_draw(void) {
     }
     if (host_framedata) {
         frames_draw();
+    }
+}
+
+/* ---- the EX cards ---- */
+
+static void card_box(Float x0, Float y0, Float x1, Float y1, Float z, Uint32 col) {
+    NLVERTEX00 v[4];
+    int i;
+    v[0].x = x0, v[0].y = y0;
+    v[1].x = x0, v[1].y = y1;
+    v[2].x = x1, v[2].y = y0;
+    v[3].x = x1, v[3].y = y1;
+    for (i = 0; i < 4; i++) {
+        v[i].z = z;
+        v[i].col = col;
+    }
+    nlDispStripTrnsl(4, v);
+}
+
+/* s centred on cx, its top at y, made smaller where it would be wider than most */
+static void card_line(Float cx, Float y, const char* s, Float height, Float most, Uint32 argb) {
+    Float w = host_style_width(MVC_FONT_MENU, s, height);
+    if (w > most) {
+        y += (height - height * most / w) / 2.0f;
+        height = height * most / w;
+        w = most;
+    }
+    host_style_text(MVC_FONT_MENU, cx - w / 2.0f, y, 3.0f, s, height, argb);
+}
+
+/* one card: a framed box in its family's colour, its title on a band, the value large, what it does, and who has it */
+static void card_draw(int n, Float x0, Float y0, int sel) {
+    static const struct {
+        Uint32 rgb;
+        const char *l1, *l2;
+    } family[VC_FAMILIES] = {
+        { 0xe03030, "YOUR HITS", "DO MORE" },        { 0x3070e0, "HITS YOU TAKE", "DO LESS" },
+        { 0x30b040, "YOUR TEAM HAS", "MORE VITALITY" }, { 0xe060a0, "COMBO HITS", "DO MORE" },
+        { 0xa040d0, "YOUR CHIP", "DOES MORE" },      { 0x20c0c0, "CHIP YOU TAKE", "DOES LESS" },
+        { 0xe0c020, "YOUR GAUGE", "FILLS FASTER" },  { 0xe08020, "A GAUGE LEVEL", "EACH MATCH" },
+    };
+    const VcCard* c = vc_card(n);
+    Float x1 = x0 + 142.0f, y1 = y0 + 154.0f, cx = x0 + 71.0f;
+    const char* title;
+    char value[16];
+    Uint32 edge = 0xff000000u | family[(int)c->family].rgb;
+
+    vc_face(n, &title, value, sizeof value);
+    if (sel) {
+        card_box(x0 - 6.0f, y0 - 6.0f, x1 + 6.0f, y1 + 6.0f, 3.4f, 0xffffffff);
+    }
+    card_box(x0 - 3.0f, y0 - 3.0f, x1 + 3.0f, y1 + 3.0f, 3.3f, edge);
+    card_box(x0, y0, x1, y1, 3.2f, c->taken ? 0xff303030 : 0xf0181008);
+    card_box(x0, y0, x1, y0 + 28.0f, 3.1f, edge);
+    card_line(cx, y0 + 6.0f, title, 17.0f, 134.0f, 0xffffffff);
+    card_line(cx, y0 + 38.0f, value, 30.0f, 134.0f, 0xffffffff);
+    card_line(cx, y0 + 78.0f, family[(int)c->family].l1, 14.0f, 134.0f, 0xffe0e0e0);
+    card_line(cx, y0 + 98.0f, family[(int)c->family].l2, 14.0f, 134.0f, 0xffe0e0e0);
+    if (c->taken) {
+        card_line(cx, y0 + 126.0f, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f, 134.0f,
+                  c->taken == 1 ? 0xffff5040 : 0xff50b0ff);
+    }
+}
+
+/* the whole table over a darkened screen: four to a row for the draft's eight, one row for three */
+void host_cards_disp(const char* head, unsigned head_col, int cursor) {
+    int i, n = vc_count();
+    card_box(0.0f, 0.0f, 640.0f, 480.0f, 3.5f, 0xb0000000);
+    card_line(320.0f, 24.0f, head, 30.0f, 560.0f, head_col);
+    for (i = 0; i < n; i++) {
+        if (n > VC_OFFER) {
+            card_draw(i, 22.0f + (i % 4) * 151.0f, 70.0f + (i / 4) * 170.0f, i == cursor);
+        } else {
+            card_draw(i, 97.0f + i * 151.0f, 160.0f, i == cursor);
+        }
     }
 }

@@ -154,6 +154,10 @@ void host_set_result_disp(void) {
     centred(text, 446.0f, 22.0f);
 }
 
+int host_set_would_end(int side) {
+    return set_to != 0 && side >= 0 && side < 2 && set_wins[side] + 1 >= set_to;
+}
+
 int host_set_running(void) {
     return set_to != 0 && set_winner == 0;
 }

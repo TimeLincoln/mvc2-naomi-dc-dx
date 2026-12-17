@@ -243,52 +243,13 @@ static void ratio_menu_disp( void )
 	}
 }
 
-/* a card's place: the draft's table in two columns, the loser's three in one */
-static void card_place( int i, Float *x, Float *y )
-{
-	if( vc_count() <= VC_OFFER ){
-		*x = 0.0f ;
-		*y = 1.4f - i * 2.2f ;
-	} else {
-		*x = ( i & 1 ) ? 6.0f : -6.0f ;
-		*y = 1.8f - ( i >> 1 ) * 2.1f ;
-	}
-}
-
-#define CARD_WIDE	0.9f
-
 static void draft_disp( void )
 {
-	char value[16], line[48] ;
-	const char *title ;
-	int side = vc_turn(), i ;
-	Float x, y ;
+	extern void host_cards_disp( const char *head, unsigned head_col, int cursor ) ;
+	int side = vc_turn() ;
 
-	if( side >= 0 ) sprintf( line, ratio_draft == 2 ? "PLAYER %d TAKES A PERK" : "PLAYER %d PICKS", side + 1 ) ;
-	else strcpy( line, "READY" ) ;
-	ratio_text( line, RM_DOT( 0.0f ), RM_DOTY( 4.0f ), 20.0f, side == 1 ? 0xff60c0ff : side == 0 ? 0xffff7060 : 0xff60ff60 ) ;
-	for( i = 0 ; i < vc_count() ; i ++ ){
-		const VcCard *c = vc_card( i ) ;
-
-		vc_face( i, &title, value, sizeof value ) ;
-		card_place( i, &x, &y ) ;
-		if( c->taken ) sprintf( line, "%dP  %s %s", c->taken, title, value ) ;
-		else sprintf( line, "%s  %s", title, value ) ;
-		ratio_text( line, RM_DOT( x ), RM_DOTY( y ), 14.0f,
-			c->taken ? ( c->taken == 1 ? 0xff904038 : 0xff386890 ) : side >= 0 && i == ratio_card ? 0xff40f0ff : 0xffe0e0e0 ) ;
-	}
-}
-
-static void draft_page_set( void )
-{
-	int i ;
-	Float x, y ;
-
-	for( i = 0 ; i < vc_count() ; i ++ ){
-		card_place( i, &x, &y ) ;
-		ratio_capsule( x - 5.0f * CARD_WIDE, y, CARD_WIDE ) ;
-	}
-	ratio_pick_mark = ratio_piece( 117, 0.0f, 0.0f, -12.99f, 3.0f ) ;
+	host_cards_disp( side < 0 ? "READY" : side ? "PLAYER 2 PICKS" : "PLAYER 1 PICKS",
+		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : ratio_card ) ;
 }
 
 /* the cursor's mark, and the side to pick choosing */
@@ -296,15 +257,8 @@ static void draft_menu( void )
 {
 	int side = vc_turn(), i, n = vc_count() ;
 	Uint16 sw, lever ;
-	Float x, y ;
 
 	SysTransSet( draft_disp ) ;
-	card_place( ratio_card, &x, &y ) ;
-	if( ratio_pick_mark ){
-		ratio_pick_mark->disp_flag = side >= 0 ;
-		ratio_pick_mark->pos.x = x ;
-		ratio_pick_mark->pos.y = y ;
-	}
 	if( fade_cnt() ) return ;
 	if( side < 0 ){
 		if( ratio_hold > 0 ){
@@ -324,8 +278,8 @@ static void draft_menu( void )
 	sw = menu_sw_get( 1 << side ) ;
 	lever = sw & KEY_LEVER ;
 	if( lever == KEY_UP || lever == KEY_DOWN || lever == KEY_LEFT || lever == KEY_RIGHT ){
-		/* to the next card still on the table: up and down along a column, left and right across */
-		int step = n <= VC_OFFER ? 1 : lever == KEY_UP || lever == KEY_DOWN ? 2 : 1 ;
+		/* to the next card still on the table: four to a row */
+		int step = lever == KEY_UP || lever == KEY_DOWN ? 4 : 1 ;
 
 		if( lever == KEY_UP || lever == KEY_LEFT ) step = n - step ;
 		i = ratio_card ;
@@ -377,8 +331,7 @@ static void ratio_page_set( void )
 		if( i == bar_part[2] ) ratio_bar[2] = w ;
 	}
 	ratio_piece( Sys->home_mode + 8, -9.1f, 6.4f, -12.9f, 1.0f ) ;
-	if( ratio_draft ) draft_page_set() ;
-	else {
+	if( !ratio_draft ){
 		for( i = 0 ; i < RM_CHOICES ; i ++ ){
 			ratio_cap[i][0] = ratio_piece( 95, -5.0f * RM_WIDE, 0.0f, -13.0f, 1.0f ) ;
 			ratio_cap[i][1] = ratio_piece( 96, 0.0f, 0.0f, -13.0f, RM_WIDE ) ;
@@ -547,14 +500,6 @@ void home_menu_select( void )
 	} else if( Sys->r_no_2 == 1 ){
 #ifdef HOST_PORT
 		ratio_seed += 1 + ( ( sw_work[0].now | sw_work[1].now ) != 0 ) * 7919 ;
-		if( ratio_step == RP_IDLE && host_set_running() && vc_turn() >= 0 ){
-			Sys->home_mode = HOME_VERSUS ;
-			ratio_draft = 2 ;
-			ratio_card = 0 ;
-			ratio_set = host_ratio_rules( HOME_VERSUS ) ;
-			ratio_step = RP_OUT ;
-			fade_set( 0xff000000, 10, FADE_OUT ) ;
-		}
 		if( ratio_step != RP_IDLE ){
 			ratio_menu() ;
 			return ;

@@ -484,6 +484,17 @@ static void vs_move_win( VS_SYS_WORK *vs_w )
 	Sint16 vital ;
 
 	if( -- vs_w->vs_timer > 0 ) return ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	{	/* EX: the cards over the pose (s_play.c) */
+		extern int host_win_cards( void ) ;
+
+		if( host_win_cards() ){
+			vs_w->vs_timer = 1 ;
+			vs_w->ctrl_flag = CTRL_NO_INPUT | CTRL_NO_THROW ;
+			return ;
+		}
+	}
+#endif
 	combo_reset( vs_w->team_w[0][0] ) ;
 	combo_reset( vs_w->team_w[0][1] ) ;
 	combo_reset( vs_w->team_w[0][2] ) ;

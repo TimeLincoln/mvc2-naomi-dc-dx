@@ -180,60 +180,68 @@ static void game_cpu_select( void )
 
 /*--------------------------------------------------------------*/
 #if defined( HOST_PORT ) && defined( TARGET_DC )
-/* ARCADE EX: after a stage won, the player takes one of three cards, before the next stage's screen */
-static void ex_line( const char *str, Float y, Float height, Uint32 argb )
-{
-	host_style_text( MVC_FONT_MENU, 320.0f - host_style_width( MVC_FONT_MENU, str, height ) * 0.5f, y, 0.2f, str, height, argb ) ;
-}
+/* EX: the cards come up over the winner's pose, which holds until one is taken: ARCADE EX's winner takes one of three
+   after a stage won, a VERSUS EX set's loser after each match lost */
+extern void host_cards_disp( const char *head, unsigned head_col, int cursor ) ;
+static Sint8 win_cards, win_cursor ;
+static Sint16 win_wait ;
 
-static void ex_draft_disp( void )
-{
-	char value[16], line[48] ;
-	const char *title ;
-	int i ;
-
-	ex_line( "CHOOSE A CARD", 96.0f, 28.0f, 0xff60ff60 ) ;
-	for( i = 0 ; i < vc_count() ; i ++ ){
-		const VcCard *c = vc_card( i ) ;
-
-		vc_face( i, &title, value, sizeof value ) ;
-		sprintf( line, "%s  %s", title, value ) ;
-		ex_line( line, 190.0f + i * 56.0f, 24.0f, c->taken ? 0xff60c0ff : ex_hold ? 0xff606068 : i == ex_cursor ? 0xff40f0ff : 0xffe0e0e0 ) ;
-	}
-}
-
-/* 1 while the cards hold the frame */
-static int ex_draft_main( void )
+static void win_cards_disp( void )
 {
 	int side = vc_turn() ;
+
+	game_disp() ;
+	host_cards_disp( side < 0 ? "READY" : Sys->home_mode == HOME_ARCADE ? "CHOOSE A CARD" :
+		side ? "PLAYER 2 TAKES A CARD" : "PLAYER 1 TAKES A CARD",
+		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor ) ;
+}
+
+/* from vs_sys.c, once the pose is over: 1 while the cards hold the screen */
+int host_win_cards( void )
+{
+	int w = vs_sys_work.winner_id, side ;
 	Uint16 sw ;
 
-	if( Sys->home_mode != 0 || ( side < 0 && !ex_hold ) ) return 0 ;
-	fade_init() ;			/* the stage's end leaves the screen white */
-	back_color_set( 0xff101828 ) ;	/* a dark ground for the cards; the stage's screen sets its own */
-	SysTransSet( ex_draft_disp ) ;
-	if( ex_hold ){
-		ex_hold -- ;
+	if( !win_cards ){
+		if( w != 0 && w != 1 ) return 0 ;
+		if( Sys->home_mode == HOME_ARCADE ){
+			if( Sys->ending_flag || !host_arcade_ex() || pl_work[w].cpu_flag ) return 0 ;
+			vc_perk( w ) ;
+		} else if( Sys->home_mode == HOME_VERSUS ){
+			if( !host_set_running() || !host_ex() || host_set_would_end( w ) ) return 0 ;
+			vc_perk( w ^ 1 ) ;
+		} else return 0 ;
+		win_cards = 1 ;
+		win_cursor = 0 ;
+		win_wait = 30 ;	/* the fight's last presses take nothing */
 		return 1 ;
+	}
+	side = vc_turn() ;
+	if( win_wait > 0 ){
+		win_wait -- ;
+		return 1 ;
+	}
+	if( side < 0 ){
+		win_cards = 0 ;
+		return 0 ;
 	}
 	sw = sw_work[side].on ;
-	if( sw & KEY_UP ) ex_cursor = ( ex_cursor + vc_count() - 1 ) % vc_count() ;
-	else if( sw & KEY_DOWN ) ex_cursor = ( ex_cursor + 1 ) % vc_count() ;
-	else if( ( sw & ( KEY_START | KEY_LP | KEY_LK ) ) && vc_take( ex_cursor ) ){
+	if( sw & KEY_LEFT ){
+		win_cursor = ( win_cursor + vc_count() - 1 ) % vc_count() ;
+		na_req( 4 ) ;
+	} else if( sw & KEY_RIGHT ){
+		win_cursor = ( win_cursor + 1 ) % vc_count() ;
+		na_req( 4 ) ;
+	} else if( ( sw & ( KEY_START | KEY_LP | KEY_LK ) ) && vc_take( win_cursor ) ){
 		na_req( 2 ) ;
-		ex_hold = 60 ;
-		return 1 ;
+		win_wait = 60 ;
 	}
-	if( sw & ( KEY_UP | KEY_DOWN ) ) na_req( 4 ) ;
 	return 1 ;
 }
 #endif
 
 static void game_st_demo( void )
 {
-#if defined( HOST_PORT ) && defined( TARGET_DC )
-	if( ex_draft_main() ) return ;
-#endif
 	StartDemoMain() ;
 }
 
@@ -261,6 +269,9 @@ static void play_init( void )
 {
 	PLAYER_WORK *pl_w ;
 	int i ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	win_cards = 0 ;
+#endif
 
 #ifdef TARGET_DC
 	if( !load_ck() ) return ;	/* the home game's says that the loads are done */
@@ -418,6 +429,10 @@ again:
 		work_list_disp( CHAIN_SHL ) ;
 		work_list_disp( CHAIN_SHL_ST ) ;
 		if( dbg_flag_ck( 0, 1 ) ) nlSetBorderColor( 0x7f7fff ) ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+		if( win_cards ) SysTransSet( win_cards_disp ) ;
+		else
+#endif
 		SysTransSet( game_disp ) ;
 		if( dbg_flag_ck( 0, 1 ) ) nlSetBorderColor( 0x7fff7f ) ;
 	}
@@ -549,15 +564,6 @@ static void play_end( void )
 #endif
 			d_point_add( pt * ( Sys->cpu_renda_level + 1 ) ) ;
 		}
-#ifdef HOST_PORT
-		/* ARCADE EX: a stage won by a player earns a card */
-		if( !Sys->ending_flag && host_arcade_ex()
-		 && ( vs_sys_work.winner_id == 0 || vs_sys_work.winner_id == 1 ) && !pl_work[vs_sys_work.winner_id].cpu_flag ){
-			vc_perk( vs_sys_work.winner_id ) ;
-			ex_cursor = 0 ;
-			ex_hold = 0 ;
-		}
-#endif
 		break ;
 	case 1 :
 #ifdef HOST_PORT
@@ -565,11 +571,8 @@ static void play_end( void )
 		{
 			int over = host_set_win( vs_sys_work.winner_id ) ;
 
-			/* an EX set's match lost: its loser takes a card before the next, on the menu's page */
-			if( !over && host_set_running() && host_ex()
-			 && ( vs_sys_work.winner_id == 0 || vs_sys_work.winner_id == 1 ) ) vc_perk( vs_sys_work.winner_id ^ 1 ) ;
-			else if( !over ) goto next ;
-			if( over ) vc_reset() ;
+			if( !over ) goto next ;
+			vc_reset() ;
 			sound_all_off() ;
 			se_all_off() ;
 			Vib_stop() ;
