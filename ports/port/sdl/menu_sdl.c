@@ -79,6 +79,35 @@ static const struct {
     { "TIME", HOST_CHEAT_TIME, "cheat_time" },
 };
 
+/* the scaling (main_sdl.c's) and the borders round a picture smaller than the window */
+static const struct {
+    const char* name;
+    int mode, pillars;
+} scales[] = {
+    { "ASPECT, PILLARS", 0, 1 }, { "ASPECT, BLACK", 0, 0 }, { "INTEGER, PILLARS", 1, 1 }, { "INTEGER, BLACK", 1, 0 },
+    { "STRETCH", 2, 1 },
+};
+enum { SCALES = sizeof scales / sizeof scales[0] };
+
+static int scale_now(void) {
+    const char* p = config_get("pillars");
+    int pillars = p == NULL || strcmp(p, "off") != 0, i;
+    for (i = 0; i < SCALES; i++) {
+        if (scales[i].mode == scale_mode() && (scales[i].mode == 2 || scales[i].pillars == pillars)) {
+            return i;
+        }
+    }
+    return 0;
+}
+
+static void change_scale(int way) {
+    int now = (scale_now() + way + SCALES) % SCALES;
+    if (scales[now].mode != 2) {
+        config_set("pillars", scales[now].pillars ? "on" : "off");
+    }
+    scale_set(scales[now].mode);
+}
+
 /* a row left out: the sound's mode but on Windows; the version with only one to pick */
 static int row_hidden(int a) {
     return (a == ROW_MODE && sdl_audio_mode() < 0) || (a == ROW_GAME && !game_choice());
@@ -439,8 +468,7 @@ static const char* setting(int a, char* buf, size_t size) {
     } else if (a == ROW_HUD) {
         snprintf(buf, size, "%s%s", hud(), renderer_gpu() ? "" : "  (GPU ONLY)");
     } else if (a == ROW_SCALE) {
-        static const char* const names[] = { "ASPECT", "INTEGER", "STRETCH" };
-        snprintf(buf, size, "%s", names[scale_mode()]);
+        snprintf(buf, size, "%s", scales[scale_now()].name);
     } else if (a == ROW_GAME) {
         snprintf(buf, size, "%s", game_next() == 0 ? "ARCADE" : "DREAMCAST");
     } else if (a == ROW_EARLY) {
@@ -1329,7 +1357,7 @@ static void act(int up, int down, int left, int right, int enter, int reset, int
     } else if ((left || right || enter) && row == ROW_GAME && !row_off(row)) {
         change_game();
     } else if ((left || right || enter) && row == ROW_SCALE) {
-        scale_set((scale_mode() + (left ? 2 : 1)) % 3);
+        change_scale(left ? -1 : 1);
     } else if ((left || right || enter) && row == ROW_EARLY && !row_off(row)) {
         const char* v = config_get("early");
         config_set("early", v != NULL && strcmp(v, "on") == 0 ? "off" : "on");

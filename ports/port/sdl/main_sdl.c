@@ -1127,6 +1127,116 @@ static void shot_window(const SDL_FRect* r) {
 }
 #endif
 
+#ifdef MVC2_SDL3
+/* the borders round a picture smaller than the window: the character select's wire globe, split in half, a half at
+   each side of the picture, at the window's own pixels; black with pillars = off in mvc2.cfg */
+static SDL_Texture* border_tex;
+static uint32_t* border_px;
+static int border_w, border_h;
+static SDL_Rect border_pic;     /* the picture's place they were drawn round */
+
+static double globe_line(double a, double step, double wide) {
+    double d = fabs(a - step * floor(a / step + 0.5));     /* from the nearest line, in radians */
+    double v = d / wide;
+    return exp(-v * v);
+}
+
+/* the globe's light at (x, y) from its centre, in radii: its lines of latitude and longitude, the far side's fainter,
+   tipped toward the eye, pink below going to blue above, with a bright rim and a glow round it */
+static void globe_pixel(double x, double y, double px, double* rgb) {
+    static const double tip = 0.30;
+    double r2 = x * x + y * y, r = sqrt(r2), light = 0, white = 0, mix;
+    int side;
+    if (r2 < 1) {
+        double z = sqrt(1 - r2);
+        for (side = 0; side < 2; side++) {
+            double zz = side ? -z : z, yy = y * cos(tip) - zz * sin(tip), zt = y * sin(tip) + zz * cos(tip);
+            double lat = asin(yy < -1 ? -1 : yy > 1 ? 1 : yy), lon = atan2(x, zt);
+            double wide = 1.3 * px / (z > 0.25 ? z : 0.25);     /* a line's width, wider toward the rim */
+            double c = cos(lat) > 0.12 ? cos(lat) : 0.12;
+            double l = globe_line(lat, 3.14159265 / 14, wide), m = globe_line(lon, 3.14159265 / 14, wide / c);
+            light += (l > m ? l : m) * (side ? 0.35 : 1.0);
+        }
+        light += 0.10 * (1 - z);
+    }
+    white = exp(-pow((r - 1) / (2.0 * px), 2));
+    light += white + (r > 1 ? 0.45 * exp(-(r - 1) * 14) : 0);
+    mix = (y + 1) / 2;
+    mix = mix < 0 ? 0 : mix > 1 ? 1 : mix;      /* 0 the top, 1 the bottom */
+    rgb[0] += light * (70 + 170 * mix) + white * 120;
+    rgb[1] += light * (110 - 60 * mix) + white * 150;
+    rgb[2] += light * (255 - 45 * mix) + white * 60;
+}
+
+/* a rectangle of the ground, dark going to violet, with the half globe whose flat side is at cx (dir: -1 the left
+   half, 1 the right; 0: no globe) */
+static void border_fill(int x0, int y0, int bw, int bh, int cx, int dir, double radius) {
+    int x, y, k;
+    for (y = y0 < 0 ? 0 : y0; y < y0 + bh && y < border_h; y++) {
+        double down = (double)y / border_h;
+        for (x = x0 < 0 ? 0 : x0; x < x0 + bw && x < border_w; x++) {
+            double rgb[3];
+            rgb[0] = 14 + 26 * down, rgb[1] = 4 + 2 * down, rgb[2] = 38 + 22 * down;
+            if (dir != 0 && radius > 8) {
+                /* the left half runs from its rim to the picture, the right half from the picture to its rim */
+                double gx = (x + 0.5 - cx) / radius, gy = (y + 0.5 - border_h / 2.0) / radius;
+                if (dir < 0 ? gx <= 0 : gx >= 0) {
+                    globe_pixel(gx, gy, 1 / radius, rgb);
+                }
+            }
+            for (k = 0; k < 3; k++) {
+                if (rgb[k] > 255) {
+                    rgb[k] = 255;
+                }
+            }
+            border_px[(size_t)y * border_w + x] =
+                0xFF000000u | (uint32_t)rgb[0] << 16 | (uint32_t)rgb[1] << 8 | (uint32_t)rgb[2];
+        }
+    }
+}
+
+static void draw_borders(const SDL_FRect* r) {
+    const char* v = config_get("pillars");
+    SDL_Rect pic = { (int)(r->x + 0.5f), (int)(r->y + 0.5f), (int)(r->w + 0.5f), (int)(r->h + 0.5f) };
+    int w, h;
+    if ((v != NULL && strcmp(v, "off") == 0) || !SDL_GetRenderOutputSize(renderer, &w, &h) ||
+        (pic.x <= 0 && pic.y <= 0) || pic.w < 1 || pic.h < 1) {
+        return;
+    }
+    if (border_tex == NULL || w != border_w || h != border_h || memcmp(&pic, &border_pic, sizeof pic) != 0) {
+        uint32_t* px = realloc(border_px, (size_t)w * h * 4);
+        int right = pic.x + pic.w, below = pic.y + pic.h;
+        double radius;
+        if (px == NULL) {
+            return;
+        }
+        border_px = px, border_w = w, border_h = h, border_pic = pic;
+        memset(px, 0, (size_t)w * h * 4);
+        radius = pic.x * 0.92 < h * 0.46 ? pic.x * 0.92 : h * 0.46;
+        border_fill(0, 0, pic.x, h, pic.x, -1, radius);
+        border_fill(right, 0, w - right, h, right, 1, radius);
+        border_fill(pic.x, 0, pic.w, pic.y, 0, 0, 0);
+        border_fill(pic.x, below, pic.w, h - below, 0, 0, 0);
+        if (border_tex != NULL && (border_tex->w != w || border_tex->h != h)) {
+            SDL_DestroyTexture(border_tex);
+            border_tex = NULL;
+        }
+        if (border_tex == NULL) {
+            border_tex = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888, SDL_TEXTUREACCESS_STATIC, w, h);
+            if (border_tex == NULL) {
+                return;
+            }
+            SDL_SetTextureBlendMode(border_tex, SDL_BLENDMODE_NONE);
+            SDL_SetTextureScaleMode(border_tex, SDL_SCALEMODE_NEAREST);
+        }
+        SDL_UpdateTexture(border_tex, NULL, px, w * 4);
+    }
+    SDL_SetRenderLogicalPresentation(renderer, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
+    SDL_RenderTexture(renderer, border_tex, NULL, NULL);
+    set_scaling();
+}
+#endif
+
 /* t, and over (a 640 by 480 layer, or NULL) on top of it in the same place */
 static void show_over(SDL_Texture* t, SDL_Texture* over) {
 #ifdef MVC2_SDL3
@@ -1141,6 +1251,8 @@ static void show_over(SDL_Texture* t, SDL_Texture* over) {
         SDL_SetRenderLogicalPresentation(renderer, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
         SDL_GetRenderOutputSize(renderer, &ow, &oh);
         r.w = (float)t->w, r.h = (float)t->h, r.x = (float)((ow - t->w) / 2), r.y = (float)((oh - t->h) / 2);
+        draw_borders(&r);
+        SDL_SetRenderLogicalPresentation(renderer, 0, 0, SDL_LOGICAL_PRESENTATION_DISABLED);
         SDL_RenderTexture(renderer, t, NULL, &r);
         if (over != NULL) {
             SDL_RenderTexture(renderer, over, NULL, &r);
@@ -1148,6 +1260,7 @@ static void show_over(SDL_Texture* t, SDL_Texture* over) {
         set_scaling();
     } else {
         SDL_GetRenderLogicalPresentationRect(renderer, &r);
+        draw_borders(&r);
         SDL_RenderTexture(renderer, t, NULL, NULL);
         if (over != NULL) {
             SDL_RenderTexture(renderer, over, NULL, NULL);
@@ -1426,7 +1539,7 @@ int renderer_kind(void) {
 /* the renderer closed, with what it holds */
 static void close_renderer(void) {
 #ifdef MVC2_SDL3
-    SDL_Texture** own[] = { &times_tex, &toast_tex, &screen, &gpu_screen, &layer };
+    SDL_Texture** own[] = { &times_tex, &toast_tex, &screen, &gpu_screen, &border_tex, &layer };
     size_t i;
     for (i = 0; i < sizeof own / sizeof own[0]; i++) {
         if (*own[i] != NULL) {

@@ -145,6 +145,7 @@ The timer, gauges, words and menus:
   - **aspect**: as big as fits, at 4:3.
   - **integer**: whole multiples only, pixel exact.
   - **stretch**: fills the window.
+- `pillars`: what goes around a smaller picture. `on` (default) shows the character select's globe, half on each side, `off` shows black. F1's SCALE row sets it too.
 - **Full screen:** F1's FULL SCREEN, or `fullscreen`:
   - **off** (default): a window.
   - **desktop**: the whole screen, at your desktop's resolution and refresh rate.
