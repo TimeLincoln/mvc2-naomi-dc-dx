@@ -4,6 +4,9 @@
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl_act.h"
+#ifdef HOST_PORT
+#include "../ports/port/include/vs_cards.h"	/* EX's cards */
+#endif
 
 extern Uint8 pl_nml_atck_ck( PLAYER_WORK *pl_w );	/* s_pl14 declares it as an int */
 
@@ -1739,6 +1742,9 @@ static void act_change_assist_end( PLAYER_WORK *pl_w )
 		pl_w->acc.x = 0.0f ;
 		pl_w->acc.y = 0.0f ;
 		pl_w->timer0 = 40 ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+		pl_w->timer0 = vc_assist_wait( pl_w->timer0, pl_w->pl_no ) ;
+#endif
 		pl_char_set( pl_w, Char_Change, 4 ) ;
 	}
 	else {

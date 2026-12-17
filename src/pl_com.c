@@ -3,6 +3,9 @@
    commands. */
 #include "player.h"
 #include "pl_act.h"
+#ifdef HOST_PORT
+#include "../ports/port/include/vs_cards.h"	/* EX's cards */
+#endif
 
 /* each character's least height for an air dash, in 256ths of 2.142857 */
 extern Sint16 air_dash_y_tbl[];
@@ -385,7 +388,11 @@ cpu :
 	if( vs_sys_work.vs_st >= VS_END_WAIT ) return 0 ;
 	if( Sys->partner_ng ) goto ng ;
 	if( !Sys->partner_free ){
+#ifdef HOST_PORT	/* a card lets the second assist be called while the first is out */
+		if( vs_sys_work.be_cnt[pl_w->pl_no] > 1 + ( no > 2 ? vc_assist_extra( pl_w->pl_no ) : 0 ) ) return 0 ;
+#else
 		if( vs_sys_work.be_cnt[pl_w->pl_no] > 1 ) return 0 ;
+#endif
 	}
 #else
 	if( flag ) return 0 ;

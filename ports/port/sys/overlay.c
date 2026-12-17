@@ -501,33 +501,34 @@ static void card_box(Float x0, Float y0, Float x1, Float y1, Float z, Uint32 col
 }
 
 /* s centred on cx, its top at y, made smaller where it would be wider than most */
-static void card_line(Float cx, Float y, const char* s, Float height, Float most, Uint32 argb) {
-    Float w = host_style_width(MVC_FONT_MENU, s, height);
+static void card_text(int style, Float cx, Float y, const char* s, Float height, Float most, Uint32 argb) {
+    Float w = host_style_width(style, s, height);
     if (w > most) {
         y += (height - height * most / w) / 2.0f;
         height = height * most / w;
         w = most;
     }
-    host_style_text(MVC_FONT_MENU, cx - w / 2.0f, y, 3.0f - card_lift, s, height, argb);
+    host_style_text(style, cx - w / 2.0f, y, 3.0f - card_lift, s, height, argb);
+}
+
+static void card_line(Float cx, Float y, const char* s, Float height, Float most, Uint32 argb) {
+    card_text(MVC_FONT_MENU, cx, y, s, height, most, argb);
 }
 
 /* one card: a framed box in its family's colour, its title on a band, the value large, what it does, and who has it.
    (x0, y0) is its corner at full size k = 1; tall is its height there, and change shows what the stat becomes */
 static void card_draw(int n, Float x0, Float y0, Float k, Float tall, int sel, int change) {
-    static const struct {
-        Uint32 rgb;
-        const char *l1, *l2;
-    } family[VC_FAMILIES] = {
-        { 0xe03030, "YOUR HITS", "DO MORE" },        { 0x3070e0, "HITS YOU TAKE", "DO LESS" },
-        { 0x30b040, "YOUR TEAM HAS", "MORE VITALITY" }, { 0xe060a0, "COMBO HITS", "DO MORE" },
-        { 0xa040d0, "YOUR CHIP", "DOES MORE" },      { 0x20c0c0, "CHIP YOU TAKE", "DOES LESS" },
-        { 0xe0c020, "YOUR GAUGE", "FILLS FASTER" },  { 0xe08020, "A GAUGE LEVEL", "EACH MATCH" },
+    static const Uint32 family[VC_FAMILIES] = {
+        0xe03030, 0x3070e0, 0x30b040, 0xe060a0, 0xa040d0, 0x20c0c0, 0xe0c020, 0xe08020,
+        0x40d0a0, 0x8090ff, 0xff7090, 0x80d040,
     };
     const VcCard* c = vc_card(n);
     Float x1 = x0 + 142.0f * k, y1 = y0 + tall * k, cx = x0 + 71.0f * k, most = 134.0f * k;
     const char* title;
-    char value[16], now[16], then[16], line[24];
-    Uint32 edge = 0xff000000u | family[(int)c->family].rgb;
+    char value[16], now[16], then[16], line[24], l1[24], l2[24];
+    Uint32 edge = 0xff000000u | family[(int)c->family];
+    /* a demerit's lettering is all yellow */
+    Uint32 white = c->neg ? 0xffffff00 : 0xffffffff, soft = c->neg ? 0xffffff00 : 0xffe0e0e0;
 
     vc_face(n, &title, value, sizeof value);
     if (sel) {
@@ -536,20 +537,23 @@ static void card_draw(int n, Float x0, Float y0, Float k, Float tall, int sel, i
     card_box(x0 - 3.0f, y0 - 3.0f, x1 + 3.0f, y1 + 3.0f, 3.3f, edge);
     card_box(x0, y0, x1, y1, 3.2f, c->taken ? 0xff303030 : 0xf8181008);
     card_box(x0, y0, x1, y0 + 28.0f * k, 3.1f, edge);
-    card_line(cx, y0 + 6.0f * k, title, 17.0f * k, most, 0xffffffff);
-    card_line(cx, y0 + 38.0f * k, value, 30.0f * k, most, 0xffffffff);
-    card_line(cx, y0 + 78.0f * k, family[(int)c->family].l1, 14.0f * k, most, 0xffe0e0e0);
-    card_line(cx, y0 + 98.0f * k, family[(int)c->family].l2, 14.0f * k, most, 0xffe0e0e0);
+    vc_lines(n, l1, l2, sizeof l1);
+    card_text(MVC_FONT_BOLD, cx, y0 + 6.0f * k, title, 17.0f * k, most, white);
+    card_line(cx, y0 + 38.0f * k, value, 30.0f * k, most, white);
+    card_line(cx, y0 + 78.0f * k, l1, 14.0f * k, most, soft);
+    card_line(cx, y0 + 98.0f * k, l2, 14.0f * k, most, soft);
     if (change && vc_change(n, now, then, sizeof now)) {
         card_box(x0 + 12.0f * k, y0 + 124.0f * k, x1 - 12.0f * k, y0 + 124.0f * k + 2.0f, 3.1f, edge);
         sprintf(line, "NOW %s", now);
-        card_line(cx, y0 + 136.0f * k, line, 18.0f * k, most, 0xffffffff);
+        card_line(cx, y0 + 136.0f * k, line, 18.0f * k, most, white);
         sprintf(line, "NEW %s", then);
         card_line(cx, y0 + 164.0f * k, line, 18.0f * k, most, 0xffffff00);
     }
     if (c->taken) {
-        card_line(cx, y0 + (tall - 36.0f) * k, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f * k, most,
+        card_text(MVC_FONT_BOLD, cx, y0 + (tall - 36.0f) * k, c->taken == 1 ? "PLAYER 1" : "PLAYER 2", 20.0f * k, most,
                   c->taken == 1 ? 0xffff5040 : 0xff50b0ff);
+    } else if (vc_turn() >= 0 && !vc_ok(n)) {
+        card_line(cx, y0 + (tall - 32.0f) * k, "NO EFFECT NOW", 14.0f * k, most, 0xffff4040);
     }
 }
 

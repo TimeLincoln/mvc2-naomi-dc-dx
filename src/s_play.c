@@ -232,11 +232,36 @@ static void win_cards_disp( void )
 		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor, keys ? foot : 0, keys ) ;
 }
 
+/* a pick, a demerit's score paid with it */
+static int win_take( int side, int i )
+{
+	int pay = vc_pay( i ) ;
+
+	if( !vc_take( i ) ) return 0 ;
+	if( pay ){
+		Uint32 *score = ( Uint32 * )pl_work[side].score ;
+
+		score_write( score, score_read( score ) + pay ) ;
+		pl_work[side].old_score = score[0] ;	/* the next stage starts from this copy */
+		pl_work[side].old_score_hi = score[1] ;
+	}
+	return 1 ;
+}
+
+/* where the cursor starts: not on a demerit, which a timeout would take */
+static int win_first( void )
+{
+	int i ;
+
+	for( i = 0 ; i < vc_count() ; i ++ ) if( !vc_pay( i ) && vc_ok( i ) ) return i ;
+	return 0 ;
+}
+
 static void win_cards_open( int side )
 {
-	vc_perk( side ) ;
+	vc_perk( side, Sys->home_mode == HOME_ARCADE ) ;
 	win_cards = 1 ;
-	win_cursor = 0 ;
+	win_cursor = win_first() ;
 	win_msg = 0 ;
 	win_clock = 10 * 60 ;
 	win_wait = 30 ;	/* the fight's last presses take nothing */
@@ -259,10 +284,10 @@ static int win_cards_step( void )
 	}
 	if( win_msg > 0 ) win_msg -- ;
 	if( -- win_clock <= 0 ){	/* out of time: the card under the cursor, or the first the side may take */
-		if( !vc_take( win_cursor ) ){
+		if( !win_take( side, win_cursor ) ){
 			int i ;
 
-			for( i = 0 ; i < vc_count() && !vc_take( i ) ; i ++ ) ;
+			for( i = 0 ; i < vc_count() && !win_take( side, i ) ; i ++ ) ;
 		}
 		na_req( 2 ) ;
 		win_wait = 60 ;
@@ -284,8 +309,8 @@ static int win_cards_step( void )
 			score_write( score, v - REROLL_COST ) ;
 			pl_work[side].old_score = score[0] ;	/* the next stage starts from this copy */
 			pl_work[side].old_score_hi = score[1] ;
-			vc_perk( side ) ;
-			win_cursor = 0 ;
+			vc_perk( side, 1 ) ;
+			win_cursor = win_first() ;
 			win_wait = 8 ;
 			na_req( 2 ) ;
 		} else win_msg = 90 ;
@@ -297,7 +322,7 @@ static int win_cards_step( void )
 	} else if( sw & KEY_RIGHT ){
 		win_cursor = ( win_cursor + 1 ) % vc_count() ;
 		na_req( 4 ) ;
-	} else if( ( sw & ( Sys->home_mode == HOME_ARCADE ? KEY_START | KEY_LK : KEY_START | KEY_LP | KEY_LK ) ) && vc_take( win_cursor ) ){
+	} else if( ( sw & ( Sys->home_mode == HOME_ARCADE ? KEY_START | KEY_LK : KEY_START | KEY_LP | KEY_LK ) ) && win_take( side, win_cursor ) ){
 		na_req( 2 ) ;
 		win_wait = 60 ;
 	}

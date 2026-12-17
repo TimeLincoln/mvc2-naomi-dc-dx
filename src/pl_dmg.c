@@ -2275,8 +2275,19 @@ void vital_red_recover( void )
 			pl_w = &pl_work[i] ;
 			if( !pl_w->be_flag && pl_w->vital_new < pl_w->vital_red && !pl_w->vital_red_wait && -- pl_w->vital_red_cnt < 0 ){
 				pl_w->vital_red_cnt = 50 ;
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+				pl_w->vital_red_cnt = vc_red_reload( pl_w->vital_red_cnt, pl_w->pl_no ) ;
+#endif
 				pl_w->vital_new ++ ;
 			}
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+			/* regeneration: once the red health is back, a benched partner heals past it */
+			if( !pl_w->be_flag && pl_w->vital_new > 0 && pl_w->vital_new >= pl_w->vital_red && pl_w->vital_red < 144
+			 && !pl_w->vital_red_wait && vc_regen_tick( pl_w->pl_no ) ){
+				pl_w->vital_new ++ ;
+				pl_w->vital_red = pl_w->vital_new ;
+			}
+#endif
 		}
 	}
 }
