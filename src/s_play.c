@@ -180,11 +180,14 @@ static void game_cpu_select( void )
 
 /*--------------------------------------------------------------*/
 #if defined( HOST_PORT ) && defined( TARGET_DC )
-/* EX: the cards come up over the winner's pose, which holds until one is taken: ARCADE EX's winner takes one of three
-   after a stage won, a VERSUS EX set's loser after each match lost */
+/* EX: the cards come up over the win screen, which holds until one is taken: ARCADE EX's winner takes one of three on
+   the score ranking's screen after a stage won; a VERSUS EX set's loser, whose match has no such screen, over the
+   winner's pose */
 extern void host_cards_disp( const char *head, unsigned head_col, int cursor, const char *foot, const char *keys ) ;
 static Sint8 win_cards, win_cursor ;
 static Sint16 win_wait, win_msg ;
+static Sint8 win_dealt ;	/* this ranking screen's cards are dealt */
+extern void disp_front_stage2( void ) ;
 
 #define REROLL_COST	2000000	/* the score a reroll costs ARCADE EX's winner, and the least it must be */
 
@@ -212,7 +215,8 @@ static void win_cards_disp( void )
 	char foot[48] ;
 	const char *keys = 0 ;
 
-	game_disp() ;
+	if( Sys->home_mode == HOME_ARCADE ) disp_front_stage2() ;
+	else game_disp() ;
 	if( Sys->home_mode == HOME_ARCADE && side >= 0 ){
 		unsigned long long v = score_read( ( const Uint32 * )pl_work[side].score ) ;
 
@@ -225,27 +229,21 @@ static void win_cards_disp( void )
 		side < 0 ? 0xff60ff60 : side ? 0xff50b0ff : 0xffff7060, side < 0 ? -1 : win_cursor, keys ? foot : 0, keys ) ;
 }
 
-/* from vs_sys.c, once the pose is over: 1 while the cards hold the screen */
-int host_win_cards( void )
+static void win_cards_open( int side )
 {
-	int w = vs_sys_work.winner_id, side ;
+	vc_perk( side ) ;
+	win_cards = 1 ;
+	win_cursor = 0 ;
+	win_msg = 0 ;
+	win_wait = 30 ;	/* the fight's last presses take nothing */
+}
+
+/* a frame of the pick: 0 once it is done */
+static int win_cards_step( void )
+{
+	int side ;
 	Uint16 sw ;
 
-	if( !win_cards ){
-		if( w != 0 && w != 1 ) return 0 ;
-		if( Sys->home_mode == HOME_ARCADE ){
-			if( Sys->ending_flag || !host_arcade_ex() || pl_work[w].cpu_flag ) return 0 ;
-			vc_perk( w ) ;
-		} else if( Sys->home_mode == HOME_VERSUS ){
-			if( !host_set_running() || !host_ex() || host_set_would_end( w ) ) return 0 ;
-			vc_perk( w ^ 1 ) ;
-		} else return 0 ;
-		win_cards = 1 ;
-		win_cursor = 0 ;
-		win_msg = 0 ;
-		win_wait = 30 ;	/* the fight's last presses take nothing */
-		return 1 ;
-	}
 	side = vc_turn() ;
 	if( win_wait > 0 ){
 		win_wait -- ;
@@ -270,6 +268,8 @@ int host_win_cards( void )
 
 		if( v >= REROLL_COST ){
 			score_write( score, v - REROLL_COST ) ;
+			pl_work[side].old_score = score[0] ;	/* the next stage starts from this copy */
+			pl_work[side].old_score_hi = score[1] ;
 			vc_perk( side ) ;
 			win_cursor = 0 ;
 			win_wait = 8 ;
@@ -287,6 +287,45 @@ int host_win_cards( void )
 		na_req( 2 ) ;
 		win_wait = 60 ;
 	}
+	return 1 ;
+}
+
+/* from vs_sys.c, once the pose is over: 1 while the cards hold the screen */
+int host_win_cards( void )
+{
+	int w = vs_sys_work.winner_id ;
+
+	if( Sys->home_mode != HOME_VERSUS ) return 0 ;
+	if( !win_cards ){
+		if( ( w != 0 && w != 1 ) || !host_set_running() || !host_ex() || host_set_would_end( w ) ) return 0 ;
+		win_cards_open( w ^ 1 ) ;
+		return 1 ;
+	}
+	return win_cards_step() ;
+}
+
+/* the score ranking after a fight: 1 while the cards hold it, its pictures still moving */
+static int rank_cards( void )
+{
+	int w = vs_sys_work.winner_id ;
+
+	if( Sys->home_mode != HOME_ARCADE || Sys->join_side ) return 0 ;
+	if( Sys->r_no_4 == 0 ){
+		win_dealt = 0 ;
+		win_cards = 0 ;
+		return 0 ;
+	}
+	if( !win_cards ){
+		/* once its art is in (it counts down from 540, and can be skipped from 360) */
+		if( win_dealt || Sys->r_no_4 != 1 || Sys->cnt_0 > 400 ) return 0 ;
+		win_dealt = 1 ;
+		if( ( w != 0 && w != 1 ) || Sys->ending_flag || !host_arcade_ex() || pl_work[w].cpu_flag ) return 0 ;
+		win_cards_open( w ) ;
+	} else if( !win_cards_step() ) return 0 ;
+	Sys->entry_stop = 1 ;	/* no one joins in while the cards are up */
+	Work_move( CHAIN_SET ) ;
+	Work_move( CHAIN_PIT ) ;
+	SysTransSet( win_cards_disp ) ;
 	return 1 ;
 }
 #endif
@@ -664,6 +703,9 @@ static void play_end( void )
 /*--------------------------------------------------------------*/
 static void game_ranking( void )
 {
+#if defined( HOST_PORT ) && defined( TARGET_DC )
+	if( rank_cards() ) return ;
+#endif
 #if BUILD_DATE >= 20000412
 	if( Sys->home_mode != HOME_NETWORK )	/* a network game has no ranking */
 #endif
