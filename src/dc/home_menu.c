@@ -232,7 +232,7 @@ static void ratio_menu_disp( void )
 {
 	static const char *word[4][RM_CHOICES] = {
 		{ "VERSUS", "VERSUS EX" }, { "SINGLE MATCH", "SET MATCH" }, { "FIRST TO 3", "FIRST TO 5", "FIRST TO 10" },
-		{ "REGULAR", "WONG 2021", "WONG FC", "REBALANCE RATIO", "SHAOWEBB RATIO" },
+		{ "REGULAR", "WONG 2021", "WONG FC", "WONG 2021 RB", "SHAOWEBB RATIO" },
 	} ;
 	static const char *arcade[2] = { "ARCADE", "ARCADE EX" } ;
 	int i ;
