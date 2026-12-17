@@ -177,7 +177,7 @@ controllers SDL doesn't know.
 
 | Key                                   |                                                                   |
 |---------------------------------------|-------------------------------------------------------------------|
-| F1, Back + right shoulder, or L3 + R3 | the menu: controls, settings and netplay (pauses the game)        |
+| F1, or Start + Back | the menu: controls, settings and netplay (pauses the game)        |
 | F2                                    | the arcade's test menu (arcade only)                              |
 | 9                                     | the arcade's service button                                       |
 | F3                                    | frame times and frame rate                                        |

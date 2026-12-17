@@ -35,7 +35,7 @@ switches to that version and keeps it as `mode`. F9 still switches at once, for 
 
 5 is coin, 9 is service.
 
-- **F1** (or Back with the right shoulder held, or both sticks clicked in): the menu, on four pages (Tab or a shoulder button turns the page).
+- **F1** (or Start and Back together): the menu, on four pages (Tab or a shoulder button turns the page).
   The mouse works too: click a tab or a row, click a value to change it (the `<` goes back, a right click too), or
   turn the wheel over it. Escape closes.
   - CONTROLS: press Enter on a control, then press the key or button you want for it, and then for each control

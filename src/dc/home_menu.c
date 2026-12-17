@@ -279,7 +279,7 @@ static void draft_menu( void )
 		ratio_card = i < n ? i : 0 ;
 		return ;
 	}
-	if( ratio_clock <= 0 ) ratio_clock = ( n > VC_OFFER ? 3 : 10 ) * 60 ;
+	if( ratio_clock <= 0 ) ratio_clock = ( n > VC_OFFER ? 3 : 30 ) * 60 ;
 	late = -- ratio_clock <= 0 ;	/* out of time: the card under the cursor is taken */
 	sw = menu_sw_get( 1 << side ) ;
 	lever = sw & KEY_LEVER ;

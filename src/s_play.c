@@ -263,7 +263,7 @@ static void win_cards_open( int side )
 	win_cards = 1 ;
 	win_cursor = win_first() ;
 	win_msg = 0 ;
-	win_clock = 10 * 60 ;
+	win_clock = 30 * 60 ;
 	win_wait = 30 ;	/* the fight's last presses take nothing */
 }
 
