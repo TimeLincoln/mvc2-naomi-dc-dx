@@ -1,6 +1,14 @@
 /* Amingo's effect 02 (character 15's shot 02): the grabbing arm of Shokubutsu no Okite (sp_okite).
    It stays out while his animation does, seizes the opponent it touches and holds him to Amingo. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl15_def.h"
 

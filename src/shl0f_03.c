@@ -1,6 +1,12 @@
 /* Doctor Doom's Plasma Beam (character 0f's shot 03): the flash on his hand (kind 0), and the shot it
    fires (kind 1), both while he holds the pose. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0f_def.h"
 

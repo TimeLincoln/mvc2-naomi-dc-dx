@@ -1,6 +1,12 @@
 /* Abyss's third form's body box (character 1a's shot 01): a work that follows him and can be
    struck while his core is open. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl1a_def.h"
 

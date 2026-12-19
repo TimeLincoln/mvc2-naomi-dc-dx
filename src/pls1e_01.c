@@ -1,5 +1,7 @@
 /* Akuma's player effect 01: two copies of his sprite (sub_type 0 and 1) that follow him, offset by the work's own x and y. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char_old.h"
 
 /* the effect's own work, from obj_flag: the offset from him, read through one pointer set by main */

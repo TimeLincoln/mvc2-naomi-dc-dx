@@ -2,6 +2,11 @@
    and the time, or for the time, the longest combo and the wins of the two players' result. Each
    shows after the one before it and they all go together. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "combo.h"
 
 extern int sprintf( char *s, const char *fmt, ... ) ;
 

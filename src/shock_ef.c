@@ -2,6 +2,11 @@
    that swell by keyed steps, a ring of ten sparks that fly out and fade, and four lights that
    circle the player. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 extern void move_pos_spd( PLAYER_WORK *ew );
 

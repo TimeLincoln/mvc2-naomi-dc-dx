@@ -1,6 +1,9 @@
 /* The test program's system: the start-up of the libraries and the screen, the controls read from
    the JAMMA I/O board each vertical blank, the backup data and settings and the credit display. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
 #include "book.h"
 #include "naomi.h"
 #include "shinobi.h"

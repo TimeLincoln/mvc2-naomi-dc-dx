@@ -44,6 +44,8 @@ static int n_list, max_list;
 static char dir[1024];
 static volatile int stop;
 static int running;
+static int paused;                  /* stopped for a restart: the list and the hunks kept for the same disc */
+static volatile int filled;         /* a folder's files read: nothing more to do after a restart */
 #ifdef _WIN32
 static HANDLE thread;
 #define same_name _stricmp
@@ -332,6 +334,7 @@ static void fill(void) {
     }
 #endif
     host_log("disc: %d files, %.1f MB, read into the file cache in %.1f s", n, bytes / 1048576.0, now_s() - t0);
+    filled = 1;
 }
 
 #ifdef _WIN32
@@ -352,22 +355,48 @@ static void* fill_main(void* arg) {
 }
 #endif
 
+/* stopped before a restart, which clears the disc's layers under it, and at the exit; what it keeps stays */
+void disc_hold_pause(void) {
+    if (running) {
+        stop = 1;
+#ifdef _WIN32
+        WaitForSingleObject(thread, INFINITE);
+        CloseHandle(thread);
+#else
+        pthread_join(thread, NULL);
+#endif
+        running = 0;
+        paused = 1;
+    }
+}
+
 void disc_hold_start(const char* disc_path) {
+    static int hooked;
     const char* e = getenv("MVC2_DC_HOLD");
     if ((e != NULL && atoi(e) == 0) || (running && strcmp(dir, disc_path) == 0)) {
         return;
     }
-    disc_hold_drop();
-    snprintf(dir, sizeof dir, "%s", disc_path);
-    if (dc_image_mounted()) {
-#ifdef MVC2_MISTER
-        list_image();
-#else
-        return;     /* read by the game's thread alone (dc_image.c takes no lock here) */
-#endif
-    } else {
-        list_folder();
+    if (!hooked) {
+        atexit(disc_hold_pause);
+        hooked = 1;
     }
+    if (paused && strcmp(dir, disc_path) == 0 && filled) {
+        return;
+    }
+    if (!(paused && strcmp(dir, disc_path) == 0)) {
+        disc_hold_drop();
+        snprintf(dir, sizeof dir, "%s", disc_path);
+        if (dc_image_mounted()) {
+#ifdef MVC2_MISTER
+            list_image();
+#else
+            return;     /* read by the game's thread alone (dc_image.c takes no lock here) */
+#endif
+        } else {
+            list_folder();
+        }
+    }
+    paused = 0;
     stop = 0;
 #ifdef _WIN32
     running = (thread = CreateThread(NULL, 0, fill_main, NULL, 0, NULL)) != NULL;
@@ -381,16 +410,8 @@ void disc_hold_start(const char* disc_path) {
 
 /* the arcade's start, after a netplay switch */
 void disc_hold_drop(void) {
-    if (running) {
-        stop = 1;
-#ifdef _WIN32
-        WaitForSingleObject(thread, INFINITE);
-        CloseHandle(thread);
-#else
-        pthread_join(thread, NULL);
-#endif
-        running = 0;
-    }
+    disc_hold_pause();
+    paused = filled = 0;
 #ifdef MVC2_MISTER
     hunks_free();
 #endif

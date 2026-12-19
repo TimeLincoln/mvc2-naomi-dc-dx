@@ -1,6 +1,11 @@
 /* Servbot's player effect 00: a marker that stands beside him for as long as his animation
    group stays, drifting a little (no 0 also puts up the effect pl_shadow_set draws). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 static void pls3a_00_main( PLAYER_WORK *ew );

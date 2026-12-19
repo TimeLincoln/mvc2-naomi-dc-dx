@@ -1,6 +1,10 @@
 /* Tron Bonne's player effect 04: the ten marks that run in from the edge of the screen, one
    after another, while she is in a win pose, and stop at their places. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* each mark's draw priority, its speed, the frames it waits and the frames it runs */

@@ -1,6 +1,13 @@
 /* SonSon's Shienbu shots (character 14's shot 00): three monkeys, each thrown on its own path; one
    spins and flies on until it hits or leaves the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl14_def.h"
 

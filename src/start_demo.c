@@ -1,6 +1,19 @@
 /* The start demo: the screen before a fight that shows the two teams, where holding buttons
    changes who goes first. */
-#include "player.h"
+#include "key.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
 
 #define SKIP_SW	0x360	/* the buttons that end the demo early */
 

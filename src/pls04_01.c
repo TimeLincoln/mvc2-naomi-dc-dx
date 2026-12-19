@@ -2,6 +2,10 @@
    one drawn over the other beside the opposing point character. Each plays one animation and
    stays until it is done and Anakaris has left the win. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 static void pls04_01_main( PLAYER_WORK *ew );

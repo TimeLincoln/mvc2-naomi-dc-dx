@@ -1,6 +1,9 @@
 /* DM0F, the first page of SECRET FACTOR: the characters opened, an icon each, one picked from the
    list with its picture and number, and the lines of what was bought, with a cursor. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 #include "nl.h"
 #include "key.h"
 #include "dm.h"

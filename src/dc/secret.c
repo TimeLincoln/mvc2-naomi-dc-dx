@@ -1,6 +1,18 @@
 /* The home game's SECRET FACTOR, the system's task 3 in mode 6: its menu and the shop that sells
    characters, their second colours and the extras for points. */
 #include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "fade.h"
+#include "fog.h"
+#include "bright.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

@@ -2,6 +2,10 @@
    starts at a random place and falls, shrinking, until it reaches the ground, where it is set up
    again and leaves a puff (set05_02). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 set05_01_spd = { 0.0f, 0.0f, 0.0f } ;
 static VEC3 set05_01_acc = { 0.0f, -1.0f, 0.0f } ;

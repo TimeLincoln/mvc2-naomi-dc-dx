@@ -1,6 +1,13 @@
 /* DM0D, the entry screen: the player's number typed on the keyboard, today's date, and a choice
    that goes on to the memory card or back to the menu. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sys_trans.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm0d.h"
 

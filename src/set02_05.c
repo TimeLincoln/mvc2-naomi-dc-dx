@@ -2,6 +2,10 @@
    lit parts riding on it (objects 42 and 43 that fade their colour, and 44), and a second model
    (object 41) that turns and fades its colour. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "o_sub1.h"
 
 /* the model's own work, from unk_d0: [1] the frames it holds at its stop, [2] the height it stops at */
 typedef struct SET02_05_LOCAL_W {

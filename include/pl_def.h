@@ -3,6 +3,8 @@
 #ifndef PL_DEF_H
 #define PL_DEF_H
 
+#include "fighter.h"
+
 /* pl_stance */
 #define STANCE_STAND	0
 #define STANCE_CROUCH	1
@@ -14,9 +16,6 @@
 
 /* the stick held away from the opponent, in pl_sw_now */
 #define BACK			0x0400
-
-/* the camera back to its usual mode */
-#define SCR_EXCEP_SET	scr_excep_set( pl_w, 0, 0 )
 
 /* a new attack: it can hit again. A list of statements, not a block */
 #define HIT_RESET( pl )	\
@@ -102,6 +101,33 @@
 #define	N_CMD_ATCK		34	/* the down-forward attack (pl_cmd_atck_ck, pl_tbl[15]) */
 
 #define	ATCK_H			1
+
+/* the hit table's first records, the same for every character (M is a chain's second press); each
+   character's own records follow, from 0x12, as plXX_at_ names in plXX_def.h */
+#define ATCK_STAND_LP	0x00
+#define ATCK_STAND_MP	0x01
+#define ATCK_STAND_HP	0x02
+#define ATCK_STAND_LK	0x03
+#define ATCK_STAND_MK	0x04
+#define ATCK_STAND_HK	0x05
+#define ATCK_CROUCH_LP	0x06
+#define ATCK_CROUCH_MP	0x07
+#define ATCK_CROUCH_HP	0x08
+#define ATCK_CROUCH_LK	0x09
+#define ATCK_CROUCH_MK	0x0a
+#define ATCK_CROUCH_HK	0x0b
+#define ATCK_JUMP_LP	0x0c
+#define ATCK_JUMP_MP	0x0d
+#define ATCK_JUMP_HP	0x0e
+#define ATCK_JUMP_LK	0x0f
+#define ATCK_JUMP_MK	0x10
+#define ATCK_JUMP_HK	0x11
+
+/* from the animation frame: cg_atck_flag and cg_end_flag */
+#define CG_ATCK_NG	0x20	/* no chain, special or hyper cancel on this frame */
+#define CG_ATCK_ON	0x80	/* the attack's active frames (its hit boxes are out) */
+#define CG_ATCK_ALL	0xe0	/* mask: any part of an attack under way */
+#define CG_END		0x80	/* the animation's last frame: it goes on from CHAR_DATA's loop_ofs */
 
 /* pl_char_set() animation groups */
 #define	Char_Stand		0	/* standing and walking */

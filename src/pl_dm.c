@@ -1,5 +1,15 @@
 /* Holding a thrown player in place, and the reactions to being hit: the state machine by dm_no. */
 #include "player.h"
+#include "vec.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "em_play.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "pl_sub.h"
 #include "pl_char_old.h"
 #include "pl_act.h"
 

@@ -1,6 +1,10 @@
 /* Wolverine's effect 01 (character 07's shot 01): two layers of a slash at the height of the
    opponent he has caught. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl07_def.h"
 

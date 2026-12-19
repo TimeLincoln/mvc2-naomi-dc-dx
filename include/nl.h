@@ -1,7 +1,17 @@
-/* The NAOMI graphics library's (Kamui's nl) calls the game makes, and the types they take that
-   player.h doesn't hold, as the SDK declares them. player.h includes it. */
+/* The NAOMI graphics library's (Kamui's nl) calls the game makes, and the types they take, as the
+   SDK declares them. */
 #ifndef NL_H
 #define NL_H
+
+#include "vec.h"
+
+/* a texture's header, as Kamui's */
+typedef struct NLthd {
+	Sint16	width, height;
+	Sint32	type;
+	void	*address;
+	Sint32	globl_index;
+} NLthd;
 
 /* a sprite to draw (nlSprPut) */
 typedef struct NLsprarg {

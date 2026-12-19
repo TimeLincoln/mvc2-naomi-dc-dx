@@ -1,5 +1,9 @@
 /* The flashes, rings and spreading shapes of a throw's release (`nage_nuke`). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the release's fades: the flash, the two rings and the shape that spreads, a value per frame */
 static Float nage_nuke_fade0_tbl[15] = {

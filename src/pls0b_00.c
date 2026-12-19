@@ -3,6 +3,11 @@
    Star, Hyper Stars & Stripes and Hyper Charging Star, and the flash where his thrown shield hits.
    A piece follows its master (or the work it rides on, ef_w). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl0b_def.h"

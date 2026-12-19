@@ -2,6 +2,11 @@
    fourteen kinds, picked by the setter, each follows the player through the hyper combo and ends
    with it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

@@ -1,6 +1,9 @@
 /* The network menu's memory card dialogs, and the page that sends the score attack's best to Capcom's
    site: an HTML form with the player's records as hidden inputs, made in upload_buf. */
-#include "player.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
 #include "vms.h"
 #include "shinobi.h"
 

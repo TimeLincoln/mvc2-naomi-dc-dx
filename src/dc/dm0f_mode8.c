@@ -1,6 +1,9 @@
 /* DM0F, mode 8's menu: its three sheets' items, the one Sys->r_no_4 points at glowing, each
    with its frame, its shadow and its name drawn on it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

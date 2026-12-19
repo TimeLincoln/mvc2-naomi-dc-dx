@@ -1,6 +1,9 @@
 /* The combo counter, and the score: the points for hits, throws and combos, and the bonuses at
    the end of a round, added up in BCD. */
 #include "player.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "combo.h"
 
 static Uint8 bcd_add( Uint8 a, Uint8 b );
 static Uint32 bcd_conv( Sint32 n );

@@ -2,6 +2,9 @@
    all play a 49-key curve at 5 frames a key (a table of times), the first as turns, the others as
    places, and the fifth of the seven steps its routine_1 each frame. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

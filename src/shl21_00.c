@@ -3,6 +3,13 @@
    on him while his own does, types 7 and 8 the shots of the Somersault Shell and Somersault
    Justice, which fly up and ahead, and type 11 the three booms of Sonic Break that weave. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl21_def.h"
 

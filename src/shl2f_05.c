@@ -1,6 +1,12 @@
 /* Silver Samurai's effect 05 (character 2f's shot 05): a spark that flies up and round in a
    circle beside him, growing and shrinking, and the spark it leaves behind it each frame. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

@@ -1,6 +1,11 @@
 /* Psylocke's player effect 01: the sparks that scatter from her position, by type (0 the
    small ones, 1 the others, thrown up and against her speed). */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 static void pls08_01_main( PLAYER_WORK *ew );

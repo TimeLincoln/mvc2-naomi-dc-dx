@@ -1,6 +1,11 @@
 /* Ken's hadouken (character 27's shot 00): type 0 flies along the ground until it hits, is struck
    or slows to a stop; type 1 is the one thrown in the air, which comes to a stop when it lands. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl27_def.h"
 

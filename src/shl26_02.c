@@ -2,6 +2,9 @@
    animations and follows it, until he leaves it. The Psycho Crusher sets type 0, on the ground and
    in the air; nothing sets types 1 and 2. */
 #include "player.h"
+#include "hit_work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl26_def.h"
 

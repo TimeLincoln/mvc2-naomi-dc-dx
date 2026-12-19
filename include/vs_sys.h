@@ -1,6 +1,9 @@
-/* The fight (vs_sys.c): VS_SYS_WORK and the steps of its progress. player.h includes it. */
+/* The fight (vs_sys.c): VS_SYS_WORK and the steps of its progress. */
 #ifndef VS_SYS_H
 #define VS_SYS_H
+
+#include "pl_data.h"
+#include "pl_work.h"
 
 /* the versus game's state */
 /* vs_st: the fight's progress */
@@ -105,6 +108,7 @@ extern void vs_sys_move( void );
 extern void side_flag_clr( void );
 extern int side_flag_get( int side );
 extern void naomi_level_disp( void );
+extern int pl_win_end_ck( PLAYER_WORK *pl_w );
 #ifdef TARGET_DC
 extern void vs_rule_set( VS_SYS_WORK *vs_w );	/* the game speed's frame rate: the training menu sets it again */
 #endif

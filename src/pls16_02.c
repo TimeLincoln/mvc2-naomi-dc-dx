@@ -1,6 +1,10 @@
 /* Marrow's player effect 02: the mark that stays at her side while she keeps one animation (type 0)
    and the one that drops from it (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

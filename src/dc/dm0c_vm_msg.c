@@ -1,6 +1,10 @@
 /* DM0C, the memory card window's message: its lines by vms_work.vm_msg[0], with the points earned and
    the card's port drawn in, gone when the message changes. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 
 void vm_msg_move( PLAYER_WORK *w ) ;

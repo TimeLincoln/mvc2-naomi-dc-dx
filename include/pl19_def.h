@@ -2,6 +2,8 @@
 #ifndef PL19_DEF_H
 #define PL19_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl19_sp_bubble	0	/* bubbles that hold whoever they touch */
 #define	pl19_sp_storm	1	/* shots in every direction (hyper) */

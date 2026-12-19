@@ -3,6 +3,10 @@
    out. The cards, the team tag and the cursor follow, each a file of its own (ef05_card.c,
    ef05_tag.c, ef05_cur.c). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static Sint8 unk_0C2FB498;

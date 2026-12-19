@@ -1,6 +1,10 @@
 /* The training menu's yes/no window and its cursor on the pause's list, shown while
    training_work.menu_disp is 5. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

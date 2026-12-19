@@ -2,6 +2,17 @@
    and hyper combos, throws and the partner moves. */
 #define UNK_1C4_OLD
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_com.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl_color_old.h"
 #include "o_sub1.h"

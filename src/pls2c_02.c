@@ -2,6 +2,11 @@
    as Magneto is the one holding: a copy of the held player that sheds pieces (type 0), the pieces
    that fall (types 1 to 4) and the ones those throw off (types 0x80 to 0x87). */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 /* a piece's own work, in obj_flag and unk_d0: where it hangs from his body */

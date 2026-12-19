@@ -1,6 +1,12 @@
 /* Venom's Venom Web (character 0e's shot 01): four parts set together; part 0 hits and catches the
    enemy, and they all go when Venom leaves the move. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl0e_def.h"
 

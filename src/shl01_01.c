@@ -1,6 +1,11 @@
 /* Zangief's breath (character 01's shot 01): it stays in front of him while he breathes, hits for
    a time set by the strength, and tells him when it is done. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl01_def.h"
 

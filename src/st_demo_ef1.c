@@ -1,6 +1,9 @@
 /* The start demo's six pictures (kind 5): each slides in 30 frames from the
    first to the second place its table gives it, until the demo's step passes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where each starts and stops */
 static const VEC3 st_demo_ef1_pos_tbl[12] = {

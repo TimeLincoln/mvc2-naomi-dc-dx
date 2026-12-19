@@ -1,6 +1,13 @@
 /* Jin's effect 02 (character 37's shot 02): the beam of his Blodia Punch. It runs out across the
    screen from his side, hits, shakes the screen, and then draws back. */
 #include "player.h"
+#include "vec.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl37_def.h"
 

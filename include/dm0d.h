@@ -2,6 +2,8 @@
 #ifndef DM0D_H
 #define DM0D_H
 
+#include "types.h"
+
 extern void obj_uv_clear( void *obj ) ;
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

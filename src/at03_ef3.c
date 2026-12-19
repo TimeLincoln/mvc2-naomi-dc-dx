@@ -2,6 +2,10 @@
    six at the counts it picks. Each is the demo's model 26 at a place and size of its own, which
    grows and flashes with a sine for 60 frames. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef3_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef3_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

@@ -1,6 +1,9 @@
 /* Storm's player effect 01: a copy of her sprite, by type and side, that shows an animation
    of group 27 at her place and ends with her animation. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 static void pls2a_01_main( PLAYER_WORK *ew );

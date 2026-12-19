@@ -1,6 +1,9 @@
 /* Psylocke's player effect 00: a copy of her sprite that follows the screen's centre and, by
    type, carries her across it (type 0) or only stays in view (type 1) until its animation ends. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "pl_char.h"
 #include "pl08_def.h"
 

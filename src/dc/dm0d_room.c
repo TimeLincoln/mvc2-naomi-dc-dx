@@ -1,6 +1,11 @@
 /* DM0D, the room list: the lobby's rooms, a cursor on the area and one on the room, the list's
    lines with each room's players and whether it is open, and the marks for the two buttons. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
 #include "nl.h"
 #include "dm0d.h"
 

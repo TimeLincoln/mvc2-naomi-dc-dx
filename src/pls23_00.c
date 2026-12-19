@@ -2,6 +2,9 @@
    his animation lasts, type 1 a piece that is thrown out, bounces on the ground and blinks away,
    type 2 is put at his side and ends at once. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the effect's own work, from obj_flag */

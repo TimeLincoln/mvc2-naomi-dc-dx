@@ -4,7 +4,7 @@
 
    lib2b_tbl     the lists, by number.
    lib2b_cmd_NN  a list, in the commands of cpu_cmd.h. A jump in one names another of them. */
-#include "player.h"
+#include "types.h"
 #include "pl2b_def.h"
 #include "cpu_cmd.h"
 

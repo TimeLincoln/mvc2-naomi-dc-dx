@@ -2,6 +2,14 @@
    him, takes the opponent it hits, steers with the stick while it holds him, and then drags him
    along Magneto's side. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl2c_def.h"

@@ -1,6 +1,8 @@
 /* DM0D, the memory card window: its frame and its message's lines by vms_work.vm_msg[0], with the
    yes/no cursor, gone when the message changes. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

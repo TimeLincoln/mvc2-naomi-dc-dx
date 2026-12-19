@@ -1,6 +1,18 @@
 /* Abyss, third form (character 1a): command checks, the dash, appearance, win and lose scenes,
    special moves, throws, the change on a KO and the computer player. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "fade.h"
+#include "effect.h"
+#include "pl_com.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl1a_def.h"

@@ -1,6 +1,11 @@
 /* Silver Samurai's player effect 03: the spark in front of him that blinks while his attack is on
    and ends when the attack hits. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl2f_def.h"
 

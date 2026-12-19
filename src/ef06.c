@@ -3,6 +3,11 @@
    three hyper levels and one while it is lit), their texture scrolling, and the pieces (rings and
    flying bits) that come and go with them. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "o_sub1.h"
 
 extern void obj_uv_begin( int *src, void *obj );	/* the texture scroll: begin on two models */
 extern int obj_uv_next( void );	/* the next piece of them, 0 while there is one */

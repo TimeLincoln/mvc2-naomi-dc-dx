@@ -1,5 +1,9 @@
 /* Amingo's player effect 01: the shapes that show beside him or on the effect he made, by type (0 to 8). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl15_def.h"
 

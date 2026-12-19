@@ -1,6 +1,11 @@
 /* Captain Commando's player effect 02: the copy of the thrower that shakes beside the player he
    throws, at random spots, while the throw's hit lasts. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl38_def.h"
 

@@ -1,6 +1,10 @@
 /* DM0D, the lobby's record panel: its plates, the player's name, record and play time, the five
    items that slide in and turn when chosen, the strip that runs under them, and two messages. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

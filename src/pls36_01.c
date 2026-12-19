@@ -1,6 +1,9 @@
 /* Thanos's player effect 01: the shadow figures of Gauntlet Space, a pair that stays beside
    him with the two works that fly out of it, shown in his animation group 22. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl36_def.h"
 

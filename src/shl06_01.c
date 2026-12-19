@@ -3,6 +3,13 @@
    his colours; it lays down a trail of works (type 1), each one following the one made before it
    and showing his beam pose. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl06_def.h"
 
 extern void get_2d_pos( VEC3 *pos, Float *scr );

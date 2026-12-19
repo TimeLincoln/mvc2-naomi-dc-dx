@@ -1,6 +1,10 @@
 /* The dust where a fighter is thrown against the screen's edge (kind 7 works):
    a puff that stands at the wall and dims, and a flat piece that steps through seven pictures. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static void wall_dust_main( PLAYER_WORK *ew ) ;
 

@@ -1,6 +1,10 @@
 /* DM0C, the home game's main menu: the ring of mode lines, the cursor and the mode's title, and
    the wall paper behind the menus, its texture scrolled. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "shinobi.h"
 #include "dm.h"
 

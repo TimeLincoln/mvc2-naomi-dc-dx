@@ -1,6 +1,11 @@
 /* Abyss's second form (character 19) player effects, 16 kinds by type: the sparks where he is hit, and the
    marks that ride on him or on the screen while he does his specials, each placed by pls19_00_tbl. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl19_def.h"

@@ -1,6 +1,11 @@
 /* DM0D, the lobby's windows: a window that slides in with its frame pieces, its title and moving
    picture, the cursor on its items, and the page of a player's profile. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

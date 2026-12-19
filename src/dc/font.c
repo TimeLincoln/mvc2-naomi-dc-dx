@@ -1,6 +1,7 @@
 /* The network's text font: the console's fonts loaded whole, and a cache of their glyphs made
    into common textures as they are needed, two buffers of FONT_SLOT taken in turn. */
-#include "player.h"
+#include "libc.h"
+#include "system.h"
 #include "nl.h"
 #include "shinobi.h"
 #include "load.h"

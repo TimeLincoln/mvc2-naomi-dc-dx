@@ -2,6 +2,12 @@
    Gem hyper combo. A head (type 0) swells and flies out while five parts (type 1) hold their places
    around it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "o_sub1.h"

@@ -1,7 +1,11 @@
 /* The stage's set-up (the objects of each stage are setXX_YY.c): the fog, the
    background colour and the light a stage starts with, the table of the objects each stage sets
    (kind 5 works), and how a fight changes the fog and the sky of two stages as it goes on. */
-#include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "work.h"
+#include "back_color.h"
+#include "light.h"
 
 /* the objects of each stage: setXX_YY_set sets the YYth object of stage XX */
 extern void set00_00_set( void ) ;

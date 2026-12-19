@@ -1,6 +1,8 @@
 /* Stage 03's own code that is not an object's set-up: the lit parts of object 7, each of which
    changes from one model to another by a table. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* which of each part's two models shows, for each of the table's rows */
 static Sint32 set03_07_on_tbl[8][3] = {

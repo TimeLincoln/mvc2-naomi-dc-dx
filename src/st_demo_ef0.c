@@ -2,6 +2,9 @@
    tables of 42 keys, blending the three keys around the count with a quadratic spline, five frames
    to a key, and keeps going while the start demo runs. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

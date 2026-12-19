@@ -2,6 +2,15 @@
    Launcher, on the strength of the buttons held; type 1 a rocket of the Rocket Launcher
    hyper combo; type 2 the rocket that ends Tyrant Escape, which counts as the other side's. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl11_def.h"
 

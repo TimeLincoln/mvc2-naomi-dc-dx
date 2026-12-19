@@ -2,6 +2,13 @@
    fist, standing (type 0) or crouching (type 1). Type 2 hits as the snapback, but nothing sets it.
    The head (sub_type 0) keeps the chain's count and a part follows the one before it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl34_def.h"
 
 /* the effect's own work, at obj_mtx */

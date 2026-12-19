@@ -1,6 +1,12 @@
 /* Strider's effect 04 (character 05's shot 04): the four copies of Strider that his hyper throw
    puts round the thrown player, each slashing through him from a random side. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl05_def.h"

@@ -3,6 +3,11 @@
    type 2 and three pairs of type 3. The pieces ride out from it and are freed when they leave the
    screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 static void pls05_01_main( PLAYER_WORK *ew );

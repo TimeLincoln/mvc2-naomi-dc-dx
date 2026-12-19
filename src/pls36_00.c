@@ -1,6 +1,11 @@
 /* Thanos's player effect 00: the sparks and chips that fly off the blasts of Gauntlet Reality
    (shl36_01): type 0 falls and breaks into three of type 1, which fall and go out at the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl36_def.h"
 

@@ -1,6 +1,12 @@
 /* Abyss's second form's thrown shot (effect 02): it flies out along one of 32 directions, turned
    to face the way it goes, until its time is up or it leaves the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl19_def.h"
 

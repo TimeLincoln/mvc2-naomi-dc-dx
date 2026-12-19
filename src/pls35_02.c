@@ -1,6 +1,11 @@
 /* Blackheart's player effect 02: the pieces that come up out of the ground round him in his
    entrance and fly up off the screen, showing a short animation by their type. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl35_def.h"
 
 /* where each type ends, from the ground */

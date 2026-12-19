@@ -1,6 +1,9 @@
 /* Strider's player effect 02: a mark set on the player's position for a number of frames. It
    is dropped when the player is hit, kept still while he is in hit stop, and may flicker. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static void pls05_02_main( PLAYER_WORK *ew );
 

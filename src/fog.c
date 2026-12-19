@@ -1,6 +1,10 @@
 /* The fog: a table that fades the far polygons into a colour, made each frame from fog_work and
    sent in the vertical blank. */
-#include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "scr.h"
+#include "work.h"
+#include "fog.h"
 
 /****************************************************************/
 /*			Clear the fog										*/

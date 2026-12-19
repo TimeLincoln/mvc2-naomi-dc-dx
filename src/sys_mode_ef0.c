@@ -1,6 +1,8 @@
 /* A still model of the demo before the attract's end (kind 5 work): the model 8
    of obj_dm09, made when sys_mode.c's count reaches 0xeb. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 static void sys_mode_ef0_main( PLAYER_WORK *ew ) ;
 

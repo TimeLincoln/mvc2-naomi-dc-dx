@@ -1,6 +1,9 @@
 /* DM10, the memory card menu message's yes/no: a window that opens, its two answers and the cursor on the
    one in vms_work.vm_msg[1] (bit 7 once it is chosen, 0xff to close). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

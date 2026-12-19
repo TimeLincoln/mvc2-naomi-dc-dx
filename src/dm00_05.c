@@ -1,6 +1,10 @@
 /* Damage work 05 (work kind 10, 0x0005): while the player is in his bounce off the screen's edges
    (pl_sp_type 4, act 29, animation group 22), it keeps him inside the edge his animation names. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static void dm00_05_main( PLAYER_WORK *ew );
 

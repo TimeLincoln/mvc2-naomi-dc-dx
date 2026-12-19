@@ -1,6 +1,12 @@
 /* Storm's effect 01 (character 2a's shot 01): the two twisters of her Double Typhoon (sp_dtyphoon),
    side by side at her opponent's feet, and the two pieces each one stacks above itself. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2a_def.h"
 

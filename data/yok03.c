@@ -9,7 +9,8 @@
    yok03_cmd_AA     the answer's lists: a pick is a number in this table.
    yok03_cmd_AA_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name
                     a list of lib03.c. */
-#include "player.h"
+#include "pl_data.h"
+#include "pl_def.h"
 #include "pl03_def.h"
 #include "cpu_cmd.h"
 

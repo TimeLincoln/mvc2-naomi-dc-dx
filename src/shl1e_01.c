@@ -2,6 +2,10 @@
    where he is, and the twelve parts it makes; each part strikes on its turn, as the head's count
    comes to it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl1e_def.h"
 

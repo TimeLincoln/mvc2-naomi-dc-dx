@@ -1,6 +1,8 @@
 /* Stage 08's object 7, which nothing calls: a model whose texture slides along u
    once every thousand frames. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

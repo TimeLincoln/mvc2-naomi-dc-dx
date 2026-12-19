@@ -2,6 +2,8 @@
    glow_timer runs. A hidden work (type 0) puts out a copy of her in another colour every four frames
    (type 1), which stays 23 frames and blinks out. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl0a_def.h"
 

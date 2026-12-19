@@ -1,6 +1,9 @@
 /* DM0D, two tabs: a frame of eight pieces, a pulsing cursor on the tab the list shows, and the
    tabs' title. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

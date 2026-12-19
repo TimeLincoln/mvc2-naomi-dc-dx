@@ -2,6 +2,12 @@
    from its own place by him in its own direction. They slow down on the way and flicker away a few
    frames after a hit. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl37_def.h"
 

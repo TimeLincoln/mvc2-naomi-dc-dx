@@ -1,6 +1,9 @@
 /* DM0C, the memory card window's frame: its texture scrolled, and its parts gone when the window's
    state moves on. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm.h"
 
 void vm_win_move( PLAYER_WORK *w ) ;

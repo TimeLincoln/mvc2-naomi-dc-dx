@@ -2,6 +2,10 @@
    model follows, turning a vector by the key's angles to place itself, with eight models riding on
    it. The three models that swing about it are set07_00b.c. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

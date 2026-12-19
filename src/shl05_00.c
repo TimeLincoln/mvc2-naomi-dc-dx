@@ -1,6 +1,13 @@
 /* Strider's effect 00 (character 05's shot 00): two works that circle him while his timer lasts,
    the second showing the timer gauge; each puts out a shl05_01 while a button is held. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl05_def.h"
 

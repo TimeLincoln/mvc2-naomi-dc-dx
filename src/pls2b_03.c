@@ -1,6 +1,9 @@
 /* Sabretooth's player effect 03: a string of twelve copies of his sprite behind one that comes
    in from the screen's corner, each following the one before it (kind 0 and 1 go opposite ways). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

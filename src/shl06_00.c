@@ -2,6 +2,12 @@
    (type 0) and crouching (type 1), and its other forms (types 2 to 4). While it flies it flashes
    Cyclops's colours. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl06_def.h"
 

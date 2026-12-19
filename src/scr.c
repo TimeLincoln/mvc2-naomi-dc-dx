@@ -1,6 +1,12 @@
 /* The camera: scr_work's eye and the point it looks at, the projection, the fight camera's modes
    across and up and down, the paths of set keys, the screen quake and the screen's edges. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

@@ -2,6 +2,12 @@
    her animation, type 2 is the stream of sparks round the player she holds (it makes type 3, small
    hits that stay on it) and type 4 is the piece that drops from the top of the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl20_def.h"

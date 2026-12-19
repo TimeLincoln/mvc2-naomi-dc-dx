@@ -986,6 +986,7 @@ static void unpack_progress(uint32_t done, uint32_t total) {
 
 /* a long unpack's screen: its text, then the bar of unpack_progress */
 void ctr_unpack_screen(const char* text) {
+    ctr_render_unpacking(text != NULL);
     consoleClear();
     if (text != NULL) {
         printf("%s", text);
@@ -1053,10 +1054,20 @@ static int rom_open(const char* dir) {
                "turn off the 3DS or take out the\nSD card.\n", dir, naomi_rom_image_name());
         unpack_progress(0, 1);
         host_log("unpacking the ROM set into %s", path);
-        if (!naomi_rom_make_image(dir, path, unpack_progress) || !open_raw(path, &fh_main)) {
-            host_log("could not unpack the ROM set into %s", path);
-            consoleClear();
-            return 0;
+        ctr_render_unpacking(1);
+        {
+            u64 t0 = svcGetSystemTick();
+            int made = naomi_rom_make_image(dir, path, unpack_progress);
+            double s = (double)(svcGetSystemTick() - t0) / SYSCLOCK_ARM11;
+            ctr_render_unpacking(0);
+            if (made) {
+                host_log("ROM set unpacked in %.1f s (%.1f MB/s)", s, s > 0 ? 136.0 / s : 0.0);
+            }
+            if (!made || !open_raw(path, &fh_main)) {
+                host_log("could not unpack the ROM set into %s", path);
+                consoleClear();
+                return 0;
+            }
         }
         printf("\n\nDone. The set's other files can be\ndeleted now.\n");
         consoleClear();

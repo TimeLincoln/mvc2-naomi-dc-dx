@@ -1,6 +1,9 @@
 /* Spiral's player effect 00: pieces that stand by her while her animation lasts: her entrance's,
    which starts, waits and plays on (0); the win pose's (1) and Metamorphose's (2) follow her. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl31_def.h"
 

@@ -1,7 +1,11 @@
-/* The effects and shots: the work of one, the common effects' routines, then the damage effects'
-   (dmXX_YY), the stage's (setXX_YY) and each character's (plsXX_YY, shlXX_YY). player.h includes it. */
+/* The effects and shots: the work of one, the common effects' routines (burst_ef.c's are in
+   burst_ef.h), then the damage effects' (dmXX_YY), the stage's (setXX_YY) and each character's
+   (plsXX_YY, shlXX_YY), with the tables their modules share. */
 #ifndef EFFECT_H
 #define EFFECT_H
+
+#include "vec.h"
+#include "pl_work.h"
 
 /* An effect or shot is a PLAYER_WORK too, taken from the pool (work_get), of which it has only
    the part before act_st. Its master_w made it, routine_0 and routine_1 run it, type and sub_type
@@ -27,11 +31,9 @@ extern void pl_shadow_set( PLAYER_WORK *pl_w );
 extern void hit_mark_set1( PLAYER_WORK *pl_w, VEC3 *ofs, int no );
 extern void catch_hit_mark_set( PLAYER_WORK *pl_w, VEC3 *ofs );
 extern void land_dust_set( VEC3 *pos, int no );
-extern void burst_none( VEC3 *pos, int no );
 extern void pl_shadow_set( PLAYER_WORK *w );
 extern void halo_ef_set( PLAYER_WORK *pl_w );
 extern void hitmark_set( VEC3 *pos, Uint16 dir, int a, Uint8 b );
-extern void burst_set( PLAYER_WORK *pl_w, VEC3 *pos, Uint8 n, Uint16 flags );
 extern void land_ef_set( VEC3 *pos, Sint8 no );
 extern void dust_ofs_set( PLAYER_WORK *pl_w, VEC3 *ofs, Float a, Float b );
 extern void dash_ef_set( PLAYER_WORK *pl_w );

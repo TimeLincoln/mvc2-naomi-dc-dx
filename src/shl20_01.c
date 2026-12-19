@@ -2,6 +2,16 @@
    in from the edge of the screen and, if it takes hold of the opponent, carries him through the
    hold; it tells her through her tlocal how the move is going. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl20_def.h"
 

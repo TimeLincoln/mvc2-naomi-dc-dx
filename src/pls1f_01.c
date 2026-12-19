@@ -1,5 +1,8 @@
 /* B.B. Hood's player effect 01: its setter, its main, and the speed tables its other file reads. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl1f_def.h"
 
 /* which way it turns, picked at random: 0, 0, +1 and -1 */

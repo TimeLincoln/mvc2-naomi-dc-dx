@@ -2,6 +2,14 @@
    the piece left where he came in, which smokes and bursts; 2 a puff of smoke that drifts up;
    3 a piece that rides his frame in the tackle; 4 the smoke he sheds while his vital is low). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 static void pls3a_02_main( PLAYER_WORK *ew );

@@ -3,6 +3,14 @@
    hit beside him of his normal attacks, launcher, snapback and throws, laid out by a table (type
    1); and the Shoulder Cannon's shots, which fly forward from him and burst (type 2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

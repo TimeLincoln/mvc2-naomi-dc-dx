@@ -1,6 +1,10 @@
 /* Stage 07's object 2: three models (objects 15 to 17 of the stage's file) that bob up and down
    about a height of their own, each started a third of the way on from the one before. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

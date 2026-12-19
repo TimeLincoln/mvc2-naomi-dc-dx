@@ -1,6 +1,15 @@
 /* Servbot's effect 02 (the module writes 0x3a01 as its number, as shl3a_01 does): a piece
    that flies off him, drifts with the stick, then falls and fades. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl3a_def.h"
 

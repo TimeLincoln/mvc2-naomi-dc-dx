@@ -2,6 +2,9 @@
    ranking's file that slides in from its start to its place over 30 frames, then turns on the spot
    (types 0 and 1) or with the continue count (type 2) while its texture slides. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

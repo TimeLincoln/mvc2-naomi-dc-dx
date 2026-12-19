@@ -1,6 +1,9 @@
 /* Damage work 03 (work kind 10, 0x0300): the colour flash on a player who is being hit by the
    element 2 (or none), the partner of dm00_02; it runs 150 frames at most and ends with its colour. */
 #include "player.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_color.h"
 
 extern void dm_ef2_set( PLAYER_WORK *pl_w );

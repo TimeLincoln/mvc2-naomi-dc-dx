@@ -1,6 +1,10 @@
 /* Sakura's effect 01 (character 22's shot 01): the swarm of petals of her dark Shinkuu Hadouken. Type 0
    is the master that stays with her and makes twelve petals, type 1, which follow it in a line. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl22_def.h"
 

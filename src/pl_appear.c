@@ -1,6 +1,13 @@
 /* The work that brings a fighter back into the fight after a KO: it follows him for a second, then
    starts his character's own entrance, or the common one, and blinks while that runs. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
 
 static void pl_appear_main( PLAYER_WORK *ew );
 

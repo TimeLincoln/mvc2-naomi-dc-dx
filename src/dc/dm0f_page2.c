@@ -1,6 +1,11 @@
 /* DM0F, the second page of SECRET FACTOR: its parts, the cursor that slides down its five lines,
    the arrows lit while it can move, and the scrolled back. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 #include "nl.h"
 #include "key.h"
 #include "dm.h"

@@ -1,6 +1,8 @@
 /* Marrow's player effect 03: the shape that stays on her while she keeps one animation and shows the
    frame her cg_flag1 asks for, one frame behind (type 0 and 1 differ in the animation). */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl16_def.h"
 

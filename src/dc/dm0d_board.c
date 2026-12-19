@@ -1,6 +1,10 @@
 /* DM0D, the board of the two players' records: their names, wins and losses, with pieces that
    pulse, scroll and follow whose record is shown. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

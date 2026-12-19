@@ -1,5 +1,9 @@
 /* The select scene's cursor and its pieces (kind 5 works). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 #include "select.h"
 
 extern void move_set_z( PLAYER_WORK *wk, Sint32 time, Float z, Sint8 z_type );

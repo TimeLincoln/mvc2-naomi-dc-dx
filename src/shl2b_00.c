@@ -1,6 +1,12 @@
 /* Sabretooth's effect 00 (character 2b's shot 00): the claws of his two ground attacks (Birdie and
    Hyper Birdie) as they swing out, strike and come back, with the bits (shl2b_01) that fly off. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

@@ -2,6 +2,10 @@
    with finish_ef_set beside flash_finish_set): three models that fly past the camera, one that carries
    another along, each turned to face the eye. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 
 static void finish_a_set( PLAYER_WORK *ew ) ;
 static void finish_b_set( PLAYER_WORK *a_w ) ;

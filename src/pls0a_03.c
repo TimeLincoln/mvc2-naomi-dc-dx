@@ -1,6 +1,10 @@
 /* Rogue's effect 03 (her pls0a): the hit that goes with an animation frame of hers, put
    out by her routines in her place: a spark of 32 frames facing one way or the other. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls0a_03_main( PLAYER_WORK *ew );

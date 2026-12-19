@@ -2,6 +2,9 @@
    three of them that bob beside him and burst when the spin is over; type 1 is the glow that
    follows him. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl37_def.h"
 

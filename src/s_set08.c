@@ -2,6 +2,11 @@
    slides while it fades in and out through the fight (the entry s_set08_set is called from
    set08_00.c). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "flashing.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

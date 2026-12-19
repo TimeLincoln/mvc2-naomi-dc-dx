@@ -1,6 +1,12 @@
 /* Tron Bonne's effect 01 (character 10's shot 01): a Servbot thrown forward, who lands, turns
    round and runs off the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl10_def.h"
 

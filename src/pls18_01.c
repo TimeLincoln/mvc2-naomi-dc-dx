@@ -1,6 +1,10 @@
 /* Abyss's (character 18) player effects of the second kind, 26 by type: a picture of him that comes in
    beside him, rushes to him and sets off the marks of pls18_00 on him. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl18_def.h"
 

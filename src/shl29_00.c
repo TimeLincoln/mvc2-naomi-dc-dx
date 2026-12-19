@@ -2,6 +2,12 @@
    rocks: type 0 an animation that rides on him, type 1 a row of hits placed out in front of him
    one after another. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* how many frames each hit waits, and how far in front of him it falls, by his level and which hit */

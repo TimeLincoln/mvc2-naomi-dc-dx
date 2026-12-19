@@ -2,6 +2,11 @@
    follow his sprite (0, 1 and 4), one that stands on the ground (2), one that blinks beside him
    (3) and one that shows the frame his animation asks for, from a table (5). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl2c_def.h"

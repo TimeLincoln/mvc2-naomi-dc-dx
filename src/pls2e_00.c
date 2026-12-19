@@ -4,6 +4,10 @@
    Destroyer's column of ten (5); the air Smart Bomb's two (6); and the flight's piece on the ground
    (7). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

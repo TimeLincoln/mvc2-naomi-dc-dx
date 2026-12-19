@@ -1,6 +1,9 @@
 /* Small routines of the select scene's kind 5 works, after the cells: the mark at a character's
    own assist type (the arcade's routine is empty), and a work's steps: hide it, hide and free it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void sel_dummy_1( PLAYER_WORK *w );
 void sel_hide( PLAYER_WORK *ew );

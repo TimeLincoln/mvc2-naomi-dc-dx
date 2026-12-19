@@ -2,6 +2,8 @@
 #ifndef PL_COLOR_H
 #define PL_COLOR_H
 
+#include "pl_work.h"
+
 extern void pl_color_set( PLAYER_WORK *pl_w, Uint16 no );
 
 #endif

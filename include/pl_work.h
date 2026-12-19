@@ -3,6 +3,10 @@
 #ifndef PL_WORK_H
 #define PL_WORK_H
 
+#include "key.h"
+#include "vec.h"
+#include "pl_data.h"
+
 /* one command being read from the stick and buttons */
 typedef struct COM_WORK {
 	Uint8	step;	/* 000: the step reached, an index of the reader's jump table; 0 waits for the start */
@@ -34,6 +38,11 @@ typedef union {
 	Sint32	l;
 	Float	f;
 } CPU_PRM;
+
+/* a model's alpha and fade colour, the 16 bytes at PLAYER_WORK's 074 that effects copy whole */
+typedef struct FADE_COL {
+	Float	trnsl, r, g, b;
+} FADE_COL;
 
 typedef struct PLAYER_WORK {
 	Uint8	be_flag;		/* 000: set while the work is in the fight */
@@ -555,26 +564,6 @@ typedef struct PLAYER_WORK {
 #define ATCK_NO_MASK	0x7f	/* the attack's number, which indexes hit_data_tbl */
 #define ATCK_DIR	0x80	/* the target is knocked along the attacker's dir, not the hit data's vector */
 
-/* the hit table's first records, the same for every character (M is a chain's second press); each
-   character's own records follow, from 0x12, as plXX_at_ names in plXX_def.h */
-#define ATCK_STAND_LP	0x00
-#define ATCK_STAND_MP	0x01
-#define ATCK_STAND_HP	0x02
-#define ATCK_STAND_LK	0x03
-#define ATCK_STAND_MK	0x04
-#define ATCK_STAND_HK	0x05
-#define ATCK_CROUCH_LP	0x06
-#define ATCK_CROUCH_MP	0x07
-#define ATCK_CROUCH_HP	0x08
-#define ATCK_CROUCH_LK	0x09
-#define ATCK_CROUCH_MK	0x0a
-#define ATCK_CROUCH_HK	0x0b
-#define ATCK_JUMP_LP	0x0c
-#define ATCK_JUMP_MP	0x0d
-#define ATCK_JUMP_HP	0x0e
-#define ATCK_JUMP_LK	0x0f
-#define ATCK_JUMP_MK	0x10
-#define ATCK_JUMP_HK	0x11
 #define EM_ATCK_NONE	0xff	/* no attack to answer */
 
 /* cpu_cancel_flag: the computer script's cancel */
@@ -591,12 +580,6 @@ typedef struct PLAYER_WORK {
 #define CATCH_NO_MASK	0x3f	/* the throw's number */
 #define CATCH_ESC_NG	0x40	/* can't be broken at the start */
 #define CATCH_ESC2_NG	0x80	/* can't be broken later */
-
-/* from the animation frame: cg_atck_flag and cg_end_flag */
-#define CG_ATCK_NG	0x20	/* no chain, special or hyper cancel on this frame */
-#define CG_ATCK_ON	0x80	/* the attack's active frames (its hit boxes are out) */
-#define CG_ATCK_ALL	0xe0	/* mask: any part of an attack under way */
-#define CG_END		0x80	/* the animation's last frame: it goes on from CHAR_DATA's loop_ofs */
 
 /* spr_no */
 #define SPR_NO_MASK	0x7fff	/* mask: the sprite's number in spr_adrs */

@@ -1,6 +1,10 @@
 /* Dhalsim's effect 02 (character 25's shot 02): the puff of smoke that rises from his mouth, drifting
    up and a little forward, and blinks by side. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl25_def.h"
 

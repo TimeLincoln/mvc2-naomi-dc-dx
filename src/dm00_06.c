@@ -2,6 +2,8 @@
    him) a few units left and right every other frame while the thrower is in the act, and
    flashes his colour. Type 0 does this, the others only wait and end. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
 #include "pl_color.h"
 #include "pl0b_def.h"
 

@@ -1,6 +1,12 @@
 /* Anakaris's coffin (character 04's shot 00): it falls from the top of the screen, shakes the
    screen where it lands and bounces back up out of sight. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl04_def.h"
 

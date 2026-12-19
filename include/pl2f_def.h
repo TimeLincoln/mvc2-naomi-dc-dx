@@ -2,6 +2,8 @@
 #ifndef PL2F_DEF_H
 #define PL2F_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl2f_sp_shuriken	0	/* Shuriken */
 #define	pl2f_sp_jshuriken	1	/* Shuriken (air) */

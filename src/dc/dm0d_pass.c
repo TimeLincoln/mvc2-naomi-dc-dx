@@ -1,6 +1,10 @@
 /* DM0D, the panel that asks for the lobby's ID and password: its frame, with the ID written out and
    the password as stars. */
 #include "player.h"
+#include "libc.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm0d.h"
 
 extern unsigned long strlen( const char *s ) ;

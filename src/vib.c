@@ -1,6 +1,9 @@
 /* The vertical blank's routine and the wait for it, and the vibration packs in the controllers'
    expansion sockets: their requests, their start and their stop. */
-#include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "fog.h"
 #include "shinobi.h"
 
 /* Shinobi / Kamui */

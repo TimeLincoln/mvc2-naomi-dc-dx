@@ -1,6 +1,9 @@
 /* Damage work 04 (work kind 10, 0x0400): the colour flash on a player who is being hit by the
    element 3 (or none), like dm00_03; it runs 150 frames at most and ends with its colour. */
 #include "player.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_color.h"
 
 

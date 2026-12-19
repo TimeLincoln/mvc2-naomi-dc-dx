@@ -2,6 +2,16 @@
    takes hold of whoever it touches and carries it off; type 1 follows it; type 2 and type 3 are the
    heavy version and its pieces. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl11_def.h"

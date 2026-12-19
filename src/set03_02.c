@@ -1,6 +1,10 @@
 /* Stage 03's object 2: a model (object 7 of the stage's file) whose texture points above a height
    are pushed out in waves, travelling round with the frame count. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

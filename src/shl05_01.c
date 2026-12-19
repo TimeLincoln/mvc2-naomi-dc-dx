@@ -1,6 +1,11 @@
 /* Strider's effect 01 (character 05's shot 01), put out by shl05_00's works: a flash on the work
    (type 0) and the shot it sends forward (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl05_def.h"
 

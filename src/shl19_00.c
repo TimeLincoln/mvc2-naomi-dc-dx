@@ -1,6 +1,13 @@
 /* Abyss's second form's grabbing shot (effect 00): it starts beside the player, flies out and bounces
    off the screen's edges, and holds whoever it touches, who has to shake free. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl19_def.h"
 

@@ -1,6 +1,11 @@
 /* Abyss's second form's volley of 16 shots (effect 03): a hidden controller (type 0) lets the shots
    (type 1) go one after another; each one flies across the screen along a line of its own. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl19_def.h"
 

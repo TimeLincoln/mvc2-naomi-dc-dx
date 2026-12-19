@@ -1,6 +1,9 @@
 /* Sabretooth's player effect 05: a picture on him in his throws (type 0 on the ground, 1 in the
    air), showing the frame his animation's code asks for. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "pl2b_def.h"
 
 static void pls2b_05_main( PLAYER_WORK *ew );

@@ -2,6 +2,8 @@
 #ifndef PL0A_DEF_H
 #define PL0A_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0a_sp_repeat	3	/* Repeating Punches */
 #define	pl0a_sp_leap	8	/* Ken's power: a leap forward and down */

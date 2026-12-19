@@ -1,5 +1,6 @@
 /* Amingo's player effect 03: a copy of his shape that follows him and takes up the animation his frames ask for. */
 #include "player.h"
+#include "hit_work.h"
 #include "pl_char.h"
 #include "pl15_def.h"
 

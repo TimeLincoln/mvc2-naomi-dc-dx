@@ -1,6 +1,11 @@
 /* A part on shl14_04's riding attack (character 14's shot 05): turned and scaled by SonSon's
    animation number from 38, it sets five shl14_06 pieces on itself. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl14_def.h"
 

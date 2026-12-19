@@ -5,6 +5,10 @@
    short (6); the picture of 3 again as he lands when tagged in (7); and the hit flash of shl06_02
    (8). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* the beam's works of shl06_01 keep their own work at obj_mtx; these are the places read here */

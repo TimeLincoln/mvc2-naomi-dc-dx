@@ -1,6 +1,12 @@
 /* Doctor Doom's jumping heavy punch beam (character 0f's shot 04, set by j_hp_move): the source on
    his hands (kind 0), which sets the beam's parts every frame (kinds 1 and 2) until he stops it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0f_def.h"
 

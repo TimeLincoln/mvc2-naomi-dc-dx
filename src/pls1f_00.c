@@ -2,6 +2,12 @@
    (0 to 9) and moved by type. Some ride on a player, some fly off with a speed and a pull, and some
    are made by another of them (the ef_w it rides on). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl1f_def.h"
 

@@ -1,6 +1,12 @@
 /* M. Bison's effect 01 (character 26's shot 01): two works that ride beside the Knee Press
    Nightmare (sp_nightmare), one on each side, and strike while he flies, falls and slides. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl26_def.h"
 

@@ -3,6 +3,9 @@
    table of steps round her, or flits off and back at random.
    Modes 4 to 13 send them out from her, round her, or up and back down on her. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl03_def.h"

@@ -2,6 +2,9 @@
    flash is over it prints "K.O" for 60 frames, or ends at once when the round was a draw. Nothing
    calls its setter. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sys_trans.h"
 
 extern int sprintf( char *buf, const char *fmt, ... );
 

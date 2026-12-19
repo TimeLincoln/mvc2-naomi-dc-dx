@@ -2,6 +2,12 @@
    and 2 at its end. Each waits, flies in along three points, shakes and flies out, with
    fading copies behind it, and says its sound. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "flashing.h"
+#include "o_sub1.h"
 
 extern void vs_res_set( int no ) ;
 

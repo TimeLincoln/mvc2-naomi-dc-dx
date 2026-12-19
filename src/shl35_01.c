@@ -2,6 +2,11 @@
    beside him for as long as his animation lasts, strikes, and hands the same on to a copy of
    itself each time its animation passes a frame. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl35_def.h"
 

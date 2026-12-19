@@ -2,6 +2,8 @@
 #ifndef PL24_DEF_H
 #define PL24_DEF_H
 
+#include "types.h"
+
 #define	CH24_WIN_KO0	0
 #define	CH24_WIN_KO_E	1	/* against Bison */
 #define	CH24_WIN_KO2	2

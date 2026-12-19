@@ -3,6 +3,14 @@
    while he stays in the same animation; type 2 is the shot of his crouching heavy punch, which
    flies out from him and bursts. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

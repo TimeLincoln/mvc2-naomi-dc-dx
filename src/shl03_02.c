@@ -1,6 +1,11 @@
 /* Morrigan's effect 02 (character 03's shot 02): the bursts of her Silhouette Blade, a chain of
    five that rise from the ground one after another in front of her, each putting out the next. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

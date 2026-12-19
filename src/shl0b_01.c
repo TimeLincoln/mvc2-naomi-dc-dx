@@ -2,6 +2,12 @@
    placed by the shield's frame data and turned with him. */
 #define PL_CHAR_SET2_OLD
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl0b_def.h"
 

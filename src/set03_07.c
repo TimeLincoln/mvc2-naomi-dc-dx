@@ -1,6 +1,9 @@
 /* Stage 03's object 7: a model (object 30 of the stage's file) with three lit parts on it (their
    code is in s_set03.c) that change from one model to another by a table. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

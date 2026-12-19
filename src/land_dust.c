@@ -2,6 +2,10 @@
    a model that swells and fades by its own steps, and a shake of the pad when a player is named
   . */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static VEC3 land_dust_scale = { 1.0f, 1.0f, 1.0f } ;
 

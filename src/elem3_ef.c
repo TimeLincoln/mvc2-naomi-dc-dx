@@ -2,6 +2,11 @@
    player, steps through eight frames with its own time and alpha, and its texture slides by frame.
    dm00_04 calls the setter. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 
 extern void obj_uv_begin( int *src, void *obj );
 extern int obj_uv_next( void );

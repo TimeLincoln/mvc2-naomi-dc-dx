@@ -1,6 +1,8 @@
 /* Damage work 07 (work kind 10, 0x0700): the colour flash on a player who is being hit by the
    element 4, like dm00_03; it runs 150 frames at most and ends with its colour. */
 #include "player.h"
+#include "hit_work.h"
+#include "sound.h"
 #include "pl_color.h"
 
 extern void dm_ef3_set( PLAYER_WORK *pl_w );

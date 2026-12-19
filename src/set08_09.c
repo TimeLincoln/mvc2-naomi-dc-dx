@@ -1,6 +1,9 @@
 /* Stage 08's object 9, which set08_0a.c makes: a puff that swells on x and z and
    fades out. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const VEC3 set08_09_scale = { 10.0f, 10.0f, 10.0f } ;
 

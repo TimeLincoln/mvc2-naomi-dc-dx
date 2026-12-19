@@ -1,6 +1,11 @@
 /* Abyss's second form's hit mark (effect 01): it rides at the player's side while the player's animation
    runs, swells as it strikes (type picks the attack) and dies out with its own animation. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl19_def.h"
 

@@ -2,6 +2,15 @@
    character, which a kick sends off to bounce off the screen's edges; types 1 to 9 follow it in a
    chain, each placed on the one before. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

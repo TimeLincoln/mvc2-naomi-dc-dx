@@ -1,6 +1,13 @@
 /* Iceman's effect 02 (character 09's shot 02): a block of ice that drops from above him, with a
    trail of pieces, and breaks into shards when it lands or is hit. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 static void shl09_02_main( PLAYER_WORK *ew );

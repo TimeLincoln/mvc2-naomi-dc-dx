@@ -1,6 +1,9 @@
 /* Marrow's effect 02 (character 16's shot 02): four pictures that keep step with her own
    animation, by the code in the frames' cg_rival (types 0 and 1 beside her, 2 and 3 above). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl16_def.h"
 

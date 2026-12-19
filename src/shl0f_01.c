@@ -1,6 +1,11 @@
 /* Doctor Doom's Sphere Flame (character 0f's shot 01): a hit that rises from above him while he holds the
    pose, and when it strikes, slows and hits every 8 frames. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl0f_def.h"
 

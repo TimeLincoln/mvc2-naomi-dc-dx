@@ -1,6 +1,14 @@
 /* The continue scene: the count while a side may continue, and where the game goes after it
   . */
-#include "player.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "back_color.h"
+#include "bright.h"
+#include "light.h"
 
 extern void disp_stage_front( void ) ;
 extern void cont_ef0_set( void ) ;

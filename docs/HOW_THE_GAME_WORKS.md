@@ -8,6 +8,9 @@ looks the way it does. You don't need to read C to follow it. The code samples a
 Before you start:
 
 - **Frame** means one video frame, about 1/60 of a second. Almost everything in the game is counted in frames.
+- **Step** means one run of the fight's logic. Most frames are one step, but some are two (see "Turbo"), and a fighter
+  can move twice in one step (see "Move again"). Timers in the fight count steps, so on screen they're shorter than
+  their numbers.
 - **The board draws polygons, but the fighters are still sprites.** The game runs on Sega's NAOMI board and never
   touches the video or sound hardware directly. It calls Sega's library, which draws textured polygons. The stages are
   3D models. The fighters are flat pictures, cut into small textures. Their data is still measured in the pixels of
@@ -19,7 +22,7 @@ Before you start:
 
 ---
 
-## The big picture: one loop per frame
+## The main loop
 
 The whole game is one loop in `main` (`src/main.c`). It goes round once per frame:
 
@@ -44,8 +47,8 @@ loop runs at the screen's rate.
 
 ### The vertical blank
 
-The vertical blank is the short gap after one picture is drawn and before the next one starts. The game hooks two
-routines to its interrupts:
+The vertical blank is the short gap after one picture is drawn and before the next one starts. Two routines are hooked
+to its interrupts:
 
 - `VBlankInIrq` (`src/system.c`) counts the frame (`Sys->system_timer`) and reads the controls (`jamma_read`). So the
   sticks and buttons are read once a frame, at the same moment every frame, whatever the game is doing.
@@ -54,7 +57,7 @@ routines to its interrupts:
 
 ---
 
-## Boot-up: two programs in one ROM
+## Boot-up
 
 The program ROM starts with a header the board reads (`src/bootid.src`). It names the game for each region and says
 where the two programs are: the game at 0x1000 (everything in `src/` outside `src/test/`), and the test program at
@@ -81,7 +84,7 @@ settings into the system work and marks which characters are unlocked from day o
 ### Loading from the ROM board
 
 The graphics, models, music and sound packs aren't in the program. They're in the cartridge's other ROMs as 834
-numbered files, and `stream_tbl` (`src/am_load.c`) has each one's address and size. The game reads them two ways:
+numbered files, and `stream_tbl` (`src/am_load.c`) has each one's address and size. They're read two ways:
 
 - `file_load` reads a whole file and waits for it. That's fine at boot and between scenes.
 - A queue reads in the background. `fight_load_start` queues the six fighters' files, their sound packs and the
@@ -98,7 +101,7 @@ nine parts: the animations (`char_adrs`), the box sets and boxes (`frame_box_tbl
 
 ---
 
-## Tasks and scenes: how the game knows which screen it's on
+## Tasks and scenes
 
 The game is a stack of state machines, all built the same way: a small number says which step you're on, and a table
 of function pointers says what to run there. Here's the top one, from `sys_task` in `src/sys_task.c`:
@@ -153,7 +156,7 @@ of any one scene.
 The scenes, by `Sys->r_no_2`:
 
 1. **Select** (`SelectMainMove_yu`, `src/select.c`). Each side picks three characters and an assist type for each (one
-   of three, `pl_personal`), then the speed, normal or turbo. A clock runs, and when it runs out the game picks for you.
+   of three, `pl_personal`), then the speed, normal or turbo. A clock runs, and when it runs out, a pick is made for you.
 2. **The fights** (`GameMainMove`): the start demo, the fight, and the ranking screen if the game ended there.
 3. **Continue** (`cont_main`). It counts down from 9, two seconds a number, and an attack button speeds it up.
 4. **The staff roll** (`staff_main`), when `Sys->ending_flag` is set.
@@ -165,10 +168,10 @@ A two-player fight picks its stage at random.
 
 ---
 
-## Shared state: the game's global variables
+## Global variables
 
-Most of the game's state lives in a few big structs. They're defined in the headers that `include/player.h` includes
-(`pl_work.h`, `system.h`, `vs_sys.h`, `scr.h`) and listed in `include/work.h`:
+Most of the game's state lives in a few big structs. They're defined in `pl_work.h`, `system.h`, `vs_sys.h` and
+`scr.h`, and listed in `include/work.h`:
 
 - **`SystemWork`**, a `SYSTEM_WORK`, always used through the pointer `Sys`. It has the scene numbers above, the general
   timers `cnt_0` to `cnt_3`, who is playing (`play_side`, a bit per side), `vs_flag` (two humans), `stage_cnt` (which
@@ -186,8 +189,8 @@ Most of the game's state lives in a few big structs. They're defined in the head
 `System_Init` copies the operator settings into `Sys`: `renda_level` (DIFFICULTY on the test program's GAME
 CONFIGURATION screen), `damage_level`, `time_speed`, `speed_fix` and the rest. They come up below, where they're used.
 
-Sega's library counts coins and turns them into credits, and the game only asks whether a side can pay
-(`credit_enough_ck`). But the game also keeps a count of its own, **points**. `point_add` (`src/system.c`) adds them for
+Sega's library counts coins and turns them into credits, and `credit_enough_ck` only checks whether a side can pay.
+There's also a separate count, **points**. `point_add` (`src/system.c`) adds them for
 coins and for time played. Each time the total passes the next line of a table, a hidden character can be unlocked: one
 is picked at random from a group and its bit is set in `Sys->char_open0` or `Sys->char_open1`. Twenty-eight characters
 start with their bit set. The select screen only offers a character whose bit is set, or one that a player's memory
@@ -197,7 +200,7 @@ card brings.
 
 ## Inputs
 
-`jamma_read` runs in the vertical blank. It asks Sega's library for the I/O boards' switches and builds one `SW_WORK`
+`jamma_read` runs in the vertical blank. It gets the I/O boards' switches from Sega's library and builds one `SW_WORK`
 per side. An `SW_WORK` keeps last frame's switches (`old`) next to this frame's (`now`), and works out the two edges:
 `on` for switches that went down this frame, `off` for those that came up.
 
@@ -219,7 +222,7 @@ switches into `pad_sw`, and they go through exactly the same code. The computer 
 
 ---
 
-## Drawing: the game queues, Sega's library draws
+## Drawing
 
 A scene doesn't draw as it goes. During its frame it works out what should be on screen, and at the end it queues a
 routine with `SysTransSet`. The fight queues `game_disp` (`src/disp.c`). After the scene is done, `SysTrans` runs what
@@ -244,8 +247,8 @@ worked out again each frame (`pl_prio_set`) from what each one is doing: attacki
 
 ### Colour
 
-Sprites use 16-colour palettes, and `col_work` holds the lines in use. To change a fighter's look, the game rewrites its
-lines and marks them with `trans_flag`, and `col_send` passes the marked lines to the library at the end of the frame.
+Sprites use 16-colour palettes, and `col_work` holds the lines in use. To change a fighter's look, its lines are rewritten
+and marked with `trans_flag`, and `col_send` passes the marked lines to the library at the end of the frame.
 `pl_color_set` (`src/pl_char.c`) is the usual way to do it. It can put the fighter's own colours back, halve their
 brightness (for everyone but the fighter doing a hyper combo), or fill the lines with white for a flash.
 
@@ -259,7 +262,7 @@ higher. That's how a super jump takes the camera up with it.
 
 ---
 
-## Works: one struct for everything that moves
+## Works
 
 Everything on screen during a fight is a **work**: a `PLAYER_WORK` (`include/pl_work.h`). The six fighters are
 `pl_work[6]`. Everything else (every fireball, spark, dust cloud, hit mark, stage object and gauge) comes from a pool of
@@ -296,7 +299,7 @@ code in the game is about one kind of object.
 
 ---
 
-## The fight: one frame, in order
+## One frame of a fight
 
 `play_move` (`src/s_play.c`) is one frame of a fight. With a few lines left out:
 
@@ -328,9 +331,13 @@ Hits found this frame are recorded right away, but the fighters only react durin
 
 ### Turbo
 
-Look at the `goto again`. There's no faster animation data for turbo. Instead, every so many frames, the game runs the
-whole fight a second time before drawing. `speed_rate` is that "so many": 6 at normal speed and 4 at turbo. So normal
-speed is seven game frames for every six pictures, and turbo is five for every four.
+Look at the `goto again`. There's no faster animation data for turbo. Instead, every so many frames, the whole fight
+runs a second time before drawing. `speed_rate` is that "so many": 6 at normal speed and 4 at turbo. So normal
+speed is seven steps for every six frames, and turbo is five for every four.
+
+Every timer inside the fight counts these steps, not frames. So 12 steps is about 10 frames on screen at normal
+speed and about 9.6 at turbo. Which frames get the extra step depends on `speed_cnt`, so the same input can land on a
+double step one time and not the next.
 
 ### Slow motion and the hyper combo freeze
 
@@ -400,6 +407,39 @@ Each frame in the fight goes like this:
 5. The timers count down (`cancel_timer` and the rest), the table for `routine_1` runs, and in the normal state the
    table for `act_st`. Then the walls: the fighter is kept on screen and inside the stage ([src/pl_main.c:262-292](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/pl_main.c#L262-L292)).
 
+### Move again
+
+When a fighter's action changes through `pl_act_set` (`src/pl_act.c`), it sets `vs_sys_work.move_again_flag`.
+`pl_work_move` (`src/pl_team.c`) checks that flag after each fighter's move, and if it's set, runs `player_move` for
+the same fighter again, in the same step:
+
+```c
+vs_sys_work.move_again_flag = 0 ;
+player_move( w ) ;
+if( vs_sys_work.move_again_flag ) player_move( w ) ;
+```
+
+The flag isn't checked after the second move, so it's two moves at most.
+
+**What sets it.** Anything that goes through `pl_act_set`:
+
+- The stick moving the fighter between plain actions: standing to crouching (`N_CROUCH`), the crouch settling in
+  (`N_CROUCHING`), standing up, walking, jumping, super jumps, dashes and air guarding.
+- An animation running out and handing over to the next action, like the end of the crouch-down animation
+  (`if( pl_char_move( pl_w ) < 0 ) pl_act_set( ... )`, all over `src/pl_main.c`).
+- Falling, landing on the floor and getting up, when that happens in the fighter's own move.
+
+**What doesn't.** Special moves, hyper combos and normal attacks use `act_st_set`, which leaves the flag alone. Getting
+hit is handled in `hit_ck0`, after the moves, and the flag is cleared before each fighter's next move.
+
+**What the second move does.** All of `pl_move_fight` again:
+
+- `pl_sw_set` reads the controls again and copies `pl_sw_new` into `pl_sw_old`. The pad hasn't changed, so the two match,
+  and no button press or release shows up in the second move.
+- The command checks run again, so every `COM_WORK` timer loses another step (see "Commands").
+- The per-step timers count down again: `sp_ng_timer`, `atck_ng_timer`, `cancel_timer` and the rest.
+- The new action's first frame runs right away, so it shows on screen without a frame's wait.
+
 ### Hit stop
 
 A hit stops both fighters. `pl_damage` gives the fighter that got hit, and the attacking work, the attack row's
@@ -433,9 +473,9 @@ During its hit stop a fighter still runs its input, its command check and slot 0
 The hyper combo freeze uses the same `pl_frame_jump` for the side that started it (see "Slow motion and the hyper combo
 freeze").
 
-### Deciding what to do
+### Picking the next action
 
-When a fighter is standing free, its action asks a fixed list of questions, and the first one that says yes wins. For
+When a fighter is standing free, its action routine goes through a fixed list of checks and takes the first that passes. For
 standing, in order: a super jump, a dash, the down-forward attack, a normal attack, a guard, a turn, a jump, a crouch, a
 walk. Two of the rules behind them:
 
@@ -523,15 +563,59 @@ A special move's input is a short table. This is Ryu's Hadouken, from `src/s_pl0
 static Uint16 com_hadou[] = { 3, COM_GROUND, pl00_sp_hadou, 0, KEY_DOWN, KEY_DOWN | KEY_FORWARD, KEY_FORWARD, KEY_PUNCH } ;
 ```
 
-Three stick steps; ground only; the move's number; then the three steps and the buttons that finish it. `com_nml_ck`
+Three stick positions; ground only; the move's number; then the three positions and the buttons that finish it. `com_nml_ck`
 (`src/pl_com.c`) checks a table like this against the controls. It's a little state machine that keeps its place in a
 `COM_WORK`. There's no input history anywhere:
 
-- Step 0 waits for the stick to reach the first position.
-- Each next position has to arrive before a timer runs out. The time allowed is picked at random for every step,
-  between 12 and 17 frames (`com_time_tbl`). After the last position there are 15 frames for the button.
+- First it waits for the stick to reach the first position.
+- Each next position has to arrive before a timer runs out. The timer is picked at random for every position, from 12
+  to 17 (`com_time_tbl`), and is set again each time a position lands, so each gap gets its own. After the last
+  position the button gets 15.
+- The positions must match exactly: down-forward doesn't count as down. Anything in between, like neutral or holding
+  the last position, just uses up time.
 - The button test is `( pl_sw_new ^ pl_sw_old ) & buttons`: a button that *changed*. So letting go of a button
-  finishes a move just like pressing it.
+  finishes a move just like pressing it. A heavy button needs 4 left on the timer and a light one 2
+  (`com_sw_ok`). A heavy button pressed too late, without a light one, cancels the whole motion.
+
+**Why it's shorter on screen.** The timer goes down by one each time `com_nml_ck` runs. That's once per step, twice on
+a frame with an extra step (see "Turbo"), and once more on every "Move again". A Hadouken from standing has three action
+changes: standing to crouching on the first down, the crouch settling in a few frames later, and crouching to walking
+on forward. Each one takes another step off.
+
+**How long you really have.** These are for Ryu's Hadouken from standing, counted in screen frames. A gap is the
+number of frames from the first frame of one input to the first frame of the next. In the Sometimes column, whether it
+works depends on the random timer and on which frames get an extra step. The longer the gap, the less often it works.
+
+At normal speed:
+
+| Gap | Always works | Sometimes | Never |
+|---|---|---|---|
+| Down to down-forward | 1 to 8 frames | 9 to 14 frames | 15 frames or more |
+| Down-forward to forward | 1 to 8 frames | 9 to 14 frames | 15 frames or more |
+| Forward to light punch | 0 to 9 frames | exactly 10 frames | 11 frames or more |
+| Forward to heavy punch | 0 to 7 frames | exactly 8 frames | 9 frames or more |
+
+At turbo:
+
+| Gap | Always works | Sometimes | Never |
+|---|---|---|---|
+| Down to down-forward | 1 to 8 frames | 9 to 13 frames | 14 frames or more |
+| Down-forward to forward | 1 to 8 frames | 9 to 13 frames | 14 frames or more |
+| Forward to light punch | 0 to 8 frames | exactly 9 frames | 10 frames or more |
+| Forward to heavy punch | 0 to 7 frames |   | 8 frames or more |
+
+**Examples.** Each picture shows the stick, how many times `com_nml_ck` ran in that frame, and the Hadouken's
+`COM_WORK` timer and step.
+
+8 frames of down, 8 of down-forward, 8 of forward, then light punch. The Hadouken comes out:
+
+![Hadouken 8/8/8 working](images/hadouken_8_8_8_lp.png)
+
+10 frames of down, 10 of down-forward, 10 of forward, then light punch. No Hadouken. On frame 9 the check runs three
+times: once for the step, once for the extra step and once for the crouch settling in. The timer hits 0 with down still held, so down-forward on frame
+10 can't carry the motion on, and the punch on frame 30 is a plain jab:
+
+![Hadouken 10/10/10 failing](images/hadouken_10_10_10_lp.png)
 
 Each of a fighter's commands has its own `COM_WORK` (`com_w`, then `com_w0` to `com_w12`), so several motions can be
 part-way done at once. Other readers handle other kinds of input: `com_tame_ck` for charge moves, `com_rot_ck` for full
@@ -539,17 +623,19 @@ turns of the stick, `com_renda_ck` for mashing.
 
 **Charge moves.** In a charge command, the first number isn't a step count but the charge time. Guile's Sonic Boom is
 `{ 40, COM_GROUND, pl02_sp_sonic, 0, KEY_BACK, KEY_FORWARD, KEY_PUNCH }` (`com_sonic`, [src/s_pl02.c:55](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl02.c#L55)): hold back for
-40 frames, then forward, then a punch. `com_tame_ck` ([src/pl_com.c:646-712](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/pl_com.c#L646-L712)) works in steps:
+40 steps, then forward, then a punch. `com_tame_ck` ([src/pl_com.c:646-712](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/pl_com.c#L646-L712)) works in stages:
 
-- `com_tame_start` and `com_tame_hold` count `com[0]` frames with direction `com[4]` held. Letting go starts the count
+- `com_tame_start` and `com_tame_hold` count `com[0]` steps with direction `com[4]` held. Letting go starts the count
   over.
 - `com_tame_release` waits for the direction to be let go. The fighter must still face the same way, unless the charge
-  is up or down. Then `com_tame_lever` gives direction `com[5]` 15 frames (plus the option's `COM_TIME_ADD` on the
-  Dreamcast, [src/pl_com.c:15-19](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/pl_com.c#L15-L19)), and checks it in the same frame as the release.
+  is up or down. Then `com_tame_lever` gives direction `com[5]` 15 steps (plus the option's `COM_TIME_ADD` on the
+  Dreamcast, [src/pl_com.c:15-19](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/pl_com.c#L15-L19)), and checks it in the same step as the release.
 - `com_tame_sw` gives the button `com[6]` the same time again.
 
 So the charge time is a number in the command, and it differs between moves: Cyclops's Running Neckbreaker needs 50
-frames and his Rapid Punches 60 (`com_neckbreaker` and `com_rapid`, [src/s_pl06.c:59-60](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl06.c#L59-L60)).
+steps and his Rapid Punches 60 (`com_neckbreaker` and `com_rapid`, [src/s_pl06.c:59-60](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl06.c#L59-L60)).
+On screen it's less: 40 steps is about 34 frames at normal speed and 32 at turbo, and each "Move again" while
+holding takes one more off.
 
 **One command, two moves.** A move done both on the ground and in the air is often one routine with two branches on
 `routine_2`. The command check can set the branch: Morrigan's `soul_ck` sets `routine_2 = 0`, `jsoul_ck` sets
@@ -557,7 +643,7 @@ frames and his Rapid Punches 60 (`com_neckbreaker` and `com_rapid`, [src/s_pl06.
 [src/s_pl03.c:1440-1446](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl03.c#L1440-L1446)). Or the routine sets it from the stance, like Doctor Doom's Plasma Beam does (`sp_plasma`,
 [src/s_pl0f.c:1387-1388](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl0f.c#L1387-L1388)).
 
-Once the motion and button are in, `com_ok` asks whether the move can start now. `COM_GROUND` and `COM_AIR` are checked
+Once the motion and button are in, `com_ok` checks whether the move can start now. `COM_GROUND` and `COM_AIR` are checked
 against the fighter's stance, and `sp_ok_ck` says no during guard stun, during another special, and while being thrown
 or hit. If all is well, `com_sw_set` notes which button it was: `atck_level` is 0 for a light button and 1 for a heavy
 one.
@@ -579,7 +665,7 @@ A hyper combo is a special move with three differences:
 The move's first step calls `pl_hyper_start` (`src/pl_sub.c`), which takes the gauge (`pl_gauge_sub`), starts the flash
 and the sounds, darkens the other fighters' palettes and sets off the freeze described earlier.
 
-### Animation: the script is the move
+### Animation scripts
 
 Every animation is a list of frames in the character's `data/char_XX.c`, grouped by kind.
 `pl_char_set( pl_w, group, no )` starts one, and `pl_char_move` steps it once a frame. The groups have names:
@@ -632,7 +718,7 @@ they hold a line that sets it until their next step, like Marrow's `ride_rise` a
 (`kaze_start`, [src/s_pl15.c:1094-1095](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl15.c#L1094-L1095)). Dan makes the first line of two hyper combos longer with `cg_ctr += 8`
 (`shinkuu_init` and `buraiken_init`, [src/s_pl23.c:1677-1678](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl23.c#L1677-L1678), [src/s_pl23.c:1895-1896](https://github.com/gibletto/mvc2-naomi-dc/blob/6315d0ef96d45d50d8f07c0b88af37c714e30d38/src/s_pl23.c#L1895-L1896)).
 
-### What decides how long a move lasts
+### How long a move lasts
 
 The script only sets a move's length when the routine ends the move at the end of the script. Many routines end it on a
 count of their own:
@@ -711,7 +797,7 @@ Hadouken doesn't in its first step (`shl00_00_init`, [src/shl00_00.c:68-88](http
 the one it was made in.
 
 A hit is only *recorded* here: who hit whom, and on which box. Afterwards `pl_damage` (`src/pl_dmg.c`) is called for
-each fighter that got hit, and that's where the game decides what the hit does.
+each fighter that got hit, and that's where the hit's result is worked out.
 
 Throws use the same boxes differently: a throw's reach is the second attack box of the thrower's frame, tested against
 the target's `catch_box`. Fighters also push each other apart, in `pl_push_ck`.
@@ -759,9 +845,9 @@ A few flags do a lot of work:
 - `BLACK_COMBO`: a launcher. The attacker can super jump after it by holding up. `AERIAL_FINISH` ends an air combo,
   and `NO_SCALE`, `NO_CHIP` and `NO_KO` are exceptions to the rules below.
 
-### What a hit does
+### What happens on a hit
 
-`pl_damage` first asks whether the hit was guarded. The fighter must already be in `N_GUARD` or `N_AIR_GUARD`, and the
+`pl_damage` first checks whether the hit was guarded. The fighter must already be in `N_GUARD` or `N_AIR_GUARD`, and the
 row's guard bits must allow its stance. A computer player's guard can also be a dice roll (`em_guard_ck`).
 
 **If it was guarded,** the fighter is held in guard stun for a time that depends on the attack's strength (18, 14 or
@@ -856,9 +942,10 @@ Score only counts against the computer (`score_add`). Points come from the first
 
 You press down, down-forward, forward and light punch. Here's everything that happens, in order.
 
-**1. The motion.** Every frame, `pl_wait_com_ck` calls slot 1 of Ryu's table, `pl00_com_ck`. One of its checks is the
-Hadouken's, which runs `com_nml_ck( pl_w, com_hadou, &pl_w->com_w )`. Over a few frames the `COM_WORK` steps through
-down, down-forward and forward. Then the light punch changes state, and the command is done.
+**1. The motion.** Every move, `pl_wait_com_ck` calls slot 1 of Ryu's table, `pl00_com_ck`. One of its checks is the
+Hadouken's, which runs `com_nml_ck( pl_w, com_hadou, &pl_w->com_w )`. Over a few frames the `COM_WORK` goes through
+down, down-forward and forward. Then the light punch changes state, and the command is done. Each gap has to be short
+enough: see "How long you really have" under "Commands".
 
 **2. Can the move start?** `com_ok` checks that Ryu is on the ground (`COM_GROUND`) and that `sp_ok_ck` has no
 objection. Then Ryu's own check adds one more rule:
@@ -884,7 +971,7 @@ little gauge and starts the animation with `pl_char_set( pl_w, Char_Special, pl_
 4 and 1). The fourth has 0x80 in its `type` column and a voice in its `se` column. No box row in the whole animation
 has an attack box: Ryu's own body never hits anything here.
 
-**5. The signal.** The routine's second step calls `pl_char_move` once a frame and watches for the signal:
+**5. The signal.** The routine's second step calls `pl_char_move` once a frame and checks for the signal:
 
 ```c
 if( pl_w->cg_type ){
@@ -899,7 +986,7 @@ rest of the script is recovery, and when it runs out Ryu stands again.
 **6. The fireball.** `shl00_00_set` (`src/shl00_00.c`) takes a work from the pool, into the shot list, and sets its
 `jmp_addr` to `shl00_00_main` and its `master_w` to Ryu. The shot list runs after the fighters, so its first step comes
 later in the same frame. In that step the new work copies Ryu's graphics and animation tables, so it draws from his
-sprites and hits with his attack rows. It gives up right away if Ryu's animation has changed since it was asked for.
+sprites and hits with his attack rows. It frees itself right away if Ryu's animation has changed since `shl00_00_set` was called.
 Then it sets Ryu's `shot_flag` and reads its row of `shl00_00_tbl`, picked by strength:
 
 ```c
@@ -994,14 +1081,14 @@ if( pl_w->cpu_flag ){
 }
 ```
 
-The motion counts as done. Nothing after it is skipped: `com_ok` still asks whether the move can start, so the
+The motion counts as done. Nothing after it is skipped: `com_ok` still checks whether the move can start, so the
 computer can't do anything a player couldn't do from the same position.
 
 ---
 
 ## Sound
 
-The game makes no sound itself. It sends requests to Sega's sound driver, and they all go through `src/sound.c`.
+No sound is made here. Requests go to Sega's sound driver, all through `src/sound.c`.
 
 - **Music** is streamed from the ROM board. `stream_req` picks one of 14 streams, and each stage has its own.
 - **Sound effects and voices** are in packs loaded into sound memory: common ones, and one for each character in the
@@ -1039,7 +1126,7 @@ what's wrapped around the fight.
 
 The cartridge has all its ROMs on the bus at once, so the arcade game reads its data in place. The Dreamcast has 16 MB
 of memory and a disc, so `src/dc/am_load.c` reads files instead: `file_name_tbl` names all 712 of them, and the files
-for the scenes and the fight are read in the background, through queues, while the game keeps drawing.
+for the scenes and the fight are read in the background, through queues, while drawing goes on.
 
 The biggest change is the character code. On the arcade, all 59 character modules are linked into the program, and
 `pl_work_init` calls the right `plXX_tbl_set` from a table. On the Dreamcast they aren't in the program at all. Each
@@ -1060,7 +1147,7 @@ That's why there are six of each: the same code at six addresses.
 
 ### The home menus
 
-There's no coin to wait for. The game starts at a ring of modes (`src/dc/home_menu.c`, drawn by the `dm0c_` files),
+There's no coin to wait for. It starts at a ring of modes (`src/dc/home_menu.c`, drawn by the `dm0c_` files),
 numbered `HOME_ARCADE` to `HOME_RECORDS` in `include/system.h`: arcade, versus, training, options, memory card,
 network, SECRET FACTOR, score attack and records. Arcade, versus, training and score attack go into the arcade game with
 their rules set, and come back to the ring when it ends.

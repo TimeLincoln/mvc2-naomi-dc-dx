@@ -2,6 +2,10 @@
    from the ground (0), the pieces that fly off sideways and bounce back (1), the one that trails
    behind (2) and the ball that falls to the ground (3). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl0c_def.h"
 

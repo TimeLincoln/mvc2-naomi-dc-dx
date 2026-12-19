@@ -1,6 +1,12 @@
 /* Akuma's effect 02 (character 1e's shot 02): the sparks of his Tenma Gou Zankuu. Kind 0 stays
    with him and sheds kind 1, which fly off, fall to the ground and strike. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1e_def.h"
 

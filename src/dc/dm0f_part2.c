@@ -1,5 +1,8 @@
 /* DM0F, the top screen's gauge: its length is CS_Secret_Work.vm_exp per cent. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_part2_move( PLAYER_WORK *w ) ;
 

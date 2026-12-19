@@ -2,6 +2,8 @@
 #ifndef PL15_DEF_H
 #define PL15_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl15_sp_daichi_catch			0	/* Daichi no Kodomo (capture) */
 #define	pl15_sp_midori			1	/* Midori no Kanki */

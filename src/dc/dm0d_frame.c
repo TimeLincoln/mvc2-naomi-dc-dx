@@ -1,6 +1,9 @@
 /* DM0D, the lobby's frame: its plates, the turning globe, the cursor and the title; then the bar
    that slides in at the top with its arrows and marks. The USA build makes it but never shows it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

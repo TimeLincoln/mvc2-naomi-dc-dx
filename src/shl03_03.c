@@ -1,6 +1,9 @@
 /* Morrigan's effect 03 (character 03's shot 03): her double in the throw of a hyper combo, which
    appears on the far side of the opponent she caught, mirrors her and flies off when it is done. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

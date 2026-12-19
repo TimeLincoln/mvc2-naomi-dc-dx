@@ -2,6 +2,8 @@
 #ifndef PL0D_DEF_H
 #define PL0D_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0d_sp_charge	0	/* Gamma Charge */
 #define	pl0d_sp_01		1

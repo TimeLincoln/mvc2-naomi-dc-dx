@@ -1,6 +1,9 @@
 /* The face that rides on a cursor piece in the select scene (a kind 5 work), a module of its own
    after the cursor pieces of ef05.c: its pool ends at 0C1C6754. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void face_tex_set( Sint32 no );

@@ -1,6 +1,11 @@
 /* The computer's play: each frame its event checks pick a mode from what the players are doing,
    and the mode runs its command lists. */
 #include "player.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "em_play.h"
 
 extern Uint8 pl_guard_ok( PLAYER_WORK *pl_w );
 

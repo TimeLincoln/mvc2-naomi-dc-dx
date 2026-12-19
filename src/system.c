@@ -1,6 +1,15 @@
 /* The system: the start-up of the libraries and the screen, the controls read from the JAMMA I/O
    board (or a Dreamcast pad) each vertical blank, the backup data and the coin and credit display. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "system.h"
+#include "scr.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "message.h"
 #include "book.h"
 #include "naomi.h"
 #include "shinobi.h"

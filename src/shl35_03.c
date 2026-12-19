@@ -2,6 +2,13 @@
    by type: the four that fly to the place and gather (0), two still pictures there (1 and 2),
    the pillars that hit (3 and 4), and the pieces that rise in them (5). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl35_def.h"
 

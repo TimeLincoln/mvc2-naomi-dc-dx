@@ -2,6 +2,13 @@
    made of sprites, the "N-pts. GET!" of the points a side earns, two sprite displays, and the
    home game's versus record. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "scr.h"
+#include "work.h"
+#include "sys_trans.h"
+#include "message.h"
 
 /* a character of a sprite word: its place on the texture, on the screen, its scale in percent,
    and whether it is mirrored */

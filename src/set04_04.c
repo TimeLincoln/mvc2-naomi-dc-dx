@@ -1,6 +1,11 @@
 /* Stage 4's object 4 (kind 5 works): when a side joins, three drops of water fall from places above
    the stage, each making a splash that runs through its own models as it reaches the water. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where each drop starts and where it is done */
 static VEC3 set04_04_pos[3][2] = {

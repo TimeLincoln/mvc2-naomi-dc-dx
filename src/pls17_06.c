@@ -1,5 +1,7 @@
 /* Cable's player effect 06: copies of his sprite that fade in and out around him, and the sparks that fly off him. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl17_def.h"

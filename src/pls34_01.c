@@ -1,6 +1,8 @@
 /* Sentinel's player effect 01: the copy of his sprite that flies off to the side in Hard Drive
    and lasts while his animation does. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

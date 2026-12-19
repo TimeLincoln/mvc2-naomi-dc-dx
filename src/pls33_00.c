@@ -2,6 +2,9 @@
    and flies off (0); its piece on the ground (1); and the flash where the Unibeam starts, on the
    ground and in the air (2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

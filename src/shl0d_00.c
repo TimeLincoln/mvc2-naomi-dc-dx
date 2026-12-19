@@ -1,6 +1,12 @@
 /* Hulk's Gamma Crush effects (character 0d's shot 00), by kind: 0 the attack that rides on him, 1 a rock
    thrown up where he lands, 2 the trail of dust behind him. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0d_def.h"
 

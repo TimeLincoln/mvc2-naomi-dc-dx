@@ -1,6 +1,13 @@
 /* Sakura's effect 00 (character 22's shot 00): the shots and sparks of her special moves, by type.
    Types 0, 1, 6 and 7 are the fireballs, 2 and 3 fall and bounce, 4 follows her, 5 flies at random. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl22_def.h"
 

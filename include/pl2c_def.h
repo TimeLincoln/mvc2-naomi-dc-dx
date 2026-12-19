@@ -2,6 +2,8 @@
 #ifndef PL2C_DEF_H
 #define PL2C_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl2c_sp_disrupt	0	/* EM Disruptor */
 #define	pl2c_sp_grav	1	/* Hyper Grav */

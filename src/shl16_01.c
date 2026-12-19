@@ -2,6 +2,12 @@
    Each is made in a ring around her, turns towards the opponent a step at a time on a curved path
    and strikes from then on. All sixteen read one shared aim kept in the work of the one being run. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl16_def.h"

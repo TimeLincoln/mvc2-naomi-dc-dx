@@ -2,6 +2,12 @@
    (0 to 3). It flies, bounces off what it hits, and then falls away; the kinds that hit more
    than once give a hit mark at each. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

@@ -2,6 +2,13 @@
    the screen in his Gauntlet Reality hyper combo, one each side, striking where he stood and
    sparking as they rush in. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl36_def.h"
 

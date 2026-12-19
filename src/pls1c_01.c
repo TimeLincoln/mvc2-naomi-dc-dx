@@ -1,6 +1,9 @@
 /* Mega Man's player effect 01: nine pictures strung up between the player and the effect it
    keeps hold of, each one a step further along. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl1c_def.h"
 

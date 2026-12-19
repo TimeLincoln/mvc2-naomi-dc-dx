@@ -1,6 +1,10 @@
 /* Captain Commando's player effect 01: the animation of his frame code that rides on him (the first
    setter), and the spark that flies off beside him and follows his frame codes (the second). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl38_def.h"

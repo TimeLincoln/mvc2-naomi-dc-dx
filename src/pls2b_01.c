@@ -1,6 +1,8 @@
 /* Sabretooth's player effect 01: a copy of his sprite that follows him while the act and the
    special move he was doing when it was made go on. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

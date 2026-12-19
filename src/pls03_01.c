@@ -1,6 +1,12 @@
 /* Morrigan's effect 01 (character 03's pls01): the grip of her kick throw. The first work holds the
    opponent (type 0), then puts out a second that flies out beside her and back (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

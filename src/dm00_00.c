@@ -1,6 +1,9 @@
 /* Damage work 00 (work kind 10, 0x0500): while the player hangs on the wall in his wall dash,
    it keeps him one wall's width in from the screen's centre. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl05_def.h"
 
 static PL05_LOCAL_W *dm00_00_lw_p ;

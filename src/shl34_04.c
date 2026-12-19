@@ -1,6 +1,11 @@
 /* Sentinel's effect 04 (character 34's shot 04): Plasma Storm's blow that comes out in front
    of him, a fist that appears there and strikes while his animation runs. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

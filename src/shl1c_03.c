@@ -2,6 +2,12 @@
    the floor, types 1 to 6 are the pieces of the tornado that stand up one above the other where it
    stops. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

@@ -2,6 +2,8 @@
 #ifndef PL21_DEF_H
 #define PL21_DEF_H
 
+#include "types.h"
+
 #define	CH21_WIN_KO0	0
 #define	CH21_WIN_KO1	1
 #define	CH21_WIN_KO2	2

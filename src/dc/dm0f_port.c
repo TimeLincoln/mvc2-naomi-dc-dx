@@ -1,6 +1,9 @@
 /* DM0F, the card ports' picture: the eight ports, lit where a card is, the one the card screens
    point at (vms_work.cursor_port) larger and bobbing. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

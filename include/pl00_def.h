@@ -2,6 +2,8 @@
 #ifndef PL00_DEF_H
 #define PL00_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl00_sp_hadou			0	/* Hadouken */
 #define	pl00_sp_shouryu			1	/* Shoryuken */

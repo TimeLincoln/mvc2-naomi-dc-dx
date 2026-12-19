@@ -1,6 +1,10 @@
 /* The Sound_Heart scene's first work (kind 11): the scene's model 0, which
    moves and turns to its place in 60 frames while the texture of model 1 ripples. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

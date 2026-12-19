@@ -1,6 +1,10 @@
 /* Iceman's player effect 00: nine puffs that wait their turn, then drift out from his
    position and fade. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static Sint16 pls09_00_x_tbl[8] = { -24, -8, 8, 24, -24, -10, -10, 24 } ;

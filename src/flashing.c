@@ -1,6 +1,7 @@
 /* The screen's flash: a kind, a colour and a time set by the fight's events, and each frame's
    flash, lit, blinking or dark, that flash_work.flag gives the screen. */
-#include "player.h"
+#include "work.h"
+#include "flashing.h"
 
 #define WHITE	0xffffff
 

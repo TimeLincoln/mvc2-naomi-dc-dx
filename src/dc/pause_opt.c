@@ -1,6 +1,10 @@
 /* The training menu's sub-menu (shown while training_work.menu_disp is 3) and its settings page
    (while it is 4): six lines, four with a setting drawn beside them, and the cursor. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

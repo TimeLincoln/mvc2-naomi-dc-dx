@@ -1,6 +1,11 @@
 /* The result messages after a fight (kind 12 works): WIN, DRAW, PERFECT and the others (type 0 to
    7) come in, stay and go; PERFECT hands on to the bonus lines (vs_bonus.c). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "flashing.h"
 
 /* one step of a message's script (its reader is elsewhere) */
 typedef struct VS_RES_STEP {

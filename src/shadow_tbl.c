@@ -1,7 +1,7 @@
 /* The tables of the fighters' shadows: two sizes for each step, and the offsets, by cg_shadow's
    low bits. A file of data alone, linked after the stage objects (its data lies between
    set08_0b's and vms's). */
-#include "player.h"
+#include "vec.h"
 
 /* each character's shadow sizes, two for each step, and its offsets, by cg_shadow's low 5 bits */
 static Float shadow_size_00[16] = {

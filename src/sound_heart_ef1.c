@@ -2,6 +2,9 @@
    for each of its models, which slides in 30 frames to the place its table gives; the first two
    also slide their textures, one way and the other. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( 0xffff & ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) )

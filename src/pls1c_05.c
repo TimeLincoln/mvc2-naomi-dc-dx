@@ -2,6 +2,11 @@
    falls in front of the player (types 0 to 2, the item) with two parts that follow (types 3 and 4).
    When it touches the player it becomes their item and makes a picture (pls1c_00) to wear. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl1c_def.h"
 

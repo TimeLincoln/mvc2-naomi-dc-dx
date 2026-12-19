@@ -447,6 +447,7 @@ struct WORKER {
 static WORKER workers[MAX_WORKERS];
 static int nworkers;
 static RD_SEM* done;
+static volatile int workers_end;    /* rd_soft_stop's: the workers woken to end */
 static int phase, ntotal;
 static uint32_t* out_frame;
 static uint16_t* out565;    /* or RGB565 */
@@ -2515,10 +2516,13 @@ static int worker_main(void* arg) {
     WORKER* w = arg;
     for (;;) {
         rd_sem_wait(w->go);
+        if (workers_end) {
+            rd_sem_post(done);
+            return 0;
+        }
         work(w);
         rd_sem_post(done);
     }
-    return 0;
 }
 
 static void take_quality(void) {
@@ -2545,12 +2549,46 @@ static void start_workers(void) {
     for (i = 1; i < n && done != NULL; i++) {
         WORKER* w = &workers[i];
         w->index = i;
+        void* t;
         w->go = SDL_CreateSemaphore(0);
-        if (w->go == NULL || SDL_CreateThread(worker_main, "render", w) == NULL) {
+        if (w->go == NULL || (t = SDL_CreateThread(worker_main, "render", w)) == NULL) {
             break;
         }
+        rd_thread_detach(t);
         nworkers++;
     }
+}
+
+/* before a restart, which clears this file's memory: the workers ended and what they and the frame hold let go of,
+   else each restart would leave a set of workers waiting and their memory taken. They start again at the next frame */
+void rd_soft_stop(void) {
+    int i;
+    if (nworkers > 1) {
+        workers_end = 1;
+        for (i = 1; i < nworkers; i++) {
+            rd_sem_post(workers[i].go);
+        }
+        for (i = 1; i < nworkers; i++) {
+            rd_sem_wait(done);
+        }
+        workers_end = 0;
+    }
+    for (i = 0; i < nworkers; i++) {
+        WORKER* w = &workers[i];
+        free(w->frags), free(w->win), free(w->won), free(w->bin), free(w->spans), free(w->lb);
+        if (i > 0) {
+            rd_sem_free(w->go);
+        }
+    }
+    if (done != NULL) {
+        rd_sem_free(done);
+    }
+    memset(workers, 0, sizeof workers);
+    nworkers = 0;
+    done = NULL;
+    free(zbuf), free(cbuf), free(fhead), free(setups), free(tstate);
+    zbuf = NULL, cbuf = NULL, fhead = NULL, setups = NULL, tstate = NULL;
+    maxsetups = 0;
 }
 
 static void run_phase(int p) {

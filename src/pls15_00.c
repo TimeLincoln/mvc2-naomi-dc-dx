@@ -1,5 +1,7 @@
 /* Amingo's player effect 00: four kinds of overlay that ride on him and show an animation of his. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl15_def.h"
 

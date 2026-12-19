@@ -1,6 +1,7 @@
 /* Spider-Man's player effect 00: eight marks that ride on a player, each at its own offset from
    the player and in its own animation, by type; the setter returns how many it made. */
 #include "player.h"
+#include "hit_work.h"
 #include "pl_char.h"
 
 /* the offset of each mark from the player: x and y, then the same when mirrored */

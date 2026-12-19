@@ -2,6 +2,9 @@
    model (object 5 of the stage's file) that the falling models of object 1 leave where they land;
    it grows for a time and goes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const VEC3 set05_02_scale = { 1.0f, 1.0f, 1.0f } ;	/* a scale of one on each axis */
 

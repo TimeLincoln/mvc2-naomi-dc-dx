@@ -2,6 +2,8 @@
    Each one (types 0 to 2) takes a kind from her animation (cg_flag1 / 2): it wanders about her,
    follows her, or, in the kinds that chase, flies in to a place beside her and holds there. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
 #include "ef_char.h"
 #include "o_sub1.h"
 #include "pl1f_def.h"

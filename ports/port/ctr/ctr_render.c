@@ -4981,7 +4981,16 @@ void ctr_render_hold(int on) {
     }
 }
 
-/* any other stop: no frame drawn for 10 s, not counting time away or a held screen; none once the program is ending */
+/* a one-time unpack up (1) and gone (0): its card writes can take over 10 s on a slow card, and that's not a stop */
+static volatile int unpacking;
+
+void ctr_render_unpacking(int on) {
+    unpacking = on;
+    watch_beat++;
+}
+
+/* any other stop: no frame drawn for 10 s, not counting time away, a held screen or an unpack; none once the program
+   is ending */
 static void watch_main(void* arg) {
     u32 beat = watch_beat;
     int still = 0;
@@ -4990,7 +4999,7 @@ static void watch_main(void* arg) {
         svcSleepThread(250000000LL);
         if (ctr_ending) {
             break;
-        } else if (watch_beat != beat || away() || screen_held) {
+        } else if (watch_beat != beat || away() || screen_held || unpacking) {
             beat = watch_beat;
             still = 0;
         } else if (++still == 40) {

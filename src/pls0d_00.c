@@ -2,6 +2,8 @@
    mark, taking the master's place and picture while his animation lasts (types 0 and 1 face as
    he does, 2, 3, 6, 7 and 8 face the other way, 4 and 5 show set animations). */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the animation the master showed when the effect was made, in the work's own word */

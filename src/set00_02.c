@@ -1,6 +1,10 @@
 /* Stage 00's third object (kind 5 works): a model that waits out the first
    frames of a fight, then comes up at one of nine places, blinking, and fades again. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where it comes up */
 static const VEC3 set00_02_pos_tbl[9] = {

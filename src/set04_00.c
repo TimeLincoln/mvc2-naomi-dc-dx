@@ -1,6 +1,9 @@
 /* Stage 4's object 0 (the first entry of its table): a model (object 1 of the stage's file) that
    turns about one axis. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

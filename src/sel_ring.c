@@ -1,5 +1,7 @@
 /* The ring of seventeen pieces that turns behind the select scene's grid (kind 5 works). */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_ring_main( PLAYER_WORK *ew );

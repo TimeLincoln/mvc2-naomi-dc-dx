@@ -3,6 +3,10 @@
    the ground where he comes down (type 2), the pieces that grow and fade over him while he is sunk
    away (type 3), and one that widens and fades, which nothing sets (type 4). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl1a_def.h"
 

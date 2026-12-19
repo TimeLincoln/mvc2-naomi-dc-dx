@@ -1,6 +1,9 @@
 /* Stage 08's object 2: a glow model that comes on with the round, slides its texture and fades its
    colour through four steps. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

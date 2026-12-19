@@ -1,6 +1,9 @@
 /* A still model in the third attract demo (kind 11 works): the demo's
    model 0 at a fixed place, which nothing steps. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 const VEC3 unk_0C230B0C[2] = { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } } ;	/* never used */
 static const VEC3 at03_ef8_pos = { 0.0f, -0.6f, -154.0f } ;	/* where it stands */

@@ -1,6 +1,13 @@
 /* SonSon's staff that grows down from above (character 14's shot 01): the head falls with
    twelve parts strung above it, hits as it lands, and the parts fall away after it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl14_def.h"
 

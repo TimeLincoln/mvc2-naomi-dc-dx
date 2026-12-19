@@ -1,6 +1,10 @@
 /* The waves of a guard that pushes the attacker back (kind 7 works, set by act 18 at the guard
    mark): two flashes that fly off sideways and two that spin and fade. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the size of the second wave; each effect's turn and the two waves' speed, by the side faced */
 static VEC3 guard_back_scale = { 1.0f, 1.0f, 1.0f } ;

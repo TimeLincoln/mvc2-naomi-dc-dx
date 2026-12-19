@@ -1,6 +1,8 @@
 /* Damage work 09 (work kind 10, 0x0009): lives while the player is in the first act of his
    special move 1 (pl_sp_type 1, act 21, animation group 21) and ends with it. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 
 static void dm00_09_main( PLAYER_WORK *ew );
 

@@ -2,6 +2,8 @@
 #ifndef PL11_DEF_H
 #define PL11_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl11_sp_cerberus			0	/* Cerberus Escape */
 #define	pl11_sp_crow			1	/* Crow Escape */

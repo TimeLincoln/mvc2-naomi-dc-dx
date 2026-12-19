@@ -1,5 +1,8 @@
 /* The test program's main(): the set-up, then the test menus once each vertical blank. */
-#include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
 #include "test.h"
 
 extern void system_init( int test ) ;

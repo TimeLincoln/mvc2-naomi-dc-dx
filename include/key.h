@@ -4,6 +4,8 @@
 #ifndef KEY_H
 #define KEY_H
 
+#include "types.h"
+
 #define KEY_START	0x8000
 #define KEY_UP		0x2000
 #define KEY_DOWN	0x1000
@@ -27,5 +29,19 @@
 #define KEY_ASSIST	0x0090	/* either assist */
 #define KEY_ATCK	0x0360	/* any of the four attack buttons */
 #define KEY_BUTTON	0x03f0	/* any of the six buttons */
+
+/* the switches of one side (sw_work), or of the cabinet */
+typedef struct SW_WORK {
+	Uint16	now;		/* 000: held */
+	Uint16	old;		/* 002: held the frame before */
+	Uint16	on;		/* 004: newly pressed */
+	Uint16	off;		/* 006: newly released */
+	Uint16	trg_r;		/* 008: a pad's right trigger */
+	Uint16	trg_l;		/* 00a: and its left */
+	Sint16	stick_x;	/* 00c: a pad's stick */
+	Sint16	stick_y;
+	Uint16	rep;		/* 010: held keys given again while they repeat (key_repeat) */
+	Uint16	rep_cnt;	/* 012: the frames they have been held */
+} SW_WORK;
 
 #endif

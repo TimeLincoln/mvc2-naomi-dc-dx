@@ -2,6 +2,10 @@
    hand to where it holds (ew->ef_w is the last link). It grows link by link, pulls him along and
    lets go. It turns with the same keys as the web throw, pls0c_02. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl0c_def.h"

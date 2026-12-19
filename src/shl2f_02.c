@@ -1,6 +1,12 @@
 /* Silver Samurai's effect 02 (character 2f's shot 02): eight sets of three pieces that fly out
    from him in the shapes of the table, each blinking for a few frames. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

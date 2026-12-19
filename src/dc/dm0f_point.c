@@ -1,5 +1,9 @@
 /* DM0F, the top screen's numbers: the card's level, the time played and the points. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 
 void dm0f_num_set( int num, int keta, VEC3 *pos, Float dx, Float r, Float g, Float b, int type ) ;

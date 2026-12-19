@@ -9,7 +9,7 @@
    wari18_cmd_MM_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name
                     a list of lib18.c.
    wari18_unused_N   bytes that nothing in the file reaches. */
-#include "player.h"
+#include "pl_data.h"
 #include "cpu_cmd.h"
 
 extern const Uint8 *const wari18_cmd_02[], *const wari18_cmd_03[], *const wari18_cmd_05[],

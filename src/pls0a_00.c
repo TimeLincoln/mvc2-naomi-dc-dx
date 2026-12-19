@@ -1,6 +1,10 @@
 /* Rogue's effect 00 (her pls0a): a work that shows her animation's spark by her, at her
    spot or off it at random (type 1), until her animation changes. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 /* the effect's own work, from obj_flag */

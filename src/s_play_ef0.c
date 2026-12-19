@@ -1,6 +1,8 @@
 /* A model of the game's start (kind 11 work): s_play.c makes one for each
    model of obj_dm0a, which is shown after 480 frames. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 static void s_play_ef0_main( PLAYER_WORK *ew ) ;
 

@@ -16,6 +16,8 @@ typedef int RD_SEM;
 #define rd_cpu_count() 1
 #define SDL_CreateSemaphore(n) ((RD_SEM*)NULL)
 #define SDL_CreateThread(f, name, data) ((void)(f), (void*)NULL)
+#define rd_sem_free(s) ((void)(s))
+#define rd_thread_detach(t) ((void)(t))
 #define SDL_GetPerformanceCounter() ((uint64_t)clock())
 #define SDL_GetPerformanceFrequency() ((uint64_t)CLOCKS_PER_SEC)
 #elif defined(MVC2_MISTER) || defined(RD_PTHREADS)
@@ -63,6 +65,13 @@ static inline void* SDL_CreateThread(int (*f)(void*), const char* name, void* da
     pthread_detach(id);
     return (void*)1;
 }
+#define rd_thread_detach(t) ((void)(t))     /* detached as made */
+static inline void rd_sem_free(RD_SEM* s) {
+    if (s != NULL) {
+        sem_destroy(s);
+        free(s);
+    }
+}
 static inline uint64_t SDL_GetPerformanceCounter(void) {
     struct timespec t;
     clock_gettime(CLOCK_MONOTONIC, &t);
@@ -75,12 +84,16 @@ typedef SDL_Semaphore RD_SEM;
 #define rd_sem_wait SDL_WaitSemaphore
 #define rd_sem_post SDL_SignalSemaphore
 #define rd_cpu_count SDL_GetNumLogicalCPUCores
+#define rd_sem_free SDL_DestroySemaphore
+#define rd_thread_detach SDL_DetachThread
 #else
 #include <SDL.h>
 typedef SDL_sem RD_SEM;
 #define rd_sem_wait SDL_SemWait
 #define rd_sem_post SDL_SemPost
 #define rd_cpu_count SDL_GetCPUCount
+#define rd_sem_free SDL_DestroySemaphore
+#define rd_thread_detach SDL_DetachThread
 #endif
 
 #endif

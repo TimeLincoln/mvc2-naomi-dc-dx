@@ -1,6 +1,12 @@
 /* Shuma-Gorath's effect 01 (character 2d's shot 01): the small eye he lets fall in his Hyper Mystic Smash.
    It drops from his side with a random speed, lands, and flashes when it touches an opponent. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2d_def.h"
 

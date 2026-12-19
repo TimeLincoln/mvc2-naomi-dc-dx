@@ -3,6 +3,14 @@
    (types 2 to 7, shl36_04_part_set) trail from the hand back to the root that stays by him
    (shl36_04_root_set), and each squeeze flashes (shl36_04_flash_set). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_act.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "o_sub1.h"

@@ -1,6 +1,9 @@
 /* The attack that rides on SonSon's giant monkey in its rush (character 14's shot 04): it
    follows her animation from number 38 on, and sets shl14_05 on itself. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl14_def.h"
 

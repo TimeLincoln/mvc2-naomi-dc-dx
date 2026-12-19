@@ -2,6 +2,12 @@
    call for it (sp_item_sel): it drops from the top of the screen, lands, turns to the player, runs
    at them and throws the item. routine_2 picks the stage, routine_3 the step in it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

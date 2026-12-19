@@ -1,6 +1,9 @@
 /* Stage 06's object 2: two clock hands (objects 9 and 10 of the stage's file) that turn to the
    time the machine's clock gives (the console's on the disc), the minute hand and the hour hand. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #ifdef TARGET_DC
 #include "shinobi.h"
 #else

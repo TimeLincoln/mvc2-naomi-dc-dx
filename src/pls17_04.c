@@ -1,5 +1,9 @@
 /* Cable's player effect 04: copies of his sprite that follow him or the effect he made, by type, that grow, spin and fade. */
 #include "player.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl17_def.h"
 

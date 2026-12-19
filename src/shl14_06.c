@@ -1,6 +1,11 @@
 /* The pieces strung out from shl14_05's part (character 14's shot 06): five attacks, each a step
    further along the part's turn, while SonSon's hyper combo lasts. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl14_def.h"
 

@@ -1,6 +1,11 @@
 /* Venom's Death Bite (character 0e's shot 02): a chain of hits, each set ahead of the one before, while
    Venom stays in the move and has hits left. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0e_def.h"
 

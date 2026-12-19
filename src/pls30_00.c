@@ -1,6 +1,8 @@
 /* Omega Red's player effect 00: the pieces that ride on the player in one of his moves,
    shown at spots from a table, by the frame of his animation. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl30_def.h"

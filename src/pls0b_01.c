@@ -2,6 +2,13 @@
    types: type 0 is not shown, puts out nine of type 1 and flies across the screen, type 1 follows
    it as a trail and type 2 is put by him every four frames of his flight and runs out there. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "burst_ef.h"
 #include "pl_char.h"
 
 /* the effect's own work, from obj_mtx */

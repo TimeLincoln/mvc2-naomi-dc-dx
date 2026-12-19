@@ -1,6 +1,9 @@
 /* Sabretooth's player effect 04: the pictures put by the opponent, 16 dots either side and 32 up,
    when the last blow of his Berserker Claw X hits (two sides, and two animations as pls2b_02's). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

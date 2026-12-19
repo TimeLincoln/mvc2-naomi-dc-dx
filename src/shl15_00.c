@@ -1,6 +1,13 @@
 /* Amingo's effect 00 (character 15's shot 00): the bite of his sp_bite (an assist). A body with two
    parts (types 1 and 2); the second part flies at the opponent and bites. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl15_def.h"
 

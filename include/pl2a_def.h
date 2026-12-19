@@ -2,6 +2,8 @@
 #ifndef PL2A_DEF_H
 #define PL2A_DEF_H
 
+#include "types.h"
+
 #define	CH2A_WIN		0
 #define	CH2A_LOSE		1
 

@@ -2,6 +2,9 @@
 #ifndef SELECT_H
 #define SELECT_H
 
+#include "vec.h"
+#include "pl_work.h"
+
 typedef struct SEL_WORK {
 	Uint8	work_step[2];	/* 000: each side's step as its works report it: 1 faces in, 2 door ready, 3 member done, 4 speed door ready, 5 speed door gone */
 	Uint8	pick_flag[2];	/* 002: each side's picks: bit n once member n's character is chosen, bit 4+n once its assist type is; 0x77 a whole team */

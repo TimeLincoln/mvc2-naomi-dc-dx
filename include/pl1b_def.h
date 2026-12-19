@@ -2,6 +2,8 @@
 #ifndef PL1B_DEF_H
 #define PL1B_DEF_H
 
+#include "types.h"
+
 #define	CH1B_WIN_KO0	0
 #define	CH1B_WIN_KO1	1
 #define	CH1B_WIN_KO2	2

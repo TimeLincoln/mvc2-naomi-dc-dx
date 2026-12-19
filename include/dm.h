@@ -3,6 +3,9 @@
 #ifndef DM_H
 #define DM_H
 
+#include "vec.h"
+#include "pl_work.h"
+
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 
 /* a piece of a menu object, in a list that a work's work2 points at */

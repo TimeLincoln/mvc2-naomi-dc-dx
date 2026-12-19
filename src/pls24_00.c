@@ -2,6 +2,12 @@
    appears, which flies off and fades out blinking, and Bison in a win pose, who comes up beside
    her and bobs there; he tells her when the pose may go on (win_flag of her tlocal work). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl24_def.h"
 

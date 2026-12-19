@@ -2,6 +2,8 @@
 #ifndef PL0F_DEF_H
 #define PL0F_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0f_sp_plasma	0	/* Plasma Beam */
 #define	pl0f_sp_photon	1	/* Photon Shot */

@@ -2,6 +2,8 @@
 #ifndef PL17_DEF_H
 #define PL17_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl17_sp_hviper			0	/* Hyper Viper Beam */
 #define	pl17_sp_timeflip		1	/* Time Flip (hyper) */

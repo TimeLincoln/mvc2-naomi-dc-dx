@@ -2,6 +2,12 @@
    (type 0) fly out to a place by her and follow her animation; two more (type 1) turn round her
    and put out its shots (shl03_01) as their animation says. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl03_def.h"
 

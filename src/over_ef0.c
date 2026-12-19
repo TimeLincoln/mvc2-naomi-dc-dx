@@ -1,6 +1,10 @@
 /* The game over scene's first work (kind 11): the scene's model 4, which
    moves to its place in 60 frames while the texture of model 5 ripples. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

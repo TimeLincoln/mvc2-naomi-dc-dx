@@ -2,6 +2,9 @@
    the three keys around its count with a quadratic spline, and a second model on it whose texture
    slides once it has come far enough. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

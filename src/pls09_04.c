@@ -2,6 +2,8 @@
    code, changing to each new code that his animation passes on. */
 #define PL_CHAR_SET2_BYTE
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char_old.h"
 
 static void pls09_04_main( PLAYER_WORK *ew );

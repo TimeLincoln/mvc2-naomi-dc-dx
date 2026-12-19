@@ -1,6 +1,8 @@
 /* Sabretooth's player effect 02: the pictures put on the opponent when his Berserker Claw or the
    rush of Berserker Claw X hits, two for each of two kinds, shown while that move goes on. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

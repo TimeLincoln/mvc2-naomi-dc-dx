@@ -3,6 +3,12 @@
    lays six parts in a row and then keeps firing them while he is in Char_Super; type 1 is a part,
    which flies out from it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

@@ -3,6 +3,13 @@
    his lasts, the cards he throws and what they leave behind, and Royal Flush's cards and shower.
    Most are made by another of the kinds. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl28_def.h"
 

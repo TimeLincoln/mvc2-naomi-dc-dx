@@ -3,6 +3,8 @@
 #ifndef EF_CHAR_H
 #define EF_CHAR_H
 
+#include "pl_work.h"
+
 /* an effect's animation frame: the first eight bytes of a player's */
 typedef struct EF_CHAR_DATA {
 	Sint32	loop_ofs;	/* 000: the frame's codes; after a last frame, where the animation goes on */

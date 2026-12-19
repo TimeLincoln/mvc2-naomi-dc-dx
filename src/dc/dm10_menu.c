@@ -1,6 +1,9 @@
 /* DM10, the memory card menu's parts: the pieces of each of its three screens, from a table, with
    a scrolled picture, a turned piece, the cursor and the eight card ports. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

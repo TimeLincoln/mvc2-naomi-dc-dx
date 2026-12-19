@@ -1,6 +1,9 @@
 /* The computer's set-up for a round, its chances by the level of play, and its picks of a mode
    and of command lists from the character's data. */
 #include "player.h"
+#include "work.h"
+#include "em_play.h"
+#include "o_sub1.h"
 
 /* where in the character's data, or in which shared table, each mode's chance is */
 static Uint8 rate_kind_tbl[32] = {

@@ -1,6 +1,9 @@
 /* Storm's player effect 04: a copy of her sprite that stands at an offset from her (by her
    frame code) and blinks, while her animation is the one it began with. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls2a_04_main( PLAYER_WORK *ew );

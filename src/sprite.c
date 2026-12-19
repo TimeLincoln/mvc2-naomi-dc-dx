@@ -1,6 +1,14 @@
 /* Sprite textures, palettes and drawing: the system's sprite textures, the palette sent to the
    hardware each frame, and the routines that put the works' 2D sprites on the screen. */
 #include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "pl_sub.h"
+#include "pl_char.h"
 #include "load.h"
 
 /* one cell of a sprite: where it goes, its palette and flips, and its number */

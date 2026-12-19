@@ -2,6 +2,8 @@
 #ifndef PL13_DEF_H
 #define PL13_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl13_sp_schwarz				0	/* Schwarzaile */
 #define	pl13_sp_fantome				1	/* Fantome */

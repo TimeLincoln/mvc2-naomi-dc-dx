@@ -1,5 +1,7 @@
 /* The halos that ride the select scene's door lights (kind 5 works): they pulse and their texture scrolls. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void obj_uv_begin( int *src, void *obj );

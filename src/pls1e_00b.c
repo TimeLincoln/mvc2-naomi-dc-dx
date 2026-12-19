@@ -1,5 +1,6 @@
 /* Akuma's player effect 00: its end and free, which come after a pool of their own. */
 #include "player.h"
+#include "hit_work.h"
 
 void pls1e_00_free( PLAYER_WORK *ew );
 

@@ -1,6 +1,18 @@
 /* The model viewer, a debug mode: it loads the stage, effect and damage models by their number,
    lists them, and shows one with a camera that turns, moves and zooms. */
-#include "player.h"
+#include "key.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
+#include "pl_char.h"
 #include "load.h"
 
 extern Uint32 file_load( Sint32 no, void *adrs, Sint32 a ) ;

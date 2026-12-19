@@ -1,7 +1,7 @@
 /* The model helpers that follow wall_dust.c: a cursor over the vertices of a
    model (obj_uv_begin and its next, get and put) that the texture scrolls use on two models at
    once, and routines on a model's materials (their count, their headers, their colour). */
-#include "player.h"
+#include "vec.h"
 
 /* a model's vertex: where it stands, its normal and where it reads its texture */
 typedef struct OBJ_VTX {

@@ -1,6 +1,10 @@
 /* The select scene's door works (kind 5): the two doors that turn in over the screen when a side has
    chosen, and out again. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 #include "select.h"
 
 extern void sel_door_follow_set( PLAYER_WORK *pl_w, Uint8 flag );

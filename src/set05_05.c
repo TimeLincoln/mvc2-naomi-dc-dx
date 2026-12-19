@@ -1,6 +1,9 @@
 /* Stage 05's object 5: two models (the stage's objects 18 to 20, picked by a counter of the game's)
    that fly along a path of points, a point for every fifty frames, by Capcom's three-point blend. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void spline_weight( Float t, Float *w0, Float *w1, Float *w2 ) ;
 

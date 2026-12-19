@@ -1,6 +1,12 @@
 /* Magneto's effect 01 (character 2c's shot 01): the sparks that fly off him, at random, and then
    drift away. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2c_def.h"
 

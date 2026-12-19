@@ -1,6 +1,8 @@
 /* Spider-Man's player effect 01: a copy of the player that shows on his position while his
    animation frame asks for it, and takes up the animation the frame names. */
 #include "player.h"
+#include "hit_work.h"
+#include "pl_char.h"
 
 typedef struct PLS0C_01_LOCAL_W {
 	Uint8	on ;

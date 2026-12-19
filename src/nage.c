@@ -1,5 +1,11 @@
 /* The sparks where a throw takes hold (`nage_hit_set`, `nage_seikou`). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 
 extern void move_pos_spd( PLAYER_WORK *ew );
 

@@ -1,6 +1,10 @@
 /* The select scene's card of a side (kind 5 works), and the cursor's place on the grid
    (sel_cursor_*). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void sel_spin_set( PLAYER_WORK *ew );

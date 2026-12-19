@@ -1,6 +1,8 @@
 /* Angles and lengths: a point from a length and two angles, a vector's length and angles, and the
    matrix turned to look along a vector. */
-#include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
 
 const VEC3 unk_0C22A0C8[2] = { { 0.0f, 0.0f, 0.0f }, { 1.0f, 1.0f, 1.0f } } ;	/* never used */
 

@@ -1,6 +1,12 @@
 /* Psylocke's effect 01 (character 08's shot 01): a blade that turns as it flies, speeding up a
    step each quarter turn, until she leaves her move. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl08_def.h"
 
 /* the blade's own work, from obj_flag: pos is where it would be in whole dots, the master's place

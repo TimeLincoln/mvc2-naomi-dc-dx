@@ -1,6 +1,8 @@
 /* Ryu's player effect 02: three works (kind 3) of his Shinkuu Tatsumaki Senpuukyaku that sit on the ground by him, one under him and two
    at his sides, and stay while his animation is the one they were made for. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls00_02_main( PLAYER_WORK *ew );

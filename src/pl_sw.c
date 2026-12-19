@@ -1,6 +1,18 @@
 /* The players' buttons for the frame. The home game's module also has what its pads bring: the
    pause, the button config and the training mode's menu. */
 #include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "back_color.h"
+#include "message.h"
 #ifdef TARGET_DC
 #include "shinobi.h"
 #include "adx.h"

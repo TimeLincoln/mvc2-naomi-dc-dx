@@ -1,6 +1,9 @@
 /* DM0D, a screen's title bar: the title by no, the player's rank mark, and a back whose texture
    scrolls. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm0d.h"
 
 void title_move( PLAYER_WORK *w ) ;

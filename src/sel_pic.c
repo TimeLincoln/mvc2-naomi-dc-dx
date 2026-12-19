@@ -1,5 +1,7 @@
 /* The select scene's picture work (kind 5), after the face module. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_pic_main( PLAYER_WORK *ew );

@@ -1,6 +1,11 @@
 /* Cable's effect 06 (character 17's shot 06): the muzzle flashes of his guns, six kinds placed
    by Cable, each with a shot that carries the hit. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

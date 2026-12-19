@@ -2,6 +2,8 @@
 #ifndef PL35_DEF_H
 #define PL35_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl35_sp_heart		0	/* Heart of Darkness (hyper) */
 #define	pl35_sp_armageddon	1	/* Armageddon (hyper) */

@@ -1,6 +1,9 @@
 /* Iceman's player effect 02: the shadow that follows his hand, by the frame of his animation,
    as long as his own work asks for it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl09_def.h"
 

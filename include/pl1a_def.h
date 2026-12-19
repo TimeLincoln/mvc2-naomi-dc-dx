@@ -2,6 +2,8 @@
 #ifndef PL1A_DEF_H
 #define PL1A_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl1a_sp_storm	0	/* a storm of shots (hyper) */
 #define	pl1a_sp_stomp	1	/* a leap that comes down on the opponent */

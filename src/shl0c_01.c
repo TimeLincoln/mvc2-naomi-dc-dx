@@ -1,6 +1,12 @@
 /* Spider-Man's Web Throw (character 0c's shot 01): a line of web that leaves his hand while he
    holds the throw, and grabs the opponent it touches, or flies off as a ball when it misses. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl0c_def.h"
 

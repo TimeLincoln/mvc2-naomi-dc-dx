@@ -1,6 +1,13 @@
 /* Spiral's effect 00 (character 31's shot 00): the swords she puts out, six of them. Each stays
    beside her, turned by its place, until she fires it; then it flies, sticks, or falls away. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl31_def.h"
 

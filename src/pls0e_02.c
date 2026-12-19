@@ -2,6 +2,11 @@
    (set by the move itself); type 1 is each piece of the line, which goes out from the one before it
    to the edge of the screen and then comes back. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0e_def.h"
 

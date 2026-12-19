@@ -1,6 +1,13 @@
 /* Mega Man's and Roll's charged buster shots (character 1c's shot 01): three kinds that go on
    through what they hit, a set number of hits. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

@@ -1,6 +1,9 @@
 /* DM0C, OPTION's button page: each side's pad with its buttons, the line to the button chosen,
    and the marks for what each button does, the vibration and the side's setting. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "shinobi.h"
 #include "dm.h"
 

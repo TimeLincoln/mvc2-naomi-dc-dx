@@ -1,6 +1,12 @@
 /* Abyss's (character 18) player effects, 22 kinds by type: marks and pieces that ride on him or on the
    effect before them while he does a special move or super, each placed by pls18_00_tbl. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl18_def.h"

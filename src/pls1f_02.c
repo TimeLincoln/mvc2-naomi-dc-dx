@@ -2,6 +2,12 @@
    (her combo_cnt). It keeps at her side, turns when she turns, and each kind of hit (her cg_flag2
    frame code, obj_flag / 2) gives it an animation. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl1f_def.h"
 

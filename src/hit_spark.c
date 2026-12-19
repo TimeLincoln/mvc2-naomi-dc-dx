@@ -2,6 +2,10 @@
    a burst made at the blow's angle, each ten frames or so adding pieces that swell and fade
    by their own curves and a spread of stars that step through their pictures. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* a scale the code does not use, then each piece's curves: its scale and its fade */
 static VEC3 hit_spark_unit = { 1.0f, 1.0f, 1.0f } ;

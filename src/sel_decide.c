@@ -1,6 +1,10 @@
 /* What the select scene decides once the teams are chosen: each member's colour and the stage
   , and a debug print of the free texture memory. */
 #include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "sys_trans.h"
 #include "select.h"
 
 extern Sint8 sel_color_get( PLAYER_WORK *pl_w, PLAYER_WORK *tw, Sint16 sw ) ;

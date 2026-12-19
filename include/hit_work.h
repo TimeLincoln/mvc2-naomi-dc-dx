@@ -1,7 +1,9 @@
-/* The works: the pool they come from, their lists and draw priorities (hit_work.c), and the hit
-   check (hit.c). player.h includes it. */
+/* The works: the pool they come from, their lists and draw priorities (hit_work.c), and
+   all_move.c's frame of them. */
 #ifndef HIT_WORK_H
 #define HIT_WORK_H
+
+#include "pl_work.h"
 
 #define HIT_W_MAX	94	/* works each side can enter for the hit check */
 
@@ -42,11 +44,7 @@ extern void Push_work( PLAYER_WORK *work );	/* gives a work back to the pool */
 extern void disp_prio_set( PLAYER_WORK *w );
 extern void disp_prio_clr( void );
 
-/* hit.c: the hit check */
-extern void hit_ck0( void );
-extern void hit_work_init( void );
-extern void hit_work_set( PLAYER_WORK *w );	/* enters a work for this frame's hit check */
-extern int box_ck( PLAYER_WORK *at_w, PLAYER_WORK *dm_w, Sint16 at_no, Sint16 dm_no );	/* do two boxes overlap? */
+/* all_move.c */
 extern void all_work_move( void );
 
 #endif

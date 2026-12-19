@@ -1,6 +1,13 @@
 /* Captain Commando's second effect (character 38's shot 01): three works that fly in beside him,
    stand with him and, in Captain Storm, fly across the opponent. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl38_def.h"
 

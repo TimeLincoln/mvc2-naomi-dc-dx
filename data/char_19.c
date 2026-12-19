@@ -4,7 +4,7 @@
    char_tbl_19     the groups: pl_char_set( pl_w, group, no ) takes the group's table from here and
                    starts its animation no. The character's module (s_pl19.c) says which group
                    and number each move uses.
-   pl19_GROUP_tbl  a group's animations. GROUP is the group's name in player.h (stand for
+   pl19_GROUP_tbl  a group's animations. GROUP is the group's name in pl_def.h (stand for
                    Char_Stand), or grpNN for a group with no name there.
    pl19_GROUP_NN   an animation, named by the first group and number that has it: its frames in
                    order. The comment before it lists its places in the groups and, for each,
@@ -32,7 +32,6 @@
      flag2      a second code for the character's effects
      rival      where a held opponent is put (the low byte), and a code for the module (the high)
      box        the frame's row of frame_box_19 */
-#include "player.h"
 #include "char_tbl.h"
 
 extern const Sint32 pl19_stand_00[], pl19_stand_02[], pl19_stand_02_loop[], pl19_stand_04[],

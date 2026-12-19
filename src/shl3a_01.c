@@ -3,6 +3,15 @@
    shl3a_01_mode_jmp moves it: a piece runs in from the screen's edge, flies, lands, bounces,
    falls, or holds the opponent. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl3a_def.h"
 

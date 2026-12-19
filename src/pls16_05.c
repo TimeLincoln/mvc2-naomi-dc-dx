@@ -1,5 +1,7 @@
 /* Marrow's player effect 05: a copy of her shape at her place that shows the frame her cg_flag1 asks for. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl16_def.h"

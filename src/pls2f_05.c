@@ -2,6 +2,10 @@
    lands. Kind 0 sits on the opponent and shows its animation until the hit is over; kind 1 makes
    a kind 2 spark for each beat; a kind 2 spark flies off by pls2f_05_sx_tbl and pls2f_05_sy_tbl. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl2f_def.h"
 

@@ -9,7 +9,8 @@
    wari06_cmd_MM_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name
                     a list of lib06.c.
    wari06_unused_N   bytes that nothing in the file reaches. */
-#include "player.h"
+#include "pl_data.h"
+#include "pl_def.h"
 #include "pl06_def.h"
 #include "cpu_cmd.h"
 

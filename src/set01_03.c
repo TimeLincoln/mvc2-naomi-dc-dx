@@ -1,6 +1,11 @@
 /* Stage 01's fourth object (kind 5 works): two models that spin their
    texture's vertices in a swell, while a speed that falls to nothing is started again at random. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

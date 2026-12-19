@@ -1,6 +1,10 @@
 /* Storm's player effect 03: two copies of her sprite (types 0 and 1) that follow her and
    play the animation of group 27 that her frame code asks for, from a table of their own. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* the animations, by frame code */

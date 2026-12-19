@@ -1,6 +1,12 @@
 /* Mega Man's player effect 07: the helpers and the other pictures of Mega Man's and Roll's
    hyper combos, wins and appearances, one routine for each kind (the type), its steps in routine_3. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

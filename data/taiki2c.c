@@ -9,7 +9,7 @@
    taiki2c_cmd     the lists: a pick is a number in this table.
    taiki2c_cmd_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name a
                    list of lib2c.c. */
-#include "player.h"
+#include "pl_data.h"
 #include "cpu_cmd.h"
 
 extern const Uint8 *const taiki2c_sel[], *const taiki2c_cmd[];

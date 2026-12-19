@@ -2,6 +2,10 @@
    him, turns towards the opponent a step at a time while it flies, and fades into a flash when
    it hits or he is done. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl18_def.h"

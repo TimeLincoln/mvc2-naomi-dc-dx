@@ -1,6 +1,8 @@
 /* Guile's effect 05 (character 02's shot 05): an animation that slides out in front of him like
    shl02_04's shot, but without hitting, until it has played. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
 #include "pl_char.h"
 
 static void shl02_05_main( PLAYER_WORK *ew );

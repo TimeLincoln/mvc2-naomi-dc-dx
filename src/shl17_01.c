@@ -1,6 +1,15 @@
 /* Cable's effect 01 (character 17's shot 01): the grenade of Electrap, which bounces to a stop and
    bursts in a shock that can hold the opponent, with its sparks and its flash. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_act.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl17_def.h"

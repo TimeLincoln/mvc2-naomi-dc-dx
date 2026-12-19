@@ -1,5 +1,8 @@
 /* DM0F, the fixed parts of SECRET FACTOR's top screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_part_set( int n ) ;
 void dm0f_part_nop( PLAYER_WORK *w ) ;

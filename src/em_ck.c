@@ -1,6 +1,10 @@
 /* The computer's checks: which modes an act allows, its level by vitality and time, and the
    other side's attacks, how near they are and whether their boxes reach it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "em_play.h"
 
 /* the box numbers in a frame's frame_box record are unsigned; their low bits pick the box */
 #define BOX_NUM( n )	( ( Uint16 )( n ) )

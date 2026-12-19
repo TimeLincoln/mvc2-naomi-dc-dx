@@ -1,6 +1,9 @@
 /* Wolverine's player effect 00: the eight marks that show in his animation groups, by type:
    each one rides on him while the group they belong to lasts. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* the animation each type shows */

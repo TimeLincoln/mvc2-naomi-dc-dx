@@ -1,6 +1,10 @@
 /* Tron Bonne's player effect 07: the six pieces that fly off the work it rides on (shl10_02),
    from places turned with its angle, and blink out. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 
 /* where each piece starts against the work, its draw priority and animation */

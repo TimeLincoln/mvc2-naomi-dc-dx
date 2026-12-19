@@ -2,6 +2,12 @@
    (type 0 for Gamma Slam, type 2 for Gamma Wave) and throws up a column of rock every few frames
    (types 1 and 3). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0d_def.h"
 

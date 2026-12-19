@@ -1,5 +1,8 @@
 /* DM0F, mode 8's title: the ranking shown, rank_sa's or rank_score's. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_mode8_title_nop( PLAYER_WORK *w ) ;
 

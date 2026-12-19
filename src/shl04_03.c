@@ -2,6 +2,13 @@
    sends a head (type 0) out along its row, which leaves a body part (type 1) every 80 dots, and
    when it reaches the screen's edge it waits, then draws back into him with its parts. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl04_def.h"
 

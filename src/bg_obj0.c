@@ -1,6 +1,9 @@
 /* The first of the stage's objects set up by bg_init: a work of kind 11 that shows an object of the
    scene's model file at the origin and does nothing else. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where it stands, and its size */
 static VEC3 bg_obj0_pos = { 0.0f, 0.0f, 0.0f } ;

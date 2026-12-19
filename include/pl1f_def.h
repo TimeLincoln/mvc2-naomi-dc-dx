@@ -2,6 +2,8 @@
 #ifndef PL1F_DEF_H
 #define PL1F_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl1f_sp_memory		0	/* Beautiful Memory (hyper) */
 #define	pl1f_sp_hunting		1	/* Cool Hunting (hyper) */

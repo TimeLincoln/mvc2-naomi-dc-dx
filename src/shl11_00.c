@@ -1,6 +1,14 @@
 /* Jill's effect 00 (character 11's shot 00): the dog of Cerberus Escape (type 0, along the ground)
    and the crow of Crow Escape (type 1, from above). It comes to Jill, lands, and fades. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl11_def.h"
 

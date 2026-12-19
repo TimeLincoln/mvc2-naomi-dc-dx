@@ -3,6 +3,12 @@
    whose pieces come in from the screen's edges. Each type has its own init and move; the move runs
    its steps by routine_1. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 static void pls13_00_main( PLAYER_WORK *ew );

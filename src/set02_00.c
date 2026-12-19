@@ -3,6 +3,10 @@
    running through tables of key poses. Parts are named by their model (object 1 to 6 and 25 and 26
    of the stage's file); a part passes `unk_d4`/`unk_d8` between itself and the part it rides on. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

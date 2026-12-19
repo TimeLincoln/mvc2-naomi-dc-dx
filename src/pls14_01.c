@@ -2,6 +2,12 @@
    throws and that ride on her, each with a first step that sets it up and a second that moves it.
    A piece ends when her animation changes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 /* where a piece rides on her, by its animation: x and y */

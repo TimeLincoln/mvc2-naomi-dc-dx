@@ -2,6 +2,13 @@
    is in Char_Crouch_P. Type 0 is the flash where the beam starts, which puts out its parts; types 1
    and 2 are the parts, each riding on the one before. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

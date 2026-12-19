@@ -1,6 +1,10 @@
 /* Venom's player effect 01: the pieces of the web line of his Venom Rush, set in a row; they
    follow him out to a distance, hold while it lasts and come back. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl0e_def.h"
 

@@ -1,6 +1,12 @@
 /* Spider-Man's player effect 02: the web he throws, a chain of up to twelve links that turn
    about his hand (ew->acc and spd hold each link's turn) and end where he holds the opponent. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_char.h"
+#include "pl_act.h"
 #include "pl0c_def.h"
 
 /* where a link's two ends are, by the way it points (32 ways): the end near the player x and y,

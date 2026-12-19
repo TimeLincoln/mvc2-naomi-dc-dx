@@ -1,6 +1,13 @@
 /* The main fire of Hyper Mega Man (character 1c's shot 05): a head that rides
    on the player and makes a string of parts, each placed on the one before. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl1c_def.h"
 
 static void shl1c_05_main( PLAYER_WORK *ew );

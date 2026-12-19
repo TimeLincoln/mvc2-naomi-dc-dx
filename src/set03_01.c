@@ -1,6 +1,10 @@
 /* Stage 03's object 1: two models (objects 3 and 5 of the stage's file) that rock about one axis,
    the second the other way about. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

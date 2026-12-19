@@ -1,6 +1,9 @@
 /* Damage work 0a (work kind 10, 0x000a): while Thanos's count (tlocal unk_14) is above
    zero it steps another count round six values and sets his effect colour from it each frame. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 
 static void dm00_0a_main( PLAYER_WORK *ew );
 

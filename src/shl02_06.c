@@ -1,6 +1,12 @@
 /* Guile's effect 06 (character 02's shot 06): the crescent of a Somersault Kick, which flies up and
    forward from him until it hits or comes back down to his ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl02_def.h"
 

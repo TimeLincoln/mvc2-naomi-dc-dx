@@ -2,6 +2,11 @@
    effect (type 0) keeps the count and the pace and makes the ten (type 1), which rise one after
    another along the floor in front of him, strike, and sink again. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl18_def.h"
 

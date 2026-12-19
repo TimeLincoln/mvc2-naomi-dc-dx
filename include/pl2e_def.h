@@ -2,6 +2,8 @@
 #ifndef PL2E_DEF_H
 #define PL2E_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl2e_sp_repulsor	0	/* Repulsor Blast */
 #define	pl2e_sp_proton	1	/* Proton Cannon (hyper) */

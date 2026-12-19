@@ -14,4 +14,8 @@ typedef float Float;
 #define NULL	( ( void * )0 )
 #endif
 
+/* one byte of a 16-bit field, read on its own */
+#define HI_BYTE( w )	( ( (Sint8 *)&( w ) )[1] )
+#define LO_BYTE( w )	( ( (Sint8 *)&( w ) )[0] )
+
 #endif

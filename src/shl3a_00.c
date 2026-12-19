@@ -1,6 +1,11 @@
 /* The effect of Servbot's shot, the wave that follows his fist: a hit that rides on him, of a
    few kinds by type. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the effect's own work, from obj_flag */

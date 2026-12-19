@@ -1,6 +1,20 @@
 /* The fight's progress in vs_sys_work: the entrances, the clock, KOs and time over, the winner and
    the scores, and the arcade's display of each side's score and wins. */
 #include "player.h"
+#include "libc.h"
+#include "system.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+#include "work.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "flashing.h"
+#include "effect.h"
+#include "combo.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_color.h"
 #if defined( HOST_PORT ) && defined( TARGET_DC )
 #include "../ports/port/include/vs_cards.h"	/* EX VERSUS */

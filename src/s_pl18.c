@@ -1,6 +1,14 @@
 /* Abyss, first form (character 18): command checks, normal attacks, appearance, win and lose,
    special moves and the partner moves. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_com.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl_act.h"

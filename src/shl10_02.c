@@ -1,6 +1,12 @@
 /* Tron Bonne's effect 02 (character 10's shot 02): a rock that spins as it flies and breaks into
    six pieces when it hits or comes down to her ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the rock's speed and start from Tron, its priority, animation and attack */

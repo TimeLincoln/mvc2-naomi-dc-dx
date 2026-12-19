@@ -1,5 +1,7 @@
 /* SECRET FACTOR's second page: the extras bought. */
-#include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

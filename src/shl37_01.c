@@ -2,6 +2,13 @@
    body that slides in from the screen's edge with its three parts, pieces that fall or rise at the
    edges and flames that follow his opponent. Each kind has its own state routines. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl37_def.h"
 

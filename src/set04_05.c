@@ -1,6 +1,9 @@
 /* Stage 4's object 5 (kind 5 works): a model that slides along a line through four keys, round and
    round, with a second model on it whose texture slides. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void spline_weight( Float *w0, Float *w1, Float *w2, Float t ) ;
 extern int obj_uv_begin( int *src, void *obj ) ;

@@ -2,6 +2,10 @@
    every sixteen frames, jump to one of four places picked at random, and change through eight
    models (objects 18 to 25 of the stage's file) as they do. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static Sint32 set07_01_obj_tbl[8] = {
 	18, 19, 20, 21, 22, 23, 24, 25,

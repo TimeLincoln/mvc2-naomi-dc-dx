@@ -1,6 +1,10 @@
 /* DM0F, the shop (dm0f_30): the goods on sale, their prices and pictures, the points left, the
    cursor and the yes/no window. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 #include "nl.h"
 #include "key.h"
 #include "dm.h"

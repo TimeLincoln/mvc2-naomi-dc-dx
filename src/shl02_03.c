@@ -1,6 +1,8 @@
 /* Guile's effect 03 (character 02's shot 03): an animation on him as he throws a Sonic Boom,
    played once. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void shl02_03_main( PLAYER_WORK *ew );

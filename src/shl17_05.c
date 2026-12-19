@@ -1,6 +1,14 @@
 /* Cable's effect 05 (character 17's shot 05): the shot of Time Flip (hyper), which flies until it
    catches the opponent, then holds them while its hits play out. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

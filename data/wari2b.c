@@ -8,7 +8,8 @@
    wari2b_cmd_MM     the mode's lists: a pick is a number in this table.
    wari2b_cmd_MM_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name
                     a list of lib2b.c. */
-#include "player.h"
+#include "pl_data.h"
+#include "pl_def.h"
 #include "pl2b_def.h"
 #include "cpu_cmd.h"
 

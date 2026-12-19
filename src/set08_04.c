@@ -1,6 +1,8 @@
 /* Stage 08's object 4: a model that waits for the second fight, then changes its fade colour from
    green to red over 300 frames. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 static Sint32 set08_04_dur = 300 ;
 

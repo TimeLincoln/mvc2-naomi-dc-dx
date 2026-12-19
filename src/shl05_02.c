@@ -1,6 +1,16 @@
 /* Strider's effect 02 (character 05's shot 02): the animals and the robot that run in from the
    screen's edge (types 0 to 2, 5 and 6), and the one that charges from Strider himself (type 4). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl05_def.h"
 

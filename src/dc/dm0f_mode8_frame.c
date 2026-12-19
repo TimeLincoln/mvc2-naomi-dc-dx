@@ -1,6 +1,9 @@
 /* DM0F, mode 8's arrows: above and below the sheet, blinking while there are places to scroll
    to that way. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm.h"
 
 void dm0f_mode8_frame_move( PLAYER_WORK *w ) ;

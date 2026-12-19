@@ -1,6 +1,10 @@
 /* Stage 08's object 6, which nothing calls: a model that waits a second, jumps to
    a random place on the far wall, slides across it and fades out, then waits again. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const VEC3 set08_06_pos = { 5320.0f, 14000.0f, -30000.0f } ;
 

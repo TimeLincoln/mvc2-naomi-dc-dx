@@ -2,6 +2,12 @@
    by type: the one that drops from over him to the ground where the opponent is, the two that fly
    in to his sides, the bats the dropped one puts out, and the blast at its place at the end. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "o_sub1_old.h"
 #include "pl35_def.h"

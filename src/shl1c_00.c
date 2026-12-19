@@ -1,6 +1,13 @@
 /* Mega Man's and Roll's buster shots (character 1c's shot 00): five kinds, picked by the setter,
    that fly straight until they hit or leave the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

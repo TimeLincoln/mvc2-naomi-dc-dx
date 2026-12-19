@@ -1,6 +1,9 @@
 /* Sentinel's player effect 00: the animation that rides on him while his fist is out, six
    kinds (type): in the Rocket Punch (dir 0) or in a throw (dir 1), where it places the one held. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

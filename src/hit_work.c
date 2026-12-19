@@ -1,6 +1,10 @@
 /* The works: the pool every effect and shot takes its work from, the lists that run them each
    frame, and the draw lists that sort them by priority. */
 #include "player.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
+#include "pl_sub.h"
 
 #define WORK_KEEP	10	/* works only Pull_work can take */
 

@@ -1,5 +1,7 @@
 /* DM10, a mark beside the memory card menu's line (Sys->r_no_4); nothing sets it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm10_mark_move( PLAYER_WORK *w ) ;
 

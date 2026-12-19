@@ -2,6 +2,10 @@
    file, two that turn on the spot while their texture slides, and one that circles. They fade in
    a little once the scene has begun. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

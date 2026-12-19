@@ -2,6 +2,14 @@
    while he is in Char_Super (type 0), which keeps throwing out shots (type 1) until the firing is
    over. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

@@ -1,6 +1,12 @@
 /* B.B. Hood's player effect 03: the small things that go with her moves (kinds by the setter's no:
    2, 3, 4, 5, 14 and 22), each a few animation frames at her side or on the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl1f_def.h"
 

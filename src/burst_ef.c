@@ -2,6 +2,10 @@
    chosen by the flags the caller gives: sparks (0x40), a flash (0x20), a ring (0x10) and a puff of
    smoke (8) that steps through the 16 cells of its texture. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 #include "burst_ef.h"
 
 extern void obj_func_set( PLAYER_WORK *w, void ( *func )( PLAYER_WORK *w ) ) ;

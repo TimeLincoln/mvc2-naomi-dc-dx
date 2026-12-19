@@ -2,6 +2,11 @@
    row, one for each place (sub_type 0 to 3), each at its own height beside him and with its own
    hit. It lasts while he is in Char_Special. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

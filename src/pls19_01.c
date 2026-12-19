@@ -1,6 +1,10 @@
 /* Abyss's second form's row of twelve marks (effect 01): a controller (type 0) lets them show one after
    another along the floor, and each mark (type 1) lights up as the count reaches it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl19_def.h"
 

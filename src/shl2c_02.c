@@ -1,6 +1,12 @@
 /* Magneto's effect 02 (character 2c's shot 02): the columns that rise from the floor, Magnetic
    Shockwave's three and Magnetic Forcefield's one (type 3), with their chains of parts (2 and 4). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2c_def.h"
 

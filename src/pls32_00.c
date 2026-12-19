@@ -3,6 +3,11 @@
    Swing's mashing (2 and 3), the kick throw's piece, which shows the frame his animation asks for (4),
    and one that only shakes the screen (5). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char_old.h"
 #include "pl_char.h"
 #include "pl32_def.h"

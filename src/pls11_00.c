@@ -1,6 +1,12 @@
 /* Jill's player effect 00 (character 11's player effect 00): the twenty pieces that ride on her,
    chosen by type. Each type has its own routines for init and move. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl11_def.h"

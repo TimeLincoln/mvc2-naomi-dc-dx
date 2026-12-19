@@ -2,6 +2,10 @@
    characters' places on both sides, which wait, grow in with a bounce, slide to their places and
    then make the starburst (st_demo_ef3_set) at the end. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 
 extern void st_demo_ef3_set( int no, VEC3 pos ) ;
 

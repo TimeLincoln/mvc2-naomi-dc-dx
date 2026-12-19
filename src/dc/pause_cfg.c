@@ -1,6 +1,10 @@
 /* The training menu's settings page on the pause's list, shown while training_work.page is 2:
    eight lines, each with its label and its setting, and the cursor. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

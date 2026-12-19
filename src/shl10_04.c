@@ -1,6 +1,15 @@
 /* Tron Bonne's effect 04 (character 10's shot 04): a claw that catches the opponent and holds him
    in a ring of four parts, while two Servbots jump in and drop on him. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl10_def.h"

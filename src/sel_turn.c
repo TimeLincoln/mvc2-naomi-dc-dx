@@ -1,6 +1,8 @@
 /* The select scene's turning backdrop piece (kind 5), a module of its own after the name plate's:
    its text starts on a fresh word and its pool is apart from sel_name.c's. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 /* the turns, in degrees, of the backdrop piece for each side and each personal place */

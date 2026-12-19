@@ -1,6 +1,9 @@
 /* The developers' switch menu: sixty named switches (SYSTEM, AUTO GUARD, NO DAMAGE...) that work
    while the DEVELOP switch is on. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "work.h"
+#include "sys_trans.h"
 
 #define DBG_ROWS	15
 #define DBG_DEVELOP_ROW	12	/* DEVELOP, the first switch of the row */
