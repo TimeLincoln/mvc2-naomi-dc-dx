@@ -1,6 +1,10 @@
 /* The sparks of a guard (kind 7 works): a flash that fades, a ring that swells and a shower of
    chips that fly off to the side the guard faces. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* a vector the code does not use; each effect's turn and the chips' speed, by the side faced */
 static VEC3 guard_unit = { 1.0f, 1.0f, 1.0f } ;

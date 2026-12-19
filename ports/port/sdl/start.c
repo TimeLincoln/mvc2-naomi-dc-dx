@@ -18,6 +18,9 @@
 #endif
 
 #include "naomi_host.h"
+#if !defined(__3DS__) || defined(CTR_SOFT)
+#include "rd.h"
+#endif
 #ifdef MVC2_DC_HOLD
 #include "disc_hold.h"
 #endif
@@ -381,6 +384,16 @@ static int own_mode = -1;   /* netplay: this side's own, while the other side's 
 static const char* path[MODES];
 static int found[MODES];
 
+/* before a restart clears the host's layers: the threads that use them stopped, and rd_soft's memory let go of */
+static void stop_threads(void) {
+#ifdef MVC2_DC_HOLD
+    disc_hold_pause();
+#endif
+#if !defined(__3DS__) || defined(CTR_SOFT)
+    rd_soft_stop();
+#endif
+}
+
 int pick_game(int argc, char** argv) {
     const char* missing[MODES];
     const char* arg = NULL;
@@ -388,6 +401,7 @@ int pick_game(int argc, char** argv) {
     mode = -1;
     told[0] = 0;
     why = PICK_QUIT;
+    host_stop_hook = stop_threads;
     for (i = 1; i < argc; i++) {
         if (strcmp(argv[i], "--arcade") == 0) {
             flag = ARCADE;

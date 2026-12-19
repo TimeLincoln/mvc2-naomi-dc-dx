@@ -3,6 +3,10 @@
    made together at the spot: a star that shrinks, four that wait a frame or two, spin and fade, and a
    ring that grows and fades. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static void clash_hide( PLAYER_WORK *ew ) ;
 static void clash_end( PLAYER_WORK *ew ) ;

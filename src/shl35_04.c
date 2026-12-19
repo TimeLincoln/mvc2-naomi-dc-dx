@@ -2,6 +2,13 @@
    kinds, by type; each flies out or stays beside the opponent it was set on, and ends when its
    animation is over or the opponent is out of reach. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "o_sub1_old.h"

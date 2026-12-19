@@ -2,6 +2,8 @@
 #ifndef PL0B_DEF_H
 #define PL0B_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0b_sp_slash	0	/* Shield Slash */
 #define	pl0b_sp_stars	1	/* Stars & Stripes */

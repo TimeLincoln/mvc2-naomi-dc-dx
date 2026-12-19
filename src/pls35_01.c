@@ -1,6 +1,8 @@
 /* Blackheart's player effect 01: the shadows that stand on the ground beside him in his entrance,
    a pair that appears together and runs a short animation. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl35_def.h"
 

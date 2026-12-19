@@ -1,5 +1,8 @@
 /* SECRET FACTOR's third choice: the VMU game's save to a memory card. */
-#include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

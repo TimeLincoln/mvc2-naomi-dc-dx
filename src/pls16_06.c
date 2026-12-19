@@ -1,6 +1,9 @@
 /* Marrow's player effect 06: the effect of her Stinger Bones, which waits for her animation to
    raise cg_prm and then shows its three shapes in turn, one for each time she does. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

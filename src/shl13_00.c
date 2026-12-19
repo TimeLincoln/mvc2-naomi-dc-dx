@@ -2,6 +2,18 @@
    setter's number (type), each with its own start and moves. Parts set by another effect ride on
    it (ef_w). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "flashing.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl13_def.h"
 

@@ -2,6 +2,11 @@
    slant: Royal Judgement's (type 0), by his attack level, and Pharaoh Magic's (types 1 to 3),
    which tell him when they strike. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl04_def.h"
 

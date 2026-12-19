@@ -1,6 +1,10 @@
 /* Stage 03's object 6: a model (objects 28 and 29 of the stage's file) that circles
    about a point, with two parts riding on it that spin. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

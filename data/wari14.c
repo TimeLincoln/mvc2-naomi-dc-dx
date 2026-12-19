@@ -9,7 +9,8 @@
    wari14_cmd_MM_NN  a list, in the commands of cpu_cmd.h. CMD_JUMP and the other jumps name
                     a list of lib14.c.
    wari14_unused_N   bytes that nothing in the file reaches. */
-#include "player.h"
+#include "pl_data.h"
+#include "pl_def.h"
 #include "pl14_def.h"
 #include "cpu_cmd.h"
 

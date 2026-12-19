@@ -3,6 +3,13 @@
    lets him go in a burst of sparks), type 1 is a mark behind him that the punch throw sets with it,
    type 2 the eight sparks. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 
 /* which of the two spark patterns each character shows */

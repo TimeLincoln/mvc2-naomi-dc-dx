@@ -2,6 +2,8 @@
 #ifndef PL01_DEF_H
 #define PL01_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl01_sp_lariat			0	/* Double Lariat */
 #define	pl01_sp_qlariat			1	/* Quick Double Lariat */

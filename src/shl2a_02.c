@@ -2,6 +2,12 @@
    ring round her, and each runs a short way, then makes a second bolt that jumps off to a
    random place from a table. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 /* where in the ring each bolt of the first eight starts, in front of Storm */

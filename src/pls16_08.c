@@ -1,6 +1,12 @@
 /* Marrow's player effect 08: the big piece that flies in from the side of the screen to her place,
    growing and turning, and shakes the screen where it lands. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

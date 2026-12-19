@@ -1,6 +1,10 @@
 /* DM0D, the network menu: three choices with a cursor and a picture for the one it is on; the
    choice goes on to the lobby, to the entry screen, or back out of the network. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
 #include "nl.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

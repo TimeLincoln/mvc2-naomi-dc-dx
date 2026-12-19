@@ -1,6 +1,9 @@
 /* The frame's late work: routines queued to run after the scene is drawn, and lines of text
    queued with STrPrint and printed then. A second, smaller pair of queues works the same way. */
-#include "player.h"
+#include "nl.h"
+#include "scr.h"
+#include "sys_trans.h"
+#include "message.h"
 
 #define TRANS_MAX	16	/* routines in a queue */
 #define STR_MAX		128	/* lines of text */

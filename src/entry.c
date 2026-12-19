@@ -1,6 +1,10 @@
 /* Each side's entry during a game: the messages of an empty side (insert coin, press start), joining
    in, the continue count, the name entry for the rankings and the game over. */
 #include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "sys_trans.h"
 #include "naomi.h"
 
 #define NAME_SPACE	42	/* the letter numbers of the name entry's special letters */

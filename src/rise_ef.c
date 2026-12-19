@@ -2,6 +2,9 @@
    that make the spawners): a spawner that makes one piece each frame for sixty, and another that
    makes ten, each rising from where its master stands. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static void rise_a_main( PLAYER_WORK *ew ) ;
 static void rise_a_set( PLAYER_WORK *master ) ;

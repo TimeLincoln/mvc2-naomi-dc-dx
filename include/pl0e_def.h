@@ -2,6 +2,8 @@
 #ifndef PL0E_DEF_H
 #define PL0E_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0e_sp_fang	0	/* Venom Fang */
 #define	pl0e_sp_rush	1	/* Venom Rush */
@@ -40,7 +42,7 @@ typedef struct PL0E_LOCAL_W {
 	Sint8	bite_hit_cnt;	/* Death Bite's hits left */
 	Sint8	line_st;		/* Web Throw's web: above 0 caught, below 0 missed */
 	Uint8	unk_7;
-	PLAYER_WORK	*web_em_w;	/* Venom Web's web: the enemy it caught */
+	struct PLAYER_WORK *web_em_w;	/* Venom Web's web: the enemy it caught */
 	Float	hand_x;			/* where the web leaves the hand */
 	Float	hand_y;
 	Float	web_dir;		/* the web's angle: the animation's */

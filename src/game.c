@@ -1,5 +1,19 @@
 /* Task 2, the game: its set-up, then its steps run the scenes one after another. */
-#include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+#include "work.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
 
 extern void entry_main( void ) ;
 extern void total_vol_set( int vol ) ;

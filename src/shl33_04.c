@@ -3,6 +3,13 @@
    parts along the beam and then one more each frame until the firing is over; type 1 is a part,
    which moves 50 further out each frame and strikes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

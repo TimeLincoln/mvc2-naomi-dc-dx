@@ -2,6 +2,11 @@
    his Mystic Smash. Each keeps the last four places and animation frames of the one before it, and
    draws the oldest. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "pl2d_def.h"
 
 /* where he was, kept in obj_mtx: the position, his animation and its frame flag */

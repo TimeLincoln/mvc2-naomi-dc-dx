@@ -1,6 +1,22 @@
 /* The select scene: each side joins, chooses its three characters and their assists, then the
    stage; its states run from SelectMainMove_yu. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "fade.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
+#include "message.h"
 #include "select.h"
 
 extern void disp_all( void );

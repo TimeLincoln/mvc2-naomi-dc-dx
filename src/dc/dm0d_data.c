@@ -1,6 +1,10 @@
 /* DM0D, the player's data card: the handle and ID, the wins and losses, the points and the time
    played, with the helpers that write numbers and wide letters for the lobby's screens. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

@@ -1,6 +1,11 @@
 /* The burst of rubble where something crashes down (kind 7 works, nothing in the common code calls
    it): a ring that swells, then nine chips that fly up and bounce on the ground. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 extern void move_pos_spd( PLAYER_WORK *ew );
 /* Capcom's library */

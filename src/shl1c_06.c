@@ -2,6 +2,12 @@
    shots that leave the player, kinds 3 to 14 turn through a table of directions, and kind 15 is
    the flame that follows a missile. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl1c_def.h"

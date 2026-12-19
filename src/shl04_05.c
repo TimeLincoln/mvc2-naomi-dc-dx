@@ -2,6 +2,12 @@
    his front side and type 1 behind. Each waits beside him and, as the buttons and the stick
    pick them, runs through moves from a table and strikes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl04_def.h"
 

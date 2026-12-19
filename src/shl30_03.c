@@ -2,6 +2,10 @@
    piece (type 0) keeps a chain of parts (type 1, with a tip of type 2) that stretches out from his
    hand and winds back. Its parts work like those of shl30_01's coil. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl30_def.h"
 

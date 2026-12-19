@@ -2,6 +2,10 @@
    from his hand to where it holds (ew->ef_w is the last link), which drags him along until he lets
    go. Its links are the rope pieces of pls0e_03. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl0e_def.h"

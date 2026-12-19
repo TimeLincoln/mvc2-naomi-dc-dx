@@ -1,6 +1,11 @@
 /* Marrow's effect 03 (character 16's shot 03): the picture that follows her hand through her
    Stinger Bones and shakes the screen when it hits. It goes when her animation changes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl16_def.h"
 

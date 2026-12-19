@@ -1,6 +1,10 @@
 /* Stage 03's object 0: a model (object 1 of the stage's file) whose points move from one of its
    stored shapes to the next, in time with a table, and back round to the first. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

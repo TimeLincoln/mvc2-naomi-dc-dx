@@ -2,6 +2,8 @@
 #ifndef PL27_DEF_H
 #define PL27_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl27_sp_hadou	0	/* Hadouken */
 #define	pl27_sp_shouryuu	1	/* Shouryuuken */

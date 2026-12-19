@@ -1,5 +1,10 @@
 /* The home game's mode 8: the ranking's sheets. */
-#include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

@@ -1,6 +1,11 @@
 /* M. Bison's player effect 00: the afterimages and flashes that ride on him, by type (0 to 14);
    each shows an animation of group 27 while his own animation stays the one it began with. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl_color.h"

@@ -1,6 +1,11 @@
 /* Stage 01's second object (kind 5 works): a model that waits for the first
    side to be in the game, jumps up spinning, falls back to its place and stands. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

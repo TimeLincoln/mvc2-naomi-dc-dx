@@ -1,5 +1,7 @@
 /* The select scene's globe (a kind 5 work): it starts big and turns, and settles to its size. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_globe_main( PLAYER_WORK *ew );

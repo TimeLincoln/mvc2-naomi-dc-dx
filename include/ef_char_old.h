@@ -3,6 +3,8 @@
 #ifndef EF_CHAR_OLD_H
 #define EF_CHAR_OLD_H
 
+#include "pl_work.h"
+
 extern int ef_char_set( PLAYER_WORK *ef_w, Uint8 group, int no );
 
 #endif

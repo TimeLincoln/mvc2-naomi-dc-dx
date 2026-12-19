@@ -2,6 +2,13 @@
    sub_type (0 or 1). Type 0 flies from him along a path set by his atck_level, bursts on the floor
    or on a hit and ends; type 1 are the four trailing images that follow it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

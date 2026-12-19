@@ -1,6 +1,10 @@
 /* DM0D, a selector: three boxes in a row with their labels, which rise in, follow the cursor and
    sink away again once one is chosen or the choice is cancelled. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 #include "nl.h"
 #include "dm0d.h"
 

@@ -6,6 +6,8 @@
  */
 
 #include "player.h"
+#include "vs_sys.h"
+#include "work.h"
 #include "naomi_host.h"
 
 /* where the game is, from the system task and its scene (sys_task.c, sys_mode.c, game.c, s_play.c) */

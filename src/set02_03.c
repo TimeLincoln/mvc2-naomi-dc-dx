@@ -3,6 +3,12 @@
    more fly off). Each has two wings that swing to and fro while their model changes. Its entry,
    set02_03_set, is the wrapper at the module's end. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "o_sub1.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

@@ -5,7 +5,8 @@
    lib0d_tbl     the lists, by number.
    lib0d_cmd_NN  a list, in the commands of cpu_cmd.h. A jump in one names another of them.
    lib0d_unused_N  bytes that nothing in the file reaches. */
-#include "player.h"
+#include "types.h"
+#include "pl_def.h"
 #include "pl0d_def.h"
 #include "cpu_cmd.h"
 

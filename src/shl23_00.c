@@ -3,6 +3,12 @@
    before it ends, and type 2 Premium Sign's piece, which is thrown, falls to the ground and blinks
    out. Each runs through its own routine_1 steps; routine_0 ends it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl23_def.h"
 

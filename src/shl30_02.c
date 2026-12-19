@@ -3,6 +3,11 @@
    two images of his entrance (2), the pieces that rise off them (3), the copy of his frame (4), and
    the ones of his other moves (5, 7, 8, 9). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl30_def.h"
 

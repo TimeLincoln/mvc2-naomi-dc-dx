@@ -2,6 +2,8 @@
    eight or nine at a time: each starts a little way from it and drifts off at a random speed till
    its time is out. */
 #include "player.h"
+#include "hit_work.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl36_def.h"
 

@@ -1,6 +1,8 @@
 /* DM11, the memory card messages at boot: message no's lines, with the card's port drawn after
    two of them and one line blinking. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm11_msg_move( PLAYER_WORK *w ) ;
 void dm11_msg_blink( PLAYER_WORK *w ) ;

@@ -3,7 +3,7 @@
 #ifndef NLSTRIP_H
 #define NLSTRIP_H
 
-#include "player.h"
+#include "nl.h"
 
 /* how often a texture of the game's list is loaded, and the slot that holds it */
 typedef struct NLTEXLOAD {

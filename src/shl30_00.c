@@ -2,6 +2,12 @@
    Destroyer hyper combo. They keep his animation's frame, stand where a table puts them for his hold position
    and strike with it; they end when his animation changes. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "pl30_def.h"
 
 /* the offsets from his position, by his frame's flag: x and y for each of the two */

@@ -1,6 +1,9 @@
 /* Morrigan's effect 04 (character 03's pls04): the flash that comes on her (types 0 and 2) or on
    her double (types 1 and 3), in two sizes, and plays its animation once. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl03_def.h"
 

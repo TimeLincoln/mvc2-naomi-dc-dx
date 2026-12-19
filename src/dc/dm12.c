@@ -1,5 +1,7 @@
 /* DM12: one work drawing the first model of obj_dm12; nothing calls it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm12_nop( PLAYER_WORK *w ) ;
 

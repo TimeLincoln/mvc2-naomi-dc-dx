@@ -1,6 +1,12 @@
 /* Sabretooth's effect 01 (character 2b's shot 01): the bits that fly off a work, thrown out with
    a speed picked by the pose number and the type. Each strikes while it flies. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

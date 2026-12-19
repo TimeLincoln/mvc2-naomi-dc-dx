@@ -1,6 +1,10 @@
 /* The training menu's window and cursor on the pause's list, shown while training_work.menu_disp is 2,
    and the routine that draws a work's part list (work2) for disp_pause. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

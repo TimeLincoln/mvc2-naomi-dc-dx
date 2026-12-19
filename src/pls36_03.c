@@ -1,6 +1,10 @@
 /* Thanos's player effect 03: the glows and sparks on him that follow his animation: they
    colour him by the frame, ride on his place, or circle him and fade. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl36_def.h"
 

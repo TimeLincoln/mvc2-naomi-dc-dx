@@ -1,6 +1,8 @@
 /* The training menu's backdrop: obj_stg's model 1 on the pause's list, its picture scrolled while
    training_work.menu_disp is set. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm.h"
 
 void pause_bg_move( PLAYER_WORK *w ) ;

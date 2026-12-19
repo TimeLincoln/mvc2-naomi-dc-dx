@@ -1,6 +1,14 @@
 /* Cable's effect 00 (character 17's shot 00): the fifteen parts of the Viper Beam, which wave along
    a curve in front of him while he fires it. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

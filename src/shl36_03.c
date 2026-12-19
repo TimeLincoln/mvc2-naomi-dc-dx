@@ -2,6 +2,14 @@
    out from his hand; if it takes the opponent it holds him inside, and ends when his mashing has
    worn it out. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl36_def.h"
 

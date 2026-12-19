@@ -1,6 +1,8 @@
 /* DM0D, a yes/no bar: it opens out, its cursor slides to the answer in yesno_ans, and it goes
    when the answer is -1. yesno_slide is set while it moves. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "dm0d.h"
 
 void yesno_move( PLAYER_WORK *w ) ;

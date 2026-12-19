@@ -1,6 +1,11 @@
 /* The halo that rides an effect a character made (kind 5 works, made by halo_ef_set for the
    effect it holds in ef_w): a ring that turns about it and two glows that cycle their colour. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* a 16-bit angle from degrees */
 #define HALO_ANG( d )	( ( int )( ( d ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

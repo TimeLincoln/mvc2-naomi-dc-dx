@@ -2,6 +2,9 @@
    that wait for the page to finish turning, then slide in to a common place (types 0 and 3), grow
    out of nothing (type 1) or blink (type 2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define RANK_MARK_NO( w )	( ( w )->dir )	/* which of the marks of its type */
 

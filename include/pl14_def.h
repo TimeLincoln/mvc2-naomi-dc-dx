@@ -2,6 +2,8 @@
 #ifndef PL14_DEF_H
 #define PL14_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl14_sp_shienbu			0	/* Shienbu */
 #define	pl14_sp_fuusetsu			1	/* Fuusetsu Zan */

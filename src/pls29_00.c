@@ -1,6 +1,9 @@
 /* Juggernaut's player effect 00: copies of his sprite, by type (0 to 8), that stand on his
    animation (a type 2 one starts a type 3 one from its frame codes) and end with it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls29_00_main( PLAYER_WORK *ew );

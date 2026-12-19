@@ -2,6 +2,9 @@
    with a picture by the code his animation holds (type 0), and a mark on the ground at his place,
    run once, where a leap of his starts or lands (type 1). */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the animation each code shows, four marks a code */

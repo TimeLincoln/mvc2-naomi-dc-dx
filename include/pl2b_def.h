@@ -2,6 +2,8 @@
 #ifndef PL2B_DEF_H
 #define PL2B_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl2b_sp_berserk	0	/* Berserker Claw */
 #define	pl2b_sp_birdie	1	/* Birdie */
@@ -38,7 +40,7 @@
 typedef struct PL2B_LOCAL_W {
 	Uint8	birdie_flag;	/* 00: set while Birdie's or Hyper Birdie's effect is out */
 	Uint8	unk_01[7];
-	PLAYER_WORK	*drag_w;	/* 08: the opponent being dragged */
+	struct PLAYER_WORK *drag_w;	/* 08: the opponent being dragged */
 } PL2B_LOCAL_W;
 
 #define PL2B_LW( pl )	( ( PL2B_LOCAL_W * )( pl )->tlocal )

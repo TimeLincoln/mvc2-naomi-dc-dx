@@ -2,6 +2,9 @@
    makes two moves of its own in a few frames, the demo's model 11 and up, and grows from a thin
    shape; once the count reaches 350 it shows, and at 390 it ends. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* three places for each: the start, the middle and the end of its moves */
 static VEC3 at03_ef2_pos_tbl[36] = {

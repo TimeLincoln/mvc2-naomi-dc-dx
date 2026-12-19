@@ -2,6 +2,8 @@
 #ifndef PL38_DEF_H
 #define PL38_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl38_sp_sword	0	/* Captain Sword (hyper) */
 #define	pl38_sp_fire	1	/* Captain Fire */

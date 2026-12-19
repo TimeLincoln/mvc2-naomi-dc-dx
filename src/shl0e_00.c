@@ -1,6 +1,11 @@
 /* Venom's Venom Rush attack (character 0e's shot 00): the hit that rides on the effect which sets it, for
    as long as Venom stays in the move. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0e_def.h"
 

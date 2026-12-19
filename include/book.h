@@ -2,6 +2,8 @@
 #ifndef BOOK_H
 #define BOOK_H
 
+#include "types.h"
+
 #define BOOK_ID	0x42424730	/* "0GBB" */
 typedef struct BOOK_WORK {
 	Sint32	id;		/* 000: BOOK_ID */

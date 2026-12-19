@@ -1,6 +1,11 @@
 /* Tron Bonne's effect 00 (character 10's shot 00): a puff of Gustaff's fire, which drifts forward,
    grows and fades out. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 /* a puff's speed and start from Tron, its priority, animation and attack, by kind */

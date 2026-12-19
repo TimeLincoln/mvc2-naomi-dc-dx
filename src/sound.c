@@ -2,6 +2,13 @@
    (on the Dreamcast, ADX files from the disc), the players' voices and sound effects panned to
    their place on the screen, and the sound test. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "o_sub1.h"
 #include "naomi.h"
 #include "load.h"
 #ifdef TARGET_DC

@@ -1,6 +1,10 @@
 /* Stage 2's object 2: five works of kind 5 that each wait their turn, then show a run of the stage's
    pictures in one of three ways (grow, flicker, blink) while their glow fades. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "o_sub1.h"
 
 /* the object's own counters, from unk_d0: the round of 1300 frames, the frames left before it shows
    and the frames of the round */

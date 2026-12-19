@@ -1,5 +1,6 @@
 /* Akuma's player effect 00: a copy of his sprite that follows him and shows the animation his cg_rival asks for. */
 #include "player.h"
+#include "hit_work.h"
 #include "pl_char.h"
 
 static void pls1e_00_follow( PLAYER_WORK *ew );

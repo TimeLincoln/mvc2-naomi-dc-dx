@@ -2,6 +2,8 @@
 #ifndef PL34_DEF_H
 #define PL34_DEF_H
 
+#include "pl_work.h"
+
 /* animation numbers */
 #define	CH34_WIN		0
 #define	CH34_LOSE		1

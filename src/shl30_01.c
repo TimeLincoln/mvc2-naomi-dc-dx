@@ -2,6 +2,18 @@
    flies out along a direction of the player's choosing and drags a chain of 14 parts (type 1) behind
    it; when it catches the opponent it pulls him in, and when it misses it winds back. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "o_sub1.h"
 #include "pl30_def.h"

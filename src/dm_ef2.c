@@ -2,6 +2,12 @@
    dm_ef2_set for dm00_03): each waits its turn, then shows one of two lightning models, frame by
    frame, sliding its texture. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 
 extern void obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

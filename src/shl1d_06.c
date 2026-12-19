@@ -1,6 +1,12 @@
 /* Roll's effect 06 (character 1d's shot 06): what she throws in her Hyper Roll, five kinds picked
    by the setter, in three ways of flying: straight, in a drop that lands, and a short throw. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1d_def.h"
 

@@ -3,6 +3,12 @@
    timers, the frames left and the frames to the next turn, are kept in obj_mtx, which a sprite
    doesn't use. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0a_def.h"
 

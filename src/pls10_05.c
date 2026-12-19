@@ -1,6 +1,11 @@
 /* Tron Bonne's player effect 05: six sparks thrown out round a point, each a model of the file
    that is shown through nine frames in turn. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the model each frame shows */
 static Sint32 pls10_05_obj_no[9] = { 1, 2, 3, 4, 5, 6, 7, 8, 9 } ;

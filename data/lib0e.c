@@ -4,7 +4,8 @@
 
    lib0e_tbl     the lists, by number.
    lib0e_cmd_NN  a list, in the commands of cpu_cmd.h. A jump in one names another of them. */
-#include "player.h"
+#include "types.h"
+#include "pl_def.h"
 #include "pl0e_def.h"
 #include "cpu_cmd.h"
 

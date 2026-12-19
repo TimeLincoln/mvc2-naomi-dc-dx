@@ -1,5 +1,9 @@
 /* DM0D, the backdrop behind the lobby's screens: two fixed pictures and one for the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "back_color.h"
 #include "dm0d.h"
 
 void back_move( PLAYER_WORK *w ) ;

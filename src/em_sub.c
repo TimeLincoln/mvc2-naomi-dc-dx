@@ -1,6 +1,8 @@
 /* The computer's script helpers: reading a command and its parameter, and the checks a command
    makes before it starts. */
 #include "player.h"
+#include "vec.h"
+#include "em_play.h"
 
 /*==============================================================*/
 static void cmd_old_set( PLAYER_WORK *pl_w )

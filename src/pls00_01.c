@@ -1,6 +1,9 @@
 /* Ryu's player effect 01: the pair of works (type 0 and 1, kind 3) that his Shinkuu Hadouken puts beside him,
    which follow him at an offset and stay while his animation is one of two. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the effect's own work, from obj_flag: the offset from the master, which both of the pair read through

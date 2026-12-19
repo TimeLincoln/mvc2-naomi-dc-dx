@@ -1,6 +1,16 @@
 /* SonSon's catching shot (character 14's shot 02, for the POW hyper combo): it grows as it
    flies, takes in the opponent it meets, bounces with them, holds them and throws them out. */
 #include "player.h"
+#include "vec.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char_old.h"
 #include "pl_color.h"
 #include "pl14_def.h"

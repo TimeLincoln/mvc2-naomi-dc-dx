@@ -2,6 +2,8 @@
 #ifndef PL05_DEF_H
 #define PL05_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl05_sp_murakumo			0	/* Ame no Murakumo */
 #define	pl05_sp_warp			3	/* Warp */

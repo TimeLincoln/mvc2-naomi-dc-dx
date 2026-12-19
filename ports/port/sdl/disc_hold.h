@@ -4,5 +4,6 @@
 
 void disc_hold_start(const char* disc_path);    /* after dc_init: its files read on a thread of their own */
 void disc_hold_drop(void);                      /* that thread stopped and what it keeps let go of */
+void disc_hold_pause(void);                     /* that thread stopped before a restart, what it keeps kept */
 
 #endif

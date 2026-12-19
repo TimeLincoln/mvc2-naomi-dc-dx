@@ -1,6 +1,9 @@
 /* The effect on the ground where a special move starts (kind 7 works, set by pl_sp_ef_set): a
    flash that fades, a ring that swells and three bursts of pictures. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* the flash's grey, and the fades and models of the ring and the bursts, a value per frame */
 static Float sp_flash_tbl[21] = {

@@ -2,6 +2,11 @@
    attack's hit mark number. */
 #define HIT_MARK_SET_NEW
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the first mark's data: the ring's scale, curves for its pieces and the star's pictures and fades */
 static VEC3 hit_mark_ring_scale = { 1.0f, 1.0f, 1.0f } ;

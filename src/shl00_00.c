@@ -1,6 +1,11 @@
 /* Ryu's fireball (character 00's shot 00): it flies straight until it hits, is struck or leaves
    the screen. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl00_def.h"
 

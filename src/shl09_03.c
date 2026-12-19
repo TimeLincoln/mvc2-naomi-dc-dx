@@ -1,6 +1,12 @@
 /* Iceman's effect 03 (character 09's shot 03): a beam of ice that grows out of his hands piece by
    piece while his move lasts, in one of four directions, with a root and a tip. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 
 static void shl09_03_main( PLAYER_WORK *ew );

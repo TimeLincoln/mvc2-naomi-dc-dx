@@ -1,6 +1,11 @@
 /* Sabretooth's effect 02 (character 2b's shot 02): the two bits that go with the end of his Weapon
    X Rush, one for each type, which follow him while it lasts and strike beside it (type 0 only). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

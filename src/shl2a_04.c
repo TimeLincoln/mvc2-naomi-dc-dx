@@ -1,6 +1,11 @@
 /* Storm's effect 04 (character 2a's shot 04): the three bolts that fly off her hands in her
    Lightning Sphere in the air (sp_jsphere), one at a time by the number the setter is given. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2a_def.h"
 

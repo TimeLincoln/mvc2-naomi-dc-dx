@@ -1,6 +1,8 @@
 /* Storm's player effect 02: a copy of her sprite that follows her while she is drawn and
    plays the animation of group 27 that her frame code asks for (codes 16 and up). */
 #include "player.h"
+#include "hit_work.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl2a_def.h"
 

@@ -1,6 +1,9 @@
 /* Ken's player effect 02: a pair of marks, one each side, that stand at a place beside him
    by type, one of them above the other, and play an animation through. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls27_02_main( PLAYER_WORK *ew );

@@ -3,6 +3,12 @@
    her; type 4, from Super Sand Splash, the one that sends a row of types 5 and 7 across
    the screen. Types 2 and 3 run type 1's code and type 6 type 4's; nothing sets them. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl20_def.h"
 

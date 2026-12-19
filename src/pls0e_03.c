@@ -2,6 +2,12 @@
    the first one runs the rope, turns it by a table of angles and puts each piece at the end of the
    one before it, and holds the opponent at the last one. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_char.h"
+#include "pl_act.h"
 #include "pl0e_def.h"
 
 /* where each piece's two ends are, by its direction (0 to 31) */

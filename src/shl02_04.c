@@ -1,6 +1,11 @@
 /* Guile's effect 04 (character 02's shot 04): a shot that slides out in front of him, slowing to
    a stop, and hits every twelve frames until its time is up. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl02_def.h"
 

@@ -1,6 +1,12 @@
 /* Abyss's effect 00 (character 18's shot 00): a dark spark that drops from above the opponent, at a
    random place and in one of four sizes, and strikes where it lands. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl18_def.h"
 

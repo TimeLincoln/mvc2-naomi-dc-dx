@@ -2,6 +2,8 @@
 #ifndef PL12_DEF_H
 #define PL12_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl12_sp_shiden			0	/* Shiden */
 #define	pl12_sp_guren			1	/* Guren */

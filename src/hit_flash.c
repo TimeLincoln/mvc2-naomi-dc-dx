@@ -1,6 +1,10 @@
 /* The flashes of a big hit (kind 7 works): the burst that a hit with the 0x40 flag adds to its hit
    mark, and the pair of rings that grow and vanish. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static VEC3 hit_ring_scale = { 1.0f, 1.0f, 1.0f } ;
 

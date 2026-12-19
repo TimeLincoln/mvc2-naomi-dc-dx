@@ -1,6 +1,18 @@
 /* The player's state machine, shared by every character: the entrance, the frame's timers and the
    acts of the normal state (standing, walking, jumping, guarding), throws and being thrown. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "em_play.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_com.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl_act.h"

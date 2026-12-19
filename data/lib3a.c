@@ -4,7 +4,8 @@
 
    lib3a_tbl     the lists, by number.
    lib3a_cmd_NN  a list, in the commands of cpu_cmd.h. A jump in one names another of them. */
-#include "player.h"
+#include "types.h"
+#include "pl_def.h"
 #include "pl3a_def.h"
 #include "cpu_cmd.h"
 

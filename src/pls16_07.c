@@ -1,6 +1,10 @@
 /* Marrow's player effect 07: a piece that is thrown up from her side and falls back to the ground,
    going out as soon as its animation or the box it carries is spent. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

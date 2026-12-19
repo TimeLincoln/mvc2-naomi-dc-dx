@@ -1,6 +1,13 @@
 /* Blackheart's effect 00 (character 35's shot 00): a puff of his Heart of Darkness that appears
    beside him at a random place, drifts off with a random speed and ends when it reaches the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl35_def.h"
 

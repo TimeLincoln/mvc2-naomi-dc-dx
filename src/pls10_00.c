@@ -1,6 +1,10 @@
 /* Tron Bonne's player effect 00: the marks that ride on her, by their animation (types 0 to 3 and
    13 to 17), and the two trails of works that follow one another along the ground (types 4 to 12). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 

@@ -2,6 +2,8 @@
 #ifndef PL31_DEF_H
 #define PL31_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl31_sp_sword		0	/* Dancing Sword: the swords come out */
 #define	pl31_sp_tobashi		1	/* Tsurugi Tobashi */

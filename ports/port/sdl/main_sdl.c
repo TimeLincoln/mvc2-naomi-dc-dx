@@ -76,13 +76,14 @@ const HOST_INPUT* host_input(void) {
 
 static unsigned presented;
 static int switch_req;      /* F9 */
+static int restart_req;     /* F1's restart, leaving the test menu, MVC2_PRESS's restart */
 static int coin_req;
 static int pause_req;       /* MVC2_PRESS's pause: a test's own, the pause kept MVC2_PAUSE_TURNS (60) turns */
 static int test_run;        /* MVC2_FRAMES: the press list is the only input */
 static int console_read = 1;    /* stderr outlives the game: a file, a pipe or the terminal it was started from */
 
-/* MVC2_PRESS=n:key,...: player 1 holds the key for 5 frames from frame n (p2key: player 2); coin, switch and pause
-   happen at n */
+/* MVC2_PRESS=n:key,...: player 1 holds the key for 5 frames from frame n (p2key: player 2); coin, switch, restart and
+   pause happen at n */
 static uint32_t pressed(int side) {
     static const struct {
         const char* name;
@@ -104,6 +105,9 @@ static uint32_t pressed(int side) {
         if (sscanf(entry, "%u:%15[a-z0-9]", &at, name) == 2) {
             if (presented == at && strcmp(name, "switch") == 0) {
                 switch_req = 1;
+            }
+            if (presented == at && strcmp(name, "restart") == 0) {
+                restart_req = 1;
             }
             if (presented == at && strcmp(name, "coin") == 0 && coin_at != at) {
                 coin_req = 1;
@@ -1427,7 +1431,7 @@ static void save_window(void) {
 }
 
 /* the arcade's test menu (F2, the arcade only): its 40 by 30 characters, 16 pixels each, on black */
-static int test_open, restart_req;
+static int test_open;
 
 static int test_key(const SDL_Event* e) {
     static int axis[2];

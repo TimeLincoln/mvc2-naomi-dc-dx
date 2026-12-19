@@ -1,6 +1,12 @@
 /* Mega Man's player effect 06: sixteen pictures that burst out from Mega Man or Roll when
    they are beaten, four each way (type is the direction, and sets the speed). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl1c_def.h"
 

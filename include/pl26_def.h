@@ -2,6 +2,8 @@
 #ifndef PL26_DEF_H
 #define PL26_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl26_sp_shot	0	/* Psycho Shot */
 #define	pl26_sp_knee	1	/* Double Knee Press */

@@ -2,6 +2,8 @@
 #ifndef PL07_DEF_H
 #define PL07_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl07_sp_tornado			0	/* Tornado Claw */
 #define	pl07_sp_drill			1	/* Drill Claw */

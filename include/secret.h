@@ -3,6 +3,9 @@
 #ifndef SECRET_H
 #define SECRET_H
 
+#include "pl_work.h"
+#include "system.h"
+
 extern void dm0c_wall_paper( int no ) ;
 extern void home_menu_set( void ) ;
 extern void dm0c_vm_win_set( int st ) ;

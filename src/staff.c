@@ -2,6 +2,20 @@
    pictures fading in and out beside them, then THANK YOU FOR PLAYING, and the game goes back to
    its demo. */
 #include "player.h"
+#include "vec.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
+#include "message.h"
 
 /* the credits' codes: a line of the roll ends with one */
 #define STAFF_HEAD	0xfe	/* the next line is a heading */

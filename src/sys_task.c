@@ -1,6 +1,16 @@
 /* The system's set-up and its frame: System_Init reads the settings into Sys, the palettes and the
    system textures are loaded, and each frame runs the system task Sys->r_no_0 picks. */
-#include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
+#include "ranking.h"
+#include "sys_task.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
 #include "naomi.h"
 #ifdef TARGET_DC
 #include "shinobi.h"

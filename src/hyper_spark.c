@@ -1,6 +1,9 @@
 /* The sparks of a hyper combo's screen flash (kind 8 works): 13 sparks that fly in to the player,
    then a ring and a glow that grow round him. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* two vectors the code does not use, and where the 13 sparks start from the player */
 static VEC3 hyper_spark_unit = { 1.0f, 1.0f, 1.0f } ;

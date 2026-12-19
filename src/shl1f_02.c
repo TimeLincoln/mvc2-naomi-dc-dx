@@ -1,6 +1,12 @@
 /* B.B. Hood's effect 02 (character 1f's shot 02): the four things that fly out beside her in her
    hyper combo, from where they start to off the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1f_def.h"
 

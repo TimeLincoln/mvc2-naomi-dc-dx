@@ -2,6 +2,12 @@
    of Cheer & Fire. The thrown ones, three kinds, each move in their own way and end on a hit; the
    flame stays in front of her while she keeps its animation, and hits again and again. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl1f_def.h"
 

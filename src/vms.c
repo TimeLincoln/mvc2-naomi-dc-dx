@@ -1,6 +1,8 @@
 /* The VMU / backup memory code: the LCD picture shown on a card, the backup library's callback that
    keeps what is on each card, and the reading and saving of the game's files. */
-#include "player.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
 #include "naomi.h"
 #include "book.h"
 #include "vms.h"

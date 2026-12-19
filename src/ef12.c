@@ -2,6 +2,12 @@
    player hits first, lands a long combo (the hits, with its bonus), recovers or runs low on vital,
    and counts the hits as the combo goes on. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 
 extern void obj_col_set( int *obj, int no ) ;
 extern Float obj_scale_max( VEC3 *scale ) ;

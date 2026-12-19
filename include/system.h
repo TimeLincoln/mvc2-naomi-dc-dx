@@ -1,7 +1,10 @@
-/* The system: SYSTEM_WORK, the settings, the ranking and the memory cards, and the routines for
-   files, textures and sound. player.h includes it. */
+/* The system: SYSTEM_WORK, the settings, the ranking's and the memory cards' works and the home
+   game's, with system.c's routines and a few small modules'. */
 #ifndef SYSTEM_H
 #define SYSTEM_H
+
+#include "vec.h"
+#include "nl.h"
 
 /* a file in the ROM: its address (the top bit set when it is packed), and its size */
 typedef struct FILE_DATA {
@@ -10,6 +13,13 @@ typedef struct FILE_DATA {
 } FILE_DATA;
 
 extern const FILE_DATA stream_tbl[];	/* am_load.c: every file in the ROM, by number */
+
+/* a file of models: their objects, and the textures they share */
+typedef struct OBJ_FILE {
+	int	**obj;		/* 000: the objects */
+	Sint32	cnt;		/* 004: how many */
+	NLthd	*thd;		/* 008: their textures, ended by one of width 0 */
+} OBJ_FILE;
 
 typedef struct SYSTEM_WORK {
 	Sint8	r_no_0;		/* 000: the system task running: 2 a game, 3 the attract demo or the test menu */
@@ -263,87 +273,25 @@ typedef struct VMS_DATE {
 	Uint8	month, day, hour, minute, second, dayofweek ;
 } VMS_DATE ;
 
+/* system.c's, and those of the small modules with no header of their own: sound_heart.c, am_load.c
+   (the loads), vib.c and sel_sub.c */
 extern void Sound_Heart( void );
-extern void RankingMain( void );
-extern void RankDemoMain( void );
-extern void rank_data_init( void );
-extern void rank_name_chk( void );
-extern void rank_entry( PLAYER_WORK *wk );
-extern void vs_rank_entry( PLAYER_WORK *wk );
-extern void TexLoad( int no );
-extern void Palette_Init( void );
-extern void Texture_Init( void );
-extern void tex_dummy_0();	/* s_play passes it a work and its number, which it doesn't read */
-extern void rand_pic_load( void );	/* tex_load.c: the home game's pictures (empty on the board) */
-extern void rand_pic_set( void );
-extern void ask_file_load( void );
-extern void keyboard_tex_load( void );
-extern void keyboard_tex_set( void );
-extern int thd_file_load( int no, void *adrs );
 extern Uint32 file_load2( Sint32 no, void *adrs, Sint32 a );
 extern Sint32 load_ck( void );
 extern int test_sw_ck( void );
 extern Sint32 vblank_func( void );	/* the vertical blank interrupt's routine */
 extern void score_tex_set( Uint32 hi, Uint32 lo, Uint8 *dst_top, const Uint8 *pos );
 extern void win_tex_set( Uint32 cnt, NLthd *thd );
+extern int card_ck( Uint8 side );
 
 /* cache.src: the operand cache over a range dropped (cache_inv) or written back (cache_purge) */
 extern void cache_inv( void *adrs, Uint32 size );
 extern void cache_purge( void *adrs, Uint32 size );
 
-/* vms.c: the VMU code the system calls */
-extern void vms_check( void );
-extern int vms_ports_card_now_ck( void );
-extern int vms_task_card( int port, Uint8 side );
-#ifdef TARGET_DC
-extern int vms_task_load_all( int port, Uint8 mode );	/* the home game's files from a card: 2 while it works, 1 done, 0 failed */
-extern int vms_task_auto_save( void );
-extern int vms_task_save_all( int port, Uint8 mode );
-extern void mode_cnt_up( void );	/* the play counts of the mode being played */
-extern void pl_cnt_up( Uint8 pl );
-extern int vms_date_get( int port, VMS_DATE *date );	/* the date of the system file on a port's card, 0 for none */
-extern void vms_date_keep( int port );	/* kept, to tell later whether the card is the same */
-#endif
-
-/* sys_task.c */
-extern int game_play_ck( void );
-extern int cpu_max_ck( void );
-
-/* sound.c: both targets have all of these. The board plays a scene's song with song_req and a
-   stage's stream with the stream calls; the disc streams both (stream_req, s3l_fade_in_set, stream_start) */
-extern void s3l_fade_out_set( Uint8 spd );
-extern void s3l_fade_in_set( Uint8 spd );
-extern void stream_req( Sint8 no );
-extern void stream_start( void );
-extern void stream_stop( void );
-extern void na_req( Uint8 no );
-extern int card_ck( Uint8 side );
-extern void song_req( Uint8 no );
-/* a scene's own music: the board's song, or on the disc the stream that takes its place */
-#ifdef TARGET_DC
-#define scene_song_req( song, stream )	( stream_req( stream ), s3l_fade_in_set( 1 ), stream_start() )
-#else
-#define scene_song_req( song, stream )	song_req( song )
-#endif
-extern void sound_all_off( void );
-extern void se_all_off( void );
-extern void se_vol_down( Uint16 pack, Uint8 spd );
-extern void se_vol_up( Uint16 pack, Uint8 spd );
-extern void fade_out_set( Uint16 pack, Uint8 spd );
-extern void staff_se_req( Uint8 no );
-extern void staff_sound_load( void );
-extern void STrPrint( Uint8 x, Uint8 y, Uint8 col, const char *fmt, ... );
-
 #ifdef TARGET_DC
 /* the home game's flow: what the Dreamcast program has for the board's coins and test menu */
 extern void sys_set_load( void );	/* system.c: the option menu's settings into Sys */
 extern void home_menu( void );	/* the mode menu, the system's task 3 */
-extern void pause_init( void );	/* pl_sw.c: which sides may pause, by the mode */
-extern void training_init( void );	/* pl_sw.c: the training mode's rules */
-extern void net_rule_set( void );	/* pl_sw.c: the network game's */
-extern void net_rule_init( void );
-extern void net_pause_set( int flag );	/* pl_sw.c: the other console holds the game */
-extern void net_pause_move( void );
 extern int soft_reset_ck( int game );	/* system.c: the reset keys (START+A+B+X+Y) are held */
 extern void d_point_add( int pt );	/* system.c: points toward the secret factor's shop */
 
@@ -369,8 +317,6 @@ typedef struct PAUSE_WORK {
 	Sint8	stop_keep;	/* 01b: vs_sys_work's game_stop, kept while the training menu is up */
 	Uint8	unk_1c[0x20 - 0x1c];
 } PAUSE_WORK;
-extern void pause_ck( void );	/* a side's start button, or its pad pulled out, holds the fight */
-extern void pause_main( void );	/* the pause's menus, each frame the fight is held */
 
 /* the training mode's settings, from its menu (pl_sw.c) */
 typedef struct TRAINING_WORK {

@@ -1,5 +1,7 @@
 /* The work that sets sel_w.join_flag, the bits of the sides that have chosen (kind 5 work), made by the character modules. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_join_main( PLAYER_WORK *ew );

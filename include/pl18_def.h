@@ -2,6 +2,8 @@
 #ifndef PL18_DEF_H
 #define PL18_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl18_sp_punch	0	/* a dark fist thrown out */
 #define	pl18_sp_thunder	1	/* dark bolts dropped on the opponent (hyper) */

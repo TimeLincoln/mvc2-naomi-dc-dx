@@ -1,6 +1,9 @@
 /* SonSon's player effect 00 (character 14's player effect 00): a copy of her sprite that rides on
    her during some of her animations (groups 5, 6, 11, 15 and 24) and follows them step by step. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* where a piece of a kind rides on her, and its animation */

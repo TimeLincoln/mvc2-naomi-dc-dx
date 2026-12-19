@@ -1,5 +1,7 @@
 /* DM0F, a part whose model follows Sys->r_no_4, the item chosen. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_part3_move( PLAYER_WORK *w ) ;
 

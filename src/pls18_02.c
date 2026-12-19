@@ -1,6 +1,9 @@
 /* Abyss's (character 18) player effect of the third kind: a watcher that, while he stands idle, now and then
    sets off pieces of pls18_00 (types 1, 7 and 8) and keeps track of which are still alive in id. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl18_def.h"
 
 static void pls18_02_main( PLAYER_WORK *ew );

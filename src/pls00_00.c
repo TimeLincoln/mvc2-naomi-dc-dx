@@ -1,6 +1,7 @@
 /* Ryu's player effect 00: a copy of him drawn over him (work kind 4), that takes up his animation
    when the animation's frame asks for another. */
 #include "player.h"
+#include "hit_work.h"
 #include "pl_char.h"
 
 static void pls00_00_main( PLAYER_WORK *ew );

@@ -3,6 +3,15 @@
    the one that takes hold of the opponent. */
 #define PL_CHAR_SET2_OLD
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

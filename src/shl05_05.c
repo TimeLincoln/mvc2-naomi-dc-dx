@@ -2,6 +2,9 @@
    him (type 0) and come down with him from round the opponent (type 1). Strider himself takes the
    third place, so the copies are numbered 0, 1 and 3. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl05_def.h"
 

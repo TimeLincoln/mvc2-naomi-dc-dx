@@ -2,6 +2,9 @@
    that turn as they fall (types 0 to 10, from a table of where each lands) and one that bounces
    three times and slides off (type 11). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 

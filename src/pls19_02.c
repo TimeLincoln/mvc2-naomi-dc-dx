@@ -1,6 +1,7 @@
 /* Abyss's second form's glow (effect 02): a faint copy of him that stays at his place, turns as he turns and
    goes when his work has gone past its first steps. */
 #include "player.h"
+#include "hit_work.h"
 #include "ef_char.h"
 #include "pl19_def.h"
 

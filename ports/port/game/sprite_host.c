@@ -11,6 +11,9 @@
  */
 
 #include "player.h"
+#include "nl.h"
+#include "pl_sub.h"
+#include "pl_char.h"
 #include "naomi_state.h"
 
 static int undrawn;     /* in sprite_tex_set on a replayed frame that isn't drawn */

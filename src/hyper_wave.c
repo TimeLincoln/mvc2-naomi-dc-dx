@@ -1,6 +1,9 @@
 /* The four waves that spread from the player at the start of a delayed hyper combo (kind 8 works,
    started by pl_hyper_start): rings that grow, shrink and fade in turn. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /*==============================================================*/
 static void hyper_wave0_main( PLAYER_WORK *ew )

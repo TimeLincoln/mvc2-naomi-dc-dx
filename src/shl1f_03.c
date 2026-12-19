@@ -1,6 +1,14 @@
 /* B.B. Hood's effect 03 (character 1f's shot 03): the five dishes of her hyper combo, thrown at
    the one she holds (types 0, 2 and 3), and the scraps of the broken ones that fall (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1f_def.h"
 

@@ -2,6 +2,10 @@
    place Sys->r_no_6, a fourth that scrolls in, and on each line its place, team, ending mark,
    wins, time, name and score. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_mode8_sheet_move( PLAYER_WORK *w ) ;
 void dm0f_mode8_scroll( PLAYER_WORK *w ) ;

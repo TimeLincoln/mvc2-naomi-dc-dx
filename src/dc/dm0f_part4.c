@@ -1,5 +1,7 @@
 /* DM0F, a part chosen by CS_Secret_Work.unk_11; nothing sets it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm0f_part4_nop( PLAYER_WORK *w ) ;
 

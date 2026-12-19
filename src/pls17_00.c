@@ -1,5 +1,7 @@
 /* Cable's player effects 00: three overlays that copy his sprite and show it while an animation of his lasts. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl17_def.h"

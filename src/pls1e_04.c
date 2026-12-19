@@ -2,6 +2,8 @@
    own animation's code, while he spins: through the Tatsumaki Zankuukyaku (type 0) and the Messatsu
    Gou Rasen (type 1). */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls1e_04_main( PLAYER_WORK *ew );

@@ -1,6 +1,10 @@
 /* Loading from the ROM board: a file read at once, and the fight's data (the players', their
    sounds' and the stage's) read a little each frame through a queue, while the game runs. */
 #include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
+#include "pl_char.h"
 #include "naomi.h"
 #include "load.h"
 

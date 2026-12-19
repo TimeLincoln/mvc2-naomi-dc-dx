@@ -1,6 +1,8 @@
 /* The pieces on the select grid's cells (kind 5 works): one for each character the sides have, whose texture
    scrolls and which swells when a side has chosen it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void obj_uv_begin( int *src, void *obj );

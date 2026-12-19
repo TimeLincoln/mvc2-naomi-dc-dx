@@ -1,6 +1,9 @@
 /* Silver Samurai's effect 03 (character 2f's shot 03): a chain of five after-images. Each one
    shows the animation of the work it copies and, when its first frames are gone, sets the next. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

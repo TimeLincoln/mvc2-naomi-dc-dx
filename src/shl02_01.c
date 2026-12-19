@@ -1,6 +1,11 @@
 /* Guile's Sonic Hurricane (character 02's shot 01): a boom that grows in front of him and hits every
    six frames while he holds it, with a second layer drawn on it. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl02_def.h"
 

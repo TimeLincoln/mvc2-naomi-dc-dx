@@ -1,6 +1,11 @@
 /* Servbot's player effect 03: pieces that fly in from the screen's edge to his side, ten of
    one kind (type 0, which turn away again) and ten of another (type 1, which scatter). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 

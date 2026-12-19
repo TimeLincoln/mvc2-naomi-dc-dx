@@ -2,6 +2,9 @@
    by type: the rings that circle a Royal Judgement or Pharaoh Magic shot, Mummy Drop's two
    pieces in front of him and behind, and those that show the frames his animation asks for. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 

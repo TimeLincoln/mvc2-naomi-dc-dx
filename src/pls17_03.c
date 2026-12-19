@@ -1,5 +1,7 @@
 /* Cable's player effect 03: four copies of his sprite by type, that blink, show or fade while an animation of his lasts. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char_old.h"
 #include "pl17_def.h"

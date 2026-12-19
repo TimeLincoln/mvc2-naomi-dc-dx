@@ -1,5 +1,7 @@
 /* The select scene's backdrop works (kind 5), after the picture module. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_backdrop_set( int side );

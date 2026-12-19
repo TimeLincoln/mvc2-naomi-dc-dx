@@ -1,6 +1,12 @@
 /* Magneto's effect 00 (character 2c's shot 00): his three bolts (types 0 to 2): Magnetic Blast's,
    flying down by his attack level, the medium punch's, straight out, and EM Disruptor's spark. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2c_def.h"
 

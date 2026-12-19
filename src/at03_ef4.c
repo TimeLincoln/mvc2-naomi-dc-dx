@@ -2,6 +2,9 @@
    the demo's model 0 moves, turns and grows to its last place in 270 frames, brightens once the
    count passes 380, and makes the two glows that ride on its matrix (at03_ef4_glow0, _glow1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

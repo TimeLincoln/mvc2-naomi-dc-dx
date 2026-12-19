@@ -1,6 +1,13 @@
 /* Psylocke's effect 00 (character 08's shot 00): the Psy-Blast, which flies by its kind (three
    strengths from the ground, three from the air) until it hits, lands or leaves the screen. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl08_def.h"
 

@@ -1,6 +1,11 @@
 /* Landing and dust effects of the common code: the two bursts of sparks where a player lands (kinds
    5 and 7) and the puffs of dust at his feet when he slides (kind 7). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the model each frame shows */
 static Sint32 dust_obj_no0[9] = { 1, 2, 3, 4, 5, 6, 7, 8, 9 } ;

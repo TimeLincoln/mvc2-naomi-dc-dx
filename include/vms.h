@@ -2,7 +2,7 @@
 #ifndef VMS_H
 #define VMS_H
 
-#include "player.h"
+#include "system.h"
 
 #define VMS_PORT_MAX	8
 
@@ -40,6 +40,20 @@ typedef struct PLAY_CNT {
 	Uint16	tr_pl[PL_TYPE_MAX];
 	Uint16	ne_pl[PL_TYPE_MAX];
 } PLAY_CNT ;
+#endif
+
+/* the VMU code the system calls */
+extern void vms_check( void );
+extern int vms_ports_card_now_ck( void );
+extern int vms_task_card( int port, Uint8 side );
+#ifdef TARGET_DC
+extern int vms_task_load_all( int port, Uint8 mode );	/* the home game's files from a card: 2 while it works, 1 done, 0 failed */
+extern int vms_task_auto_save( void );
+extern int vms_task_save_all( int port, Uint8 mode );
+extern void mode_cnt_up( void );	/* the play counts of the mode being played */
+extern void pl_cnt_up( Uint8 pl );
+extern int vms_date_get( int port, VMS_DATE *date );	/* the date of the system file on a port's card, 0 for none */
+extern void vms_date_keep( int port );	/* kept, to tell later whether the card is the same */
 #endif
 
 #endif

@@ -2,6 +2,12 @@
    her stance and strength. It flies, can strike several times and fades. Her tlocal marks that one
    is out. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl16_def.h"
 

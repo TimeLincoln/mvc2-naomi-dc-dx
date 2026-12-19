@@ -1,6 +1,13 @@
 /* Abyss's third form's effects (character 1a's shot 00): nine kinds, picked by the setter, each
    with its own routines. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl1a_def.h"

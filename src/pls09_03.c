@@ -1,6 +1,9 @@
 /* Iceman's player effect 03: the flash that follows his win pose (Char_Win), and the
    second one that starts beside it when his animation gets going. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls09_03_main( PLAYER_WORK *ew );

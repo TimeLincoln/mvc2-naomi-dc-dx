@@ -2,6 +2,11 @@
    row, one for each sub_type (0 to 3), each at its own place beside him and with its own hit. It
    lasts while he is in his firing animation. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

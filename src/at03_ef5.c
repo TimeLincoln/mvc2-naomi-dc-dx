@@ -1,6 +1,9 @@
 /* A scrolling model of the second attract demo's file (kind 11 works): the
    demo's model 7, whose texture is the one of model 8 sliding both ways. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef5_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef5_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

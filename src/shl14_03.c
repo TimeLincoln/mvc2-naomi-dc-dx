@@ -2,6 +2,12 @@
    so that it meets her own team: it waits for her animation's cue and rides on her; a hit gives
    the work it struck 20 vitality back. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl14_def.h"

@@ -1,6 +1,14 @@
 /* The shots of Mega Man's and Roll's Beat Plane (character 1c's shot 09): four kinds, fired by the
    arms (shot 08); the second and fourth fall to the floor and burst. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

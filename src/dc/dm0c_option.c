@@ -1,6 +1,9 @@
 /* DM0C, OPTION's menu and its pages' headlines: the menu's lines, the game page's items with their
    settings, the cursor, and the numbers and marks the menus draw. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

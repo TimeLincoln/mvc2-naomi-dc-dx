@@ -1,6 +1,9 @@
 /* Sabretooth's player effect 00: the small piece of a claw swing (shl2b_00) that flies off from
    it, by the animation the claw is showing (0 to 2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

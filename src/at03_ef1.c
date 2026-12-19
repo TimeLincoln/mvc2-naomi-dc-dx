@@ -1,6 +1,9 @@
 /* The third attract demo's sky (kind 11 works): the demo's model 5, which
    brightens in until the game's check passes, while the texture of model 6 slides. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef1_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef1_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

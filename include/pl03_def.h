@@ -2,6 +2,8 @@
 #ifndef PL03_DEF_H
 #define PL03_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl03_sp_soul			1	/* Soul Fist */
 #define	pl03_sp_blade			2	/* Shadow Blade */
@@ -39,8 +41,8 @@
 
 /* the character's own work, in tlocal */
 typedef struct PL03_LOCAL_W {
-	PLAYER_WORK	*em_w;		/* the opponent caught */
-	PLAYER_WORK	*double_w;	/* the double of her throw (shl03_03) */
+	struct PLAYER_WORK *em_w;		/* the opponent caught */
+	struct PLAYER_WORK *double_w;	/* the double of her throw (shl03_03) */
 	Uint8	unk_08[0x0a - 0x08];
 	Uint16	dash_sw;		/* the stick when an air dash starts */
 	Sint8	bat_mode;		/* the mode the bats (pls03_02) follow */

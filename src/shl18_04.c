@@ -1,6 +1,13 @@
 /* Abyss's effect 04 (character 18's shot 04): the six dark flares of pl18_sp_sweep that fly out of
    one point in a fan, and the trail of little pictures each leaves behind. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl18_def.h"
 

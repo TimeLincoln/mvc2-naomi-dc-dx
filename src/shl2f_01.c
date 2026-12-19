@@ -1,6 +1,8 @@
 /* Silver Samurai's effect 01 (character 2f's shot 01): a piece that stays on his place and
    shows the animation he started it with, until he changes it. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

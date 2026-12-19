@@ -1,6 +1,11 @@
 /* Servbot's effect 03: the bits of his attacks, seven kinds by type: those that stay with
    him through an animation, and those that fly up and bounce on the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 
 /* the effect's own work, from obj_flag */

@@ -1,6 +1,13 @@
 /* Sentinel's effect 02 (character 34's shot 02): the shot a drone (effect 01) drops. It falls from
    the drone and bursts when it hits or reaches the floor. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

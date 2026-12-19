@@ -1,6 +1,11 @@
 /* Silver Samurai's player effect 01: the mark that shows where his attack struck, in front of him; it
    floats up and ends when the struck box is gone or its animation is over. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl2f_def.h"
 

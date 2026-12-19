@@ -1,5 +1,8 @@
 /* Iceman's player effect 01: the four sparks that fly out at the corners of his body. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* where each spark sits from his position, in 1/256 */

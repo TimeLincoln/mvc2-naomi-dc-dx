@@ -1,6 +1,10 @@
 /* Stage 08's object 10, which nothing calls: a spark that grows through five
    models and sizes, then jumps to one of six places and throws puffs (set08_09.c) around it. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

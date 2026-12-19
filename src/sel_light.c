@@ -1,5 +1,8 @@
 /* The parts that ride the select scene's doors (kind 5 works), a module after sel_door. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void sel_obj_pos_add( PLAYER_WORK *wk, Sint16 no, Float x, Float y );

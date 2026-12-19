@@ -1,6 +1,9 @@
 /* Stage 2's moving parts: three works of kind 5 that ride on the stage's object, two turning about
    y and z and one sliding up and down, each running through a table of key poses. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

@@ -1,5 +1,11 @@
 /* The home game's memory card menus: the system file's save and load. */
-#include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

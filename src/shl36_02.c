@@ -1,6 +1,12 @@
 /* Thanos's effect 02 (character 36's shot 02): the pieces of rubble that fly to him (type 0), the
    ones that tumble and bounce off the floor (type 1) and the one that comes with them (type 2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl36_def.h"
 

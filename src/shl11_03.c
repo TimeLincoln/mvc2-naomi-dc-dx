@@ -2,6 +2,17 @@
    opponent, carries him through a run of holds and throws him. Type 0 is the reach, type 1 the
    grab that rides on it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl11_def.h"
 

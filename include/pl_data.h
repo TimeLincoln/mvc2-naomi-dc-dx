@@ -3,6 +3,8 @@
 #ifndef PL_DATA_H
 #define PL_DATA_H
 
+#include "vec.h"
+
 /* a box of an animation frame, in a work's hit_box_tbl table: its centre's offset and half its size */
 typedef struct HIT_BOX {
 	Sint16	x, w, y, h;

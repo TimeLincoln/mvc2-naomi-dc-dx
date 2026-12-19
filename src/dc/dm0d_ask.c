@@ -1,6 +1,10 @@
 /* DM0D, a question with two answers: its frame, a cursor on the answer net_cursor_no is on, and
    the text, all gone once net_wait says it is answered. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

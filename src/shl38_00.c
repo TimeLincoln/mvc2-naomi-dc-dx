@@ -1,6 +1,16 @@
 /* Captain Commando's effects (character 38's shot 00): the hits and shots of his moves, a
    kind of work for each, picked by type. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl38_def.h"
 

@@ -1,6 +1,17 @@
 /* The scene of the third attract demo: its 40 works of kind 11, the camera that follows the key
    lists they step through, and the scene's task entry. The demo's works are at03_ef*.c. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
 
 /* Kamui */
 extern int obj_scale_max( VEC3 *scale ) ;	/* the demo takes it for an int, disp.c's returns a Float */

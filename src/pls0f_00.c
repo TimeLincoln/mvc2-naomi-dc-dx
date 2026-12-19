@@ -2,6 +2,10 @@
    of him and follows his animation, type 1 flies off to a side and type 2 drops to the ground
    after a wait. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "ef_char.h"
 #include "pl_char.h"
 

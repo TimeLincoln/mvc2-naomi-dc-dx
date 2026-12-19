@@ -4,6 +4,10 @@
    in Ashura Senkuu, 9 and 10 the dark Shinkuu Hadouken's pieces, which follow her animation. 3 and 7
    do nothing. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl22_def.h"
 

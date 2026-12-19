@@ -372,12 +372,21 @@ static int from_files(const char* dir, FILE* f, PROGRESS progress) {
     return ok;
 }
 
+/* written 256 KB at a time, the bar moved after each: a slow card takes seconds over a whole 8 MB file */
 static int put(FILE* f, const uint8_t* p, uint32_t n, uint32_t* done, PROGRESS progress) {
-    *done += n;
-    if (progress != NULL) {
-        progress(*done >> BLOCK_SHIFT, ROM_BLOCKS);
+    while (n > 0) {
+        uint32_t k = n < 0x40000 ? n : 0x40000;
+        if (fwrite(p, 1, k, f) != k) {
+            return 0;
+        }
+        p += k;
+        n -= k;
+        *done += k;
+        if (progress != NULL) {
+            progress(*done >> BLOCK_SHIFT, ROM_BLOCKS);
+        }
     }
-    return fwrite(p, 1, n, f) == n;
+    return 1;
 }
 
 /* the progress through a file being read from the zip, as part of the image */

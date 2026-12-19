@@ -1,6 +1,19 @@
 /* The players' run each frame: the lists of the players in the fight, the team changes (tags,
    partners coming in, team hyper combos and a KO'd point character's replacement) and their draw. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl_color.h"
 

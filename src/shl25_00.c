@@ -1,6 +1,12 @@
 /* Dhalsim's effect 00 (character 25's shot 00): the yoga fireball he spits. It flies straight until it
    hits or leaves the screen, and tells him it is gone through his local work. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl25_def.h"
 

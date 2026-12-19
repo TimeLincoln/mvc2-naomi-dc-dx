@@ -2,6 +2,14 @@
    Field (type 1, from sp_field: three kinds, a ring of sparks that turns and two that follow) and
    the Psycho Explosion's flame (type 2, from sp_explosion). */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl26_def.h"
 

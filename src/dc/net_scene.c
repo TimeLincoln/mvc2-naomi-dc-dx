@@ -1,5 +1,9 @@
 /* The network screens' helpers: a screen's starting state, set from the entry screen. */
-#include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
 
 void net_scene_init( void ) ;
 void net_scene_clear( void ) ;

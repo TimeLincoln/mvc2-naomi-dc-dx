@@ -1,6 +1,10 @@
 /* Amingo's player effect 02: the shape that rides up from his hand, falls back and returns to it
    while his hyper combo Taiyou no Megumi lasts. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl15_def.h"
 

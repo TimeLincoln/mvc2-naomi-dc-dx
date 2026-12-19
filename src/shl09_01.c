@@ -1,6 +1,12 @@
 /* Iceman's effect 01 (character 09's shot 01): the ice blast, a work that sends out pieces every
    few frames while his move lasts; each piece flies off and hits on every eighth frame. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 static void shl09_01_main( PLAYER_WORK *ew );

@@ -2,6 +2,12 @@
    it stands, walks, runs and joins the hyper combos as its routine_2 says, one routine for each
    action (17 of them), each with its own steps in routine_3. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

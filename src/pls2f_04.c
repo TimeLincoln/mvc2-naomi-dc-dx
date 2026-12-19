@@ -2,6 +2,12 @@
    has on and, each beat, makes a kind 1 spark that stands off his place by a record of his
    animation's table (ef_pos_tbl) and blinks. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl2f_def.h"
 

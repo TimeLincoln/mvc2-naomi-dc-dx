@@ -2,6 +2,9 @@
    each, which slides in 90 frames to the place its table gives; the first two of each seven also
    ripple their textures. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

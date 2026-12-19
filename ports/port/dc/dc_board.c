@@ -19,6 +19,16 @@ void gdFsFinish(void);
 #define DC_PROGRAM_ADDRESS 0x0C010000u     /* in main RAM, as the SH-4 sees it */
 #define DC_PROGRAM_MAX 0x00400000
 
+/* the disc's files closed, and an image read in place let go of: a restart clears its handle, which would stay open.
+   The music's read ahead finished first, as it reads on the reader */
+static void dc_stop(void) {
+#if defined(__PSP__) || defined(MVC2_MISTER)
+    host_music_wait();
+#endif
+    gdFsFinish();
+    dc_image_unmount();
+}
+
 int dc_init(const HOST_PROGRAM* program, const char* disc_path) {
     long size;
     if (!dc_gd_open(disc_path)) {
@@ -31,7 +41,7 @@ int dc_init(const HOST_PROGRAM* program, const char* disc_path) {
         host_log("no 1ST_READ.BIN in %s", disc_path);
         return 0;
     }
-    board_at_stop(gdFsFinish);
+    board_at_stop(dc_stop);
     state_program = dc_state;
     state_loaded = dc_state_loaded;
     state_settle = dc_adx_settle;

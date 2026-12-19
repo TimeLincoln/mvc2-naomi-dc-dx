@@ -2,6 +2,10 @@
    when she appears (type 0), in her taunt (type 1) and in one of her win poses (type 2). Each has
    its own steps. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

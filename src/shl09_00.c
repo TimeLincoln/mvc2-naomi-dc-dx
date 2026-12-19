@@ -1,6 +1,10 @@
 /* Iceman's effect 00 (character 09's shot 00): the ice on him for each of his moves, by kind,
    which hits with him and goes when his animation changes. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl09_def.h"
 

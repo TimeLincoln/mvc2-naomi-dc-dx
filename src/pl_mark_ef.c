@@ -2,6 +2,10 @@
    under the point character of each side with a second that turns to the side he faces, and a
    mark over each partner while he fights in a team move. pl_init makes them all. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern int scr_bottom_ck( PLAYER_WORK *pl_w ) ;
 extern void obj_func_set( PLAYER_WORK *w, void ( *func )( PLAYER_WORK *w ) ) ;

@@ -1,5 +1,8 @@
 /* Cable's player effect 01: a copy of his sprite that follows him and shows his animation while it lasts. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl17_def.h"
 

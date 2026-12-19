@@ -1,6 +1,12 @@
 /* Spider-Man's player effect 05: the web of his hyper combo's throw, a chain of up to twelve
    links from his hand to the opponent it holds. It turns with the keys of the web throw, pls0c_02. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "pl_char.h"
+#include "pl_act.h"
 #include "pl0c_def.h"
 
 extern Sint16 pls0c_02_ofs[] ;	/* pls0c_02.c: a web link's two ends, x and y, four words a direction */

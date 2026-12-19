@@ -1,6 +1,10 @@
 /* Stage 01's third object (kind 5 works): the stage's camera-like model that
    follows a table of key poses by a quadratic spline, and the wave that runs over one model's vertices. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

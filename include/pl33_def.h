@@ -2,6 +2,8 @@
 #ifndef PL33_DEF_H
 #define PL33_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl33_sp_repulsor	0	/* Repulsor Blast */
 #define	pl33_sp_proton		1	/* Proton Cannon (hyper) */

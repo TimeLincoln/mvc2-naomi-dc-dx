@@ -4,6 +4,14 @@
 #include "naomi.h"
 #include "shinobi.h"
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+#include "book.h"
+#include "work.h"
 
 #ifdef TARGET_DC
 /* the home system's: the peripheral library's buffers, the controls, the options and the modes */

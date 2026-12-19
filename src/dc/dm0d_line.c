@@ -1,6 +1,9 @@
 /* DM0D, the lobby's lines: the room's name with its blinking plate, the arrows that show the list
    scrolls, and the panels that slide in while the server is asked. */
 #include "player.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

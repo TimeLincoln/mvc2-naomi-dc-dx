@@ -1,5 +1,8 @@
 /* Akuma's player effect 03: a copy of his sprite, by type, that follows him offset sideways while his animation lasts. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void pls1e_03_main( PLAYER_WORK *ew );

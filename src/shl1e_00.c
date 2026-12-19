@@ -2,6 +2,11 @@
    the Gou Hadouken, which flies on its speed; kind 1 is the Zankuu Hadouken, which falls to the
    ground; each stops where it hits and plays its burst. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char_old.h"
 #include "pl1e_def.h"
 

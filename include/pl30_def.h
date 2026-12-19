@@ -2,6 +2,8 @@
 #ifndef PL30_DEF_H
 #define PL30_DEF_H
 
+#include "vec.h"
+
 /* animation numbers */
 #define	CH30_WIN_KO0	6
 #define	CH30_WIN_KO1	0

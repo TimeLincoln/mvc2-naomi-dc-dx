@@ -2,6 +2,26 @@
    starts (task 0 is task_init.c, task 2 game.c). The home game's has no coins: its start button
    leads to the title, and the title's to the mode menu. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "ranking.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
+#include "message.h"
+#include "o_sub1.h"
 #include "naomi.h"
 
 static Sint8 coin_blink ;	/* the coin messages blink: 1 shown */

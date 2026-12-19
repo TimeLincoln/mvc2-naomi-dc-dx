@@ -1,6 +1,10 @@
 /* The select scene's opening (kind 5 works): the big piece shrinks and turns, the arc of small pieces and the three
    triangles come in round it, and the pieces fade out at the end. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 #include "select.h"
 
 extern void move_set_xy( PLAYER_WORK *wk, Sint32 time, Float x, Float y, Sint8 x_type, Sint8 y_type );

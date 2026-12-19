@@ -1,6 +1,12 @@
 /* Storm's effect 03 (character 2a's shot 03): the hail of her Hail Storm. Two drops start at
    the top of the screen at a place from a table and fall, slanting away, until they hit. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 static void shl2a_03_main( PLAYER_WORK *ew );

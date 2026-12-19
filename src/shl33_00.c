@@ -2,6 +2,13 @@
    air (sub_type 1). Type 0 is the flash at his chest, which puts out the beam's parts; types 1 and
    2 are the parts, each riding on the one before and flying out ahead. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

@@ -4,7 +4,7 @@
 
    lib18_tbl     the lists, by number.
    lib18_cmd_NN  a list, in the commands of cpu_cmd.h. A jump in one names another of them. */
-#include "player.h"
+#include "types.h"
 #include "pl18_def.h"
 #include "cpu_cmd.h"
 

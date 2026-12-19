@@ -2,6 +2,11 @@
    keeps count and makes a kind 1 mark for each beat (work1); each of those stands off his place
    by pls2f_02_tbl, shows an animation and floats up. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl2f_def.h"
 

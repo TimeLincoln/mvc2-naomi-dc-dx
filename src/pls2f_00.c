@@ -1,6 +1,8 @@
 /* Silver Samurai's player effect 00: a copy of his sprite that stays at his place (kind 0) or goes
    on with the animation it was made in and ends when his own changes (kind 1). */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2f_def.h"
 

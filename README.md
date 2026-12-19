@@ -159,7 +159,9 @@ Things worth knowing:
     src/test/      the test menu's own code
     src/dc/        Dreamcast-only files (src/dc/lib: its builds of Sega's modules)
     data/          the characters' fighting data
-    include/       headers; player.h includes the shared ones (pl_work.h has PLAYER_WORK)
+    include/       headers, each complete on its own: player.h is the player's (pl_work.h has
+                   PLAYER_WORK), work.h lists the globals, and a file's routines are declared
+                   in its own header (hit.h for hit.c)
     docs/          HOW_THE_GAME_WORKS.md: a tour of the game's code
     mvc2.sub       link order and section addresses (mvc2test.sub for the test menu, mvc2u.sub and
                    mvc2utest.sub for the US cartridge, mvc2dc.sub for the Dreamcast)

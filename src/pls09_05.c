@@ -1,6 +1,11 @@
 /* Iceman's player effect 05: the sparks on the opponent that he holds. One work (type 0)
    tints the opponent and puts out the sparks (types 1 to 4), which hover by it and fade. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_color.h"
 

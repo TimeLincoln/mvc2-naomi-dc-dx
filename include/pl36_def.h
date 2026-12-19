@@ -2,6 +2,8 @@
 #ifndef PL36_DEF_H
 #define PL36_DEF_H
 
+#include "types.h"
+
 #define	CH36_WIN_KO0	0
 #define	CH36_WIN_KO1	1
 #define	CH36_LOSE		2

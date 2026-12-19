@@ -1,6 +1,9 @@
 /* Stage 02's object 6: a set of models (objects 8 to 19 of the stage's file) that turn, and swing
    between two sets of angles, some with a second model riding on them. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

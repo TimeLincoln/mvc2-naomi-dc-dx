@@ -2,6 +2,8 @@
 #ifndef PL0C_DEF_H
 #define PL0C_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl0c_sp_sting	0	/* Spider Sting */
 #define	pl0c_sp_webball	1	/* Web Ball */

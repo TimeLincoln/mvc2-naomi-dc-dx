@@ -2,6 +2,10 @@
    hit_mark_1_set, and a variant without the sparks with hit_mark_1_plain_set): a work that counts the mark's
    eleven frames, with four pieces that ride its matrix and change by frame through the tables below. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 extern void hit_mark_burst_set( VEC3 *pos, int no, Uint8 b, Sint8 list ) ;
 

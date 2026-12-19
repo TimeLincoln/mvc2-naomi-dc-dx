@@ -2,6 +2,10 @@
    it keeps to the ground below the player, as the shadow of the animation's frame asks, and goes
    when he leaves the fight. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* each character's shadow sizes, two for each step, and its offsets, by cg_shadow's low 5 bits (shadow_tbl.c) */
 extern Float *shadow_size_tbl[59] ;

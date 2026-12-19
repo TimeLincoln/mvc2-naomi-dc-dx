@@ -21,6 +21,7 @@ void ctr_render_note(void);     /* the bottom screen's text shown without a fram
 void ctr_render_alive(void);    /* each vertical blank while a screen holds the game */
 void ctr_render_hold(int on);   /* a long front-end screen up (1) and gone (0): no 10 s stop for it, and the top
                                    screen's picture shown again after it */
+void ctr_render_unpacking(int on);  /* a one-time unpack up (1) and gone (0): no 10 s stop for it */
 extern unsigned ctr_presented;
 int ctr_render_read(uint32_t* frame, int screen);  /* 640x480 ARGB, or the top screen's 400x240 (800x240 wide);
                                                       for test runs */

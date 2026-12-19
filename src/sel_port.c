@@ -1,5 +1,7 @@
 /* The part that rides each portrait of the select scene's grid (kind 5 works), a module after sel_light. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_port_main( PLAYER_WORK *ew );

@@ -1,6 +1,10 @@
 /* Stage 08's object 3: two models that flick between poses at random intervals and shimmer in
    colour until the round's first fight ends. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void obj_argb_set( void *obj, Float a, Float r, Float g, Float b ) ;
 

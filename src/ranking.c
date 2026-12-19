@@ -1,6 +1,21 @@
 /* The rankings: the screen after a game that shows the player's place, the attract mode's
    ranking with the top team, and the tables' defaults. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "ranking.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
 
 #define SKIP_SW	0x360	/* the buttons that end the screen early */
 #define NAME_SPACE	42	/* the name entry's letter for a space */

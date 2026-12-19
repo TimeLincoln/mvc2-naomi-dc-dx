@@ -1,6 +1,13 @@
 /* Flight, for the characters that can fly (fly_flag): steering by the stick, and the take-off
    each flier does when the flight starts. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_com.h"
+#include "pl_sub.h"
+#include "pl_act.h"
 #include "pl_char.h"
 
 extern Uint8 pl_nml_atck_ck( PLAYER_WORK *pl_w );	/* s_pl14 declares it as an int */

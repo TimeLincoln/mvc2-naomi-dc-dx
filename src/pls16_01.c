@@ -1,5 +1,8 @@
 /* Marrow's player effect 01: three overlays on her that show the animation her cg_rival asks for. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

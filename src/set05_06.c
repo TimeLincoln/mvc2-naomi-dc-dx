@@ -1,6 +1,10 @@
 /* Stage 05's object 6: a model (one of objects 21 to 24 of the stage's file, by a counter) that
    jumps to a place picked at random every eight frames. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static void set05_06_main( PLAYER_WORK *ew ) ;
 

@@ -2,6 +2,8 @@
 #ifndef PL37_DEF_H
 #define PL37_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl37_sp_typhoon	0	/* Saotome Typhoon */
 #define	pl37_sp_dynamite	1	/* Saotome Dynamite */

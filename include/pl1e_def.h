@@ -2,6 +2,8 @@
 #ifndef PL1E_DEF_H
 #define PL1E_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl1e_sp_hadou			0	/* Gou Hadouken */
 #define	pl1e_sp_shouryuu		1	/* Gou Shouryuuken */

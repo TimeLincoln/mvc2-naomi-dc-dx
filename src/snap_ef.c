@@ -2,6 +2,9 @@
    player's place, one that fades in and out, one that widens and thins, one that changes its model
    by frame. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static void snap_flash0_set( VEC3 *pos ) ;
 static void snap_flash1_set( VEC3 *pos ) ;

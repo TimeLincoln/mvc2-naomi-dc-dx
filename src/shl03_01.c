@@ -2,6 +2,12 @@
    from her (or from one of her effects, pls03_00) and a tail that rides on it, and a head that is
    told to by its animation puts out a burst on itself. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

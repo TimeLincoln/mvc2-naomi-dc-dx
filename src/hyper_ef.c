@@ -1,6 +1,11 @@
 /* The work that times the stop of the fight in a hyper combo's flash, a snap back or a KO: it holds
    the other side's players still, then gives the game back. */
 #include "player.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
+#include "effect.h"
 
 extern void pl_hyper_stop_clr( PLAYER_WORK *pl_w );
 extern void pl_win_team_set( void );

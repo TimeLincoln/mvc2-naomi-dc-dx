@@ -2,6 +2,8 @@
 #ifndef PL22_DEF_H
 #define PL22_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl22_sp_shouou	0	/* Shououken */
 #define	pl22_sp_shunpu	1	/* Shunpukyaku */
@@ -55,7 +57,7 @@ typedef struct PL22_LOCAL_W {
 	Uint8	unk_10[0x15 - 0x10];
 	Uint8	renda_cnt;		/* the dark Shinkuu Hadouken: presses left that hold it longer */
 	Uint8	unk_16[0x18 - 0x16];
-	PLAYER_WORK	*carry_w;		/* the opponent Midare Zakura carries */
+	struct PLAYER_WORK *carry_w;		/* the opponent Midare Zakura carries */
 } PL22_LOCAL_W;
 
 #define PL22_LW( pl )	( ( PL22_LOCAL_W * )( pl )->tlocal )

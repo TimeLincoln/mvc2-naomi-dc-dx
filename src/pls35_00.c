@@ -1,6 +1,9 @@
 /* Blackheart's player effect 00: a copy of his sprite that follows him, shows the animation his
    frames ask for, and goes when it ends. Four types, set by his throws. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl35_def.h"
 

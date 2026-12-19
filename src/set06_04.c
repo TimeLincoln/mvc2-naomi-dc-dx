@@ -2,6 +2,11 @@
    end, nine models (objects 12 to 20) fly from the building's top to their places, one by one, the
    last three shaking the screen, then wobble and are freed. Object 3 rides on it. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

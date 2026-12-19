@@ -1,16 +1,18 @@
-/* The screen: the fade, the camera (SCR_WORK), the light, fog, brightness and background colour,
-   the stage, the flash, text and the palette. player.h includes it. */
+/* The screen's works: the fade, the camera (SCR_WORK, with scr.c's routines), the light, fog,
+   brightness and background colour, the stage, the flash, text and the palette. Their modules'
+   routines are in fade.h, light.h, fog.h, bright.h, back_color.h, flashing.h and message.h. */
 #ifndef SCR_H
 #define SCR_H
 
-extern void fade_init( void );
-extern void fade_move( void );
-extern Uint32 fade_cnt( void );
+#include "vec.h"
+#include "pl_work.h"
 
 extern void scr_excep_x_clr( void );
 extern void scr_excep_y_clr( void );
 extern void scr_excep_clr( void );
 extern void scr_excep_set( PLAYER_WORK *pl_w, Sint8 a, Sint8 b );
+/* the camera back to its usual mode */
+#define SCR_EXCEP_SET	scr_excep_set( pl_w, 0, 0 )
 
 /* the screen fade (fade.c) */
 typedef struct FADE_WORK {
@@ -20,11 +22,6 @@ typedef struct FADE_WORK {
 	Uint32	cnt;	/* 00c: frames left */
 	Uint32	time;	/* 010: the fade's length in frames */
 } FADE_WORK;
-extern void fade_disp( void );
-
-#define FADE_IN		0	/* fade_set()'s c: the colour clears */
-#define FADE_OUT	1	/* the colour covers the screen and stays */
-extern void fade_set( int a, int b, int c );
 
 typedef struct SCR_WORK {
 	Sint8	scr_type;		/* 000: the camera: 0 the fight's, 1 a path of set keys (the scenes outside a fight) */
@@ -70,22 +67,13 @@ typedef struct SCR_WORK {
 	Uint8	unk_fa[0x170 - 0xfa];
 } SCR_WORK;
 
-/* the scenes' set-up of the screen, its light and the fog (in other modules) */
-extern void SysTransSet( void ( *func )( void ) );
-extern void back_color_set( Uint32 col );
 extern void scr_work_init( void );
-extern void fog_init();	/* sys_task passes it an argument it doesn't read */
-extern void bright_init( void );
 
 /* the light */
 typedef struct LIGHT_WORK {
 	VEC3	dir;	/* 000: its direction */
 	Float	amb;		/* 00c: the ambient light */
 } LIGHT_WORK;
-extern void light_init( void );	/* the light's set-up */
-extern void light_dir_set( VEC3 *dir );	/* the light's direction */
-extern void light_amb_set( Float amb );	/* the ambient light */
-extern void light_dummy( void );
 
 /* fog.c: the fog table */
 #define FOG_TABLE	129
@@ -100,17 +88,12 @@ typedef struct FOG_WORK {
 	Float	density;	/* 00c */
 	Float	table[FOG_TABLE];	/* 010 */
 } FOG_WORK;
-extern void fog_set( void );
-extern void fog_disp( void );
 
 /* bright.c: the screen's brightness */
 typedef struct BRIGHT_WORK {
 	Uint8	unk_00[8];
 	Float	rate[4];	/* 008: a scale for each of alpha, red, green and blue; 1.0 at full */
 } BRIGHT_WORK;
-extern void bright_init( void );
-extern void bright_set( Float rate );
-extern void bright_stop_set( void );
 
 /* back_color.c: the background colour */
 typedef union BACK_COL {
@@ -123,10 +106,6 @@ typedef struct BACK_WORK {
 	Sint32	mode;	/* 000: 0 one colour, 1 to 3 the gradients of back_color_set1 to set3 */
 	BACK_COL	col[3];	/* 004 */
 } BACK_WORK;
-extern void back_color_set1( Uint32 col0, Uint32 col1 );
-extern void back_color_set2( Uint32 col0, Uint32 col1 );
-extern void back_color_set3( Uint32 col0, Uint32 col1, Uint32 col2 );
-extern void back_color_disp( void );
 
 /* stage.c: the stage's set-up, and its changes while a fight goes on */
 typedef struct STAGE_WORK {
@@ -144,16 +123,6 @@ typedef struct FLASH_WORK {
 	Sint32	timer;	/* 008: its frames left */
 	Uint32	col;	/* 00c: its colour */
 } FLASH_WORK;
-extern void flash_blink_set( void );
-extern void flash_white_set( void );
-extern void flash_ko_set( void );
-extern void flash_long_set( void );
-extern void flash_dark_long_set( void );
-extern void flash_dark_set( void );
-extern void flash_finish_set( void );
-extern void flash_ending_set( void );
-extern void flash_move( void );
-extern Sint32 flash_flag_get( void );
 
 /* message.c: lines of text and sprite words */
 typedef struct MES_WORK {
@@ -162,12 +131,6 @@ typedef struct MES_WORK {
 	Sint8	type;	/* 02: the font, colour and size */
 	char	str[61];	/* 03 */
 } MES_WORK;
-extern void mes_puts( const MES_WORK *mw );
-extern void mes_font_disp( const MES_WORK *mw );
-extern void spr_mes_put( int sprno, int no );
-extern void pts_get_disp( int side, int pts );
-extern void spr_num_disp( int a, int b );
-extern void spr_mark_disp( void );
 
 extern void scr_move( void );
 

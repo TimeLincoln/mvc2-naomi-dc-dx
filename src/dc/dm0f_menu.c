@@ -1,6 +1,9 @@
 /* DM0F, SECRET FACTOR's top menu: its five items, lit by Sys->r_no_4, each on a plate with a
    shadow and a glow, and the cursor that bobs beside the fourth. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

@@ -1,6 +1,9 @@
 /* Stage 00's second object (kind 5 works): four models that turn about the
    vertical axis, in two kinds, each at its own place. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 set00_01_pos_tbl[] = {
 	{ -780.5f, 980.0f, -2200.0f }, { 1690.0f, 980.0f, -1580.5f },

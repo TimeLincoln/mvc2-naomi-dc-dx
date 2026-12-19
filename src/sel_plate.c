@@ -1,6 +1,9 @@
 /* The select scene's plate behind the cards (a kind 5 work), whose texture scrolls. ef05.c, which
    follows, has the portraits and cursors. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void obj_uv_begin( int *src, void *obj );

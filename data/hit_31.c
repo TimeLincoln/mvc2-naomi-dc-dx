@@ -3,7 +3,7 @@
    its centre's offset from the character's position (x is negative towards the way it faces,
    y negative upwards) and half its width and height, in dots; box 0 is no box. The boxes from
    PUSH_BOX on are the body's for each stance, which keep two characters apart. */
-#include "player.h"
+#include "pl_data.h"
 
 const HIT_BOX hit_31[] = {
 	/*    x     w     y     h */

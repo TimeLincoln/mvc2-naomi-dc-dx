@@ -2,6 +2,10 @@
    sprite and ground place and lifts him by the frame's height; when he is knocked out of the
    move it leaves a burst (burst_set). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "burst_ef.h"
 
 static void pls3a_01_main( PLAYER_WORK *ew );
 

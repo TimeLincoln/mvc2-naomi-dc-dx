@@ -2,6 +2,14 @@
    that seizes the opponent, type 1 the one that strikes him). It flies out, can be struck down, and
    is counted in his tlocal while it lives. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl15_def.h"
 

@@ -1,6 +1,9 @@
 /* A flash in the third attract demo (kind 11 works): the demo's model 10,
    made when the demo's count reaches 0x17c, which dims away and ends the work. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef6_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef6_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

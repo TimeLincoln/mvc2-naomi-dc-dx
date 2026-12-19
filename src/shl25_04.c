@@ -1,6 +1,13 @@
 /* Dhalsim's effect 04 (character 25's shot 04): one of the flames of Yoga Inferno. It starts
    at a place picked by the number he gives it, and flies along the turn that place sets. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl25_def.h"
 

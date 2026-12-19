@@ -1,6 +1,14 @@
 /* Servbot's effect 04, of two types: the piece a servbot of shl3a_01 carries (type 0), and the
    pieces that fly off where he came in, fall, bounce and fade (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl3a_def.h"
 

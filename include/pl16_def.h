@@ -2,6 +2,8 @@
 #ifndef PL16_DEF_H
 #define PL16_DEF_H
 
+#include "types.h"
+
 #define	CH16_WIN_KO0	0
 #define	CH16_WIN_KO1	1
 #define	CH16_LOSE		2

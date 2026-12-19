@@ -1,6 +1,14 @@
 /* Shuma-Gorath's effect 00 (character 2d's shot 00): the six eyes that circle him while he gathers
    his Mystic Stare. They keep to a ring of twelve places, then fly at the opponent and stick to him. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2d_def.h"
 

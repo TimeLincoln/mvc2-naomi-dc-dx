@@ -1,5 +1,7 @@
 /* Cable's player effect 02: three copies of the effect he made, each at its own height, that show an animation of his. */
 #include "player.h"
+#include "hit_work.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl17_def.h"
 

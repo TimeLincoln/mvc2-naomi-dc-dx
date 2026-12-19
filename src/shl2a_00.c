@@ -1,6 +1,10 @@
 /* Storm's effect 00 (character 2a's shot 00): eight pieces set out in a row in front of her,
    each waking a little after the one before and then striking. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 /* the effect's own work, from obj_flag */

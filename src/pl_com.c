@@ -2,6 +2,14 @@
    combos, counters and snapbacks), the taunt, and the readers for motion, charge and button
    commands. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "system.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "pl_com.h"
+#include "combo.h"
+#include "o_sub1.h"
 #include "pl_act.h"
 
 /* each character's least height for an air dash, in 256ths of 2.142857 */

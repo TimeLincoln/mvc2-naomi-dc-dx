@@ -1,6 +1,12 @@
 /* Cable's effect 02 (character 17's shot 02): the shot of Psimitar, fired up and forward at a steep
    angle until it leaves the stage's top. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

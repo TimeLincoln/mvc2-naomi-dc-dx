@@ -1,6 +1,6 @@
 /* The stage's objects: setting them up for a fight, and the angles they turn by, stepped each
    frame. */
-#include "player.h"
+#include "work.h"
 
 extern void bg_obj0_set( void ) ;
 extern void gauge_init( void ) ;

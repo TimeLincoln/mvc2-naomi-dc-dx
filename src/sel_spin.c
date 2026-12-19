@@ -1,5 +1,8 @@
 /* The piece that spins behind each cursor card of the select scene (kind 5 works). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void sel_spin_main( PLAYER_WORK *ew );

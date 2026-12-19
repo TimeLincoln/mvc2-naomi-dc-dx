@@ -1,6 +1,13 @@
 /* Tron Bonne's effect 03 (character 10's shot 03): a Servbot who charges in from off the screen,
    one of a line of them, and runs on across it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl10_def.h"
 

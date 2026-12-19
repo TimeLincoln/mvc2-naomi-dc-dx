@@ -1,6 +1,25 @@
 /* The game scene: setting up the players, the select, each fight and its end, and the attract
    demo's fight. */
 #include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+#include "work.h"
+#include "ranking.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "fog.h"
+#include "bright.h"
+#include "flashing.h"
+#include "hit.h"
 
 extern void pl_work_clear( void ) ;
 extern void pl_init( void ) ;

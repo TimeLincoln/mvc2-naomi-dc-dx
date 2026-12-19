@@ -1,5 +1,7 @@
 /* Akuma's player effect 02: a still copy of his sprite, kept for 8 frames at the place where it was made. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
 
 static void pls1e_02_main( PLAYER_WORK *ew );
 

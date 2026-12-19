@@ -1,6 +1,13 @@
 /* Cable's effect 03 (character 17's shot 03): the sixteen parts of the Hyper Viper Beam, which wave
    along a curve in front of him while he fires it. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

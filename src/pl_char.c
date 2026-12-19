@@ -2,6 +2,9 @@
    animation, finding a player's colours and copying them to the palette, and the data unpackers. */
 #define EF_COLOR_SET_NEW
 #include "player.h"
+#include "scr.h"
+#include "work.h"
+#include "sound.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl_color_old.h"

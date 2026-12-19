@@ -2,6 +2,10 @@
    6000 frames and is then freed, with a model riding on it (object 11) that is freed at the same
    time. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

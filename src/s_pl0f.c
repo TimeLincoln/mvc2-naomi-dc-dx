@@ -1,6 +1,17 @@
 /* Doctor Doom (character 0f): command checks, normal attacks, flight, appearance, win poses,
    special moves and hyper combos, throws and the partner moves. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_com.h"
+#include "pl_dmg.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl0f_def.h"

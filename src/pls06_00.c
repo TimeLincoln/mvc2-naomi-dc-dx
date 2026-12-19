@@ -2,6 +2,11 @@
    animation's code to move by the table and makes a trail of copies of itself) and the copies
    (type 1), which play out their animation and are freed. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* how far the mark moves from the player for each code of his animation */

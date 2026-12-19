@@ -1,6 +1,11 @@
 /* DM0F, the memory card window's message (DM0C's, with the card's date and the yes/no): its lines
    by vms_work.vm_msg[0], gone when the message changes. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "vms.h"
 #include "nl.h"
 
 #define VM_MSG_OBJ	270	/* the window's first model in obj_dm0f */

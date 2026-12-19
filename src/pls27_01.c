@@ -1,6 +1,9 @@
 /* Ken's player effect 01: five copies of his sprite stacked above his place, one on each
    rung of a ladder, that follow him while he is in his Shinryuuken and fall away after. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char_old.h"
 
 static void pls27_01_main( PLAYER_WORK *ew );

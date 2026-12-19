@@ -1,6 +1,10 @@
 /* Stage 01's fifth object (kind 5 works): two models that fall back to
    their places and jump up again when the first side is in the game. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where each stands, and how fast it jumps */
 static const VEC3 set01_04_pos_tbl[2] = {

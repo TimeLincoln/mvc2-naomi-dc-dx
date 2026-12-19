@@ -1,6 +1,9 @@
 /* Stage 08's object 8, which nothing calls: two models that drift along x with
    the frame count and start over after 6000 frames. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const VEC3 set08_08_pos_tbl[2] = {
 	{ 319.0f, 25.7f, -943.0f },

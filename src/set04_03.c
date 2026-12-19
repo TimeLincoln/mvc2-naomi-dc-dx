@@ -1,6 +1,8 @@
 /* Stage 4's object 3 (kind 5 works): a model that changes to one of three others in turn, five
    frames to each, as the count runs round. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* the models' order, as steps from the stage file's fifth */
 static Sint8 set04_03_obj_tbl[15] = { 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2 } ;

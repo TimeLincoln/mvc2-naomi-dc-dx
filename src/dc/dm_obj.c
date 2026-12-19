@@ -1,5 +1,8 @@
 /* The plain model setter: a work that only draws model no of a file. */
 #include "player.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 
 void dm_obj_set( int no, OBJ_FILE *file ) ;
 void dm_obj_nop( PLAYER_WORK *w ) ;

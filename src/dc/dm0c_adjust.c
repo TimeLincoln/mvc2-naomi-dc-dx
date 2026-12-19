@@ -1,6 +1,9 @@
 /* DM0C, OPTION's screen position page: its frame and lines, the corner marks, the numbers of the
    position and size, and the picture that shows where the screen sits. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

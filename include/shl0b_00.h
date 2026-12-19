@@ -2,6 +2,8 @@
 #ifndef SHL0B_00_H
 #define SHL0B_00_H
 
+#include "pl0b_def.h"
+
 extern int shield_req( struct PL0B_LOCAL_W *lw, Uint8 a, Uint8 b );	/* sets the shield's state, if it is free */
 
 #endif

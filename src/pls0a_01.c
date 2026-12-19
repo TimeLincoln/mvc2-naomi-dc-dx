@@ -1,6 +1,10 @@
 /* Rogue's effect 01 (her pls0a): a work that shows the animation her own animation frames
    ask for (the high byte of cg_rival) at her place, while the frame asks. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 
 /* the effect's own work, from obj_flag */

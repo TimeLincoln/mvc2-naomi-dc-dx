@@ -1,6 +1,9 @@
 /* The start demo's starburst (kind 5): a picture of the demo's models that
    st_demo_ef2.c makes at a place, which grows for eight frames and ends. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const VEC3 st_demo_ef3_one = { 1.0f, 1.0f, 1.0f } ;
 

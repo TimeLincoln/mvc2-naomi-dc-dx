@@ -2,6 +2,8 @@
 #ifndef PL20_DEF_H
 #define PL20_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl20_sp_delta	0	/* Delta Kick */
 #define	pl20_sp_rolling	1	/* Rolling Buckler */

@@ -1,6 +1,9 @@
 /* The test program's menus ("GAME TEST MODE"): the input test, the game data, the game
    configuration and the ROM board test. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
 #include "book.h"
 #include "naomi.h"
 #include "shinobi.h"

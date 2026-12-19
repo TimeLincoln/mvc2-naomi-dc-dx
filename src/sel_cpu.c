@@ -1,5 +1,7 @@
 /* The computer's team at the select scene. */
 #include "player.h"
+#include "nl.h"
+#include "work.h"
 #include "select.h"
 
 extern Sint8 sel_personal_tbl[];	/* each character's assist type to start with */

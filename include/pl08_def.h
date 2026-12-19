@@ -2,6 +2,8 @@
 #ifndef PL08_DEF_H
 #define PL08_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl08_sp_blast	0	/* Psy-Blast */
 #define	pl08_sp_spin	1	/* Psy-Blade */

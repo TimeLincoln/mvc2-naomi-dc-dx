@@ -1,5 +1,9 @@
 /* SECRET FACTOR's first page: the characters bought. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "fade.h"
 #include "shinobi.h"
 #include "dm.h"
 #include "secret.h"

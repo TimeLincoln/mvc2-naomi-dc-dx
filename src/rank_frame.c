@@ -2,6 +2,9 @@
    ranking's file, fixed in place, which fade a little once the scene has begun and go when the
    screen is left. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* the scale a model starts at, and where the third frame stands, by Sys->rank_char */
 static const VEC3 rank_frame_scale = { 1.0f, 1.0f, 1.0f } ;

@@ -1,6 +1,16 @@
 /* Captain America's effect 00 (character 0b's shot 00): his shield. One work follows him through
    all of its states (ew->type, which he picks in lw->shield_st); shl0b_01's parts ride on it. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0b_def.h"
 #include "shl0b_00.h"

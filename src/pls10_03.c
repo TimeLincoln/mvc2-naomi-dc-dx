@@ -1,6 +1,14 @@
 /* Tron Bonne's player effect 03: a Servbot that runs on, fights beside her through nineteen
    steps of routine_2 (each with its own steps in routine_3) and runs off again. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl10_def.h"
 

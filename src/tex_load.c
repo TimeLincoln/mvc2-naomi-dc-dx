@@ -2,6 +2,12 @@
    (TexLoad), with the start-up's load of the system files. The board has every scene's files in
    memory; the Dreamcast reads them from the disc as each scene starts. */
 #include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
+#include "tex_load.h"
+#include "pl_char.h"
 #include "naomi.h"
 #include "load.h"
 

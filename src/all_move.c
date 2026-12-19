@@ -1,6 +1,11 @@
 /* The frame's run of the work lists after the hit check, slower while a hyper combo stops the
    game. */
 #include "player.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fog.h"
+#include "bright.h"
 
 extern void pl_hyper_stop_ck( PLAYER_WORK *pl_w );
 extern void pl_hyper_stop_clr( PLAYER_WORK *pl_w );

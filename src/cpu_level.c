@@ -1,6 +1,11 @@
 /* The computer's level of play: points each side earns through the fight (the time it lasts, the
    hits it lands, a perfect win), and the level they give, capped by the settings. */
 #include "player.h"
+#include "libc.h"
+#include "vs_sys.h"
+#include "cpu_level.h"
+#include "work.h"
+#include "o_sub1.h"
 
 #define LEVEL_MAX	32
 #define FULL_VITAL	432	/* a team's three vitals, untouched */

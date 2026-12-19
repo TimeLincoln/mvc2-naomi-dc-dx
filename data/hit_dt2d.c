@@ -2,8 +2,8 @@
    What each hit does. The character's module sets the attack's number (atck_no) with the move,
    and the row is read when the attack box meets a body. After a row is its number, in
    hexadecimal, and the program's name for it:
-   ATCK_ for the normals every character has (player.h), pl2d_at_ for its own (pl2d_def.h).
-   The values' names are Capcom's own for these tables (hit_equ.h) and the program's (player.h).
+   ATCK_ for the normals every character has (pl_def.h), pl2d_at_ for its own (pl2d_def.h).
+   The values' names are Capcom's own for these tables (hit_equ.h) and the program's (pl_data.h).
 
      dmg     the damage
      type    the reaction: ZU pushed back, BU_O knocked off the feet, AS swept,
@@ -35,7 +35,7 @@
      answer  what a computer opponent does when it sees the attack coming: a record of its own
              yokXX.c (YK_GD030 and YK_GD060 guard)
      13, 15, 1a  bytes the program is not seen to read */
-#include "player.h"
+#include "pl_data.h"
 #include "hit_equ.h"
 
 const HIT_DATA hit_dt_2d[] = {

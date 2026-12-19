@@ -1,6 +1,9 @@
 /* Guile's effect 02 (character 02's shot 02): an animation in front of him that keeps step with
    his own, by the code in the frames' cg_rival. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void shl02_02_main( PLAYER_WORK *ew );

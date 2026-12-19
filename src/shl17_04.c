@@ -1,6 +1,10 @@
 /* Cable's effect 04 (character 17's shot 04): the blast at the end of Crackdown's charge, which
    grows and fades as it flies; it hits only if the charge itself didn't. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl17_def.h"
 

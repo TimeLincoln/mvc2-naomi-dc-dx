@@ -2,6 +2,8 @@
 #ifndef PL10_DEF_H
 #define PL10_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl10_sp_strike			0	/* Bonne Strike */
 #define	pl10_sp_beacon			1	/* Beacon Bomb */

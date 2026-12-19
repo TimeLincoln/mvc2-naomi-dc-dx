@@ -1,6 +1,20 @@
 /* The damage code: a player struck or guarding, the damage and stun a hit does, the gauge it
    gives, the knock-back and the reactions, the hit marks, and the vital and armour helpers. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "flashing.h"
+#include "em_play.h"
+#include "effect.h"
+#include "pl_dmg.h"
+#include "combo.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl_color_old.h"
 

@@ -2,6 +2,11 @@
    effects of many characters): each follows the player at his chest, waits its turn, swells,
    settles, stays while the effect lives and thins away. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 
 /* the model of each kind of puff */
 static const Sint16 puff_obj_tbl[6] = { 214, 215, 216, 217, 218, 219 } ;

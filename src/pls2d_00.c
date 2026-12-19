@@ -1,6 +1,10 @@
 /* Shuma-Gorath's player effects: eight kinds of copy of his sprite that go with his moves, some
    standing at the opponent he holds (kind 2), some in a string that follows his rise (kinds 3, 4). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2d_def.h"
 

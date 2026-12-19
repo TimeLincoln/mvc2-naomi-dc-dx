@@ -2,6 +2,13 @@
    one side. Sentinel Force's light ones (type 0) rise and fall with his stick, a few frames late;
    its heavy ones (type 1) stop and drop three shots; Hyper Sentinel Force's (type 2) fly on. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl34_def.h"
 

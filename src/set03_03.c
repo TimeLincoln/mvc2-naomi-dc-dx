@@ -1,6 +1,10 @@
 /* Stage 03's object 3: a ring of twelve models (object 10 of the stage's file) round a model
    (object 9), each lit in a colour of its own, that turn about their own axes. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

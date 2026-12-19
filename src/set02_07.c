@@ -1,6 +1,9 @@
 /* Stage 02's object 7: a model that is changed for the next of four (objects 45 to 48 of the
    stage's file) every ten frames, and blinks. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static const Sint32 set02_07_obj_tbl[4] = { 45, 46, 47, 48 } ;
 static const VEC3 set02_07_pos = { 2040.0f, -560.0f, -12890.0f } ;

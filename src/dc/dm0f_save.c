@@ -1,6 +1,8 @@
 /* DM0F, saving the VMU game: the two answers of secret_factor_3, the one under the cursor
    (Sys->cnt_0) glowing until it is chosen. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

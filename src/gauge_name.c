@@ -3,6 +3,10 @@
    when the player's place in the team changes, dims while the vital's red part waits, and fades
    when the fight is over. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* the object of each player's mark, in obj_dm00 */
 static Sint32 name_obj_tbl[6] = { 0x43, 0x4c, 0x44, 0x4d, 0x45, 0x4e } ;

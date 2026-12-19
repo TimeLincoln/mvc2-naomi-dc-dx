@@ -1,6 +1,11 @@
 /* Mega Man's player effect 02: the glow that follows Mega Man and Roll while a command is held
    (the buster's charge): it flashes the player's colours, and the longer it lasts the faster. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl_color.h"
 #include "pl1c_def.h"

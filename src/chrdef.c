@@ -1,6 +1,6 @@
 /* The characters' tables the player routines share: knock-back, damage, gauge and guard rates,
    weights, body sizes and armour. A file of data alone, linked after pl_fly. */
-#include "player.h"
+#include "types.h"
 
 /* the knock-back: its strengths and speeds, and its steps */
 Sint16 dm_pow_tbl[16] = {

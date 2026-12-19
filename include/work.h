@@ -2,6 +2,15 @@
 #ifndef WORK_H
 #define WORK_H
 
+#include "key.h"
+#include "vec.h"
+#include "pl_work.h"
+#include "system.h"
+#include "scr.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "cpu_level.h"
+
 #include "book.h"
 
 #ifdef TARGET_DC

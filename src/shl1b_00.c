@@ -1,6 +1,14 @@
 /* Chun-Li's effects (character 1b's shot 00): the Kikouken, the hyper's shots and kicks, and the
    pictures of her other moves, twelve kinds picked by the setter. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1b_def.h"
 

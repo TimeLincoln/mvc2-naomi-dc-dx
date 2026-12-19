@@ -1,6 +1,12 @@
 /* Hayato's effects (character 12's shot 00): one module for eleven kinds, picked by the setter's
    number (type), each with its own start and moves. Parts set by another effect ride on it (ef_w). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl12_def.h"
 

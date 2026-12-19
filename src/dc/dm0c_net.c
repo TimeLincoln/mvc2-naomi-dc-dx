@@ -1,6 +1,10 @@
 /* DM0C, the network menu: its plates and backdrop, the cursor, the scrolling and glowing
    pieces, and the window that opens over it. The USA build makes it but never shows it. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

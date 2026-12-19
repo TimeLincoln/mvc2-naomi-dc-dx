@@ -1,6 +1,12 @@
 /* Ryu's Shinkuu Hadouken (character 00's shot 01): a head held while Ryu's animation lasts, and a
    line of twelve parts behind it that hit, each drawn once the head has reached it. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char_old.h"
 #include "pl00_def.h"
 

@@ -2,6 +2,9 @@
    turn from nine keys, blending the three keys around its count with a quadratic spline, and the two
    models that ride on it and spin. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

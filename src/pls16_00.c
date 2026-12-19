@@ -2,6 +2,11 @@
    back, falls, bounces once on the ground and fades; type 1 is the hole she leaps out of, which
    fades. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

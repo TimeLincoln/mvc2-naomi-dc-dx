@@ -2,6 +2,10 @@
    the player in the hyper combo; the first and last also hit, and fire a shot 09 each time their
    animation turns over. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl1c_def.h"
 

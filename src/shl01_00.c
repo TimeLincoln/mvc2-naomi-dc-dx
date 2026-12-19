@@ -1,6 +1,10 @@
 /* Zangief's effect 00 (character 01's shot 00): an attack that stays on him while his animation
    lasts. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void shl01_00_main( PLAYER_WORK *ew );

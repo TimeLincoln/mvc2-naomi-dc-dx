@@ -2,6 +2,12 @@
    strengths each of the standing one, the low one and the one fired from a jump. It flies until it
    hits, its time is up or it reaches the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl1f_def.h"
 

@@ -1,5 +1,7 @@
 /* The select scene's team tag (a kind 5 work) that grows and shrinks. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 static void ef05_tag_main( PLAYER_WORK *ew );

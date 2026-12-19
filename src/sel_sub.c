@@ -1,6 +1,11 @@
 /* The textures of the select scene and the rankings: faces, names and numbers built in work RAM
    from the texture file, and the requests that send them to the texture memory. */
 #include "player.h"
+#include "nl.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
+#include "pl_char.h"
 #include "load.h"
 
 #define FACE_TEX	( ( Uint8 * )RAM_ADRS( 0x0cdb0000 ) )	/* two 256 x 256 textures of 16 faces */

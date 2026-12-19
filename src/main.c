@@ -1,6 +1,9 @@
 /* The program's main(): the set-up, then the frame loop that runs the game's tasks once each
    vertical blank. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "work.h"
+#include "vms.h"
 
 /* SHC's built-ins, as its umachine.h names them */
 #define get_fpscr()	_builtin_get_fpscr()

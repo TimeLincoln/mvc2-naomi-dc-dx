@@ -1,6 +1,13 @@
 /* Doctor Doom's Molecular Shield (character 0f's shot 05): rocks that circle in front of him and behind while
    he sets them, then fly off in random directions. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl0f_def.h"
 
 /* the effect's own work */

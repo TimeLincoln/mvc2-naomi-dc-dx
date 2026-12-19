@@ -1,6 +1,9 @@
 /* Marrow's player effect 04: a mark that stays at her place while she keeps one animation of her
    and then fades out. */
 #include "player.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "ef_char.h"
 #include "pl16_def.h"
 

@@ -1,6 +1,14 @@
 /* The frame's drawing: the stage's models and the works' models in their lists, the sprites by
    draw priority, and the screen fade. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "fade.h"
+#include "flashing.h"
+#include "message.h"
 #include "char_tbl.h"
 
 extern void ef12_disp( PLAYER_WORK *w ) ;

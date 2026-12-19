@@ -1,5 +1,7 @@
 /* The network's text: strings drawn through the font's glyph cache, and the lobby's message log. */
-#include "player.h"
+#include "libc.h"
+#include "system.h"
+#include "work.h"
 #include "nl.h"
 #include "dm.h"
 

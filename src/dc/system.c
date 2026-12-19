@@ -1,7 +1,19 @@
 /* The Dreamcast program's system: the start-up and shutdown of the libraries, the pads and the
    keyboard read each vertical blank, the disc's door, the options, the reset keys, the memory card
    at start-up, the points and the menus' keys. */
-#include "player.h"
+#include "key.h"
+#include "nl.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "fade.h"
+#include "back_color.h"
+#include "fog.h"
+#include "bright.h"
 #include "shinobi.h"
 #include "adx.h"
 #include "dm.h"

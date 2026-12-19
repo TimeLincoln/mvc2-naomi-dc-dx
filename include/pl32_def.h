@@ -2,6 +2,8 @@
 #ifndef PL32_DEF_H
 #define PL32_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl32_sp_tackle		0	/* Power Tackle */
 #define	pl32_sp_swing			1	/* Giant Swing */

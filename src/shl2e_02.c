@@ -1,6 +1,12 @@
 /* War Machine's effect 02 (character 2e's shot 02): a shell of his Smart Bomb, which is thrown out
    and falls (type 0), with a trail of four parts that follow it (type 1). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl2e_def.h"
 

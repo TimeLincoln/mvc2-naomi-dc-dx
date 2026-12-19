@@ -1,6 +1,12 @@
 /* Gambit's player effect 00: the sparks that fly from a player he hits with a flash of
    element 15; up to seven are out at once, and the last ones to end ring out with a sound. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 static void pls28_00_main( PLAYER_WORK *ew );

@@ -1,6 +1,10 @@
 /* DM0D, the lamps that show how the line to the server is, the frame around the player's ID, and
    the clock of the time spent in the lobby. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
 #include "nl.h"
 #include "dm0d.h"
 

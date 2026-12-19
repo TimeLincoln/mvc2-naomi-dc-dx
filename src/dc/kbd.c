@@ -1,6 +1,11 @@
 /* The keyboard: a real one's keys read as a pad's, and the network's text entry, by a real keyboard
    or the software one on screen, with kana input and kana-kanji conversion. */
-#include "player.h"
+#include "key.h"
+#include "vec.h"
+#include "system.h"
+#include "work.h"
+#include "sound.h"
+#include "sys_trans.h"
 #include "nl.h"
 #include "shinobi.h"
 #include "dm.h"

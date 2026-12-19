@@ -1,6 +1,12 @@
 /* Morrigan's Soul Fist (character 03's shot 00): thrown straight from the ground, or down and
    forward from the air until it reaches her ground; it flies until it hits or leaves the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl03_def.h"
 

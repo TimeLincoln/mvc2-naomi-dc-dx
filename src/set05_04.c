@@ -1,6 +1,10 @@
 /* Stage 05's object 4: a model (object 17 of the stage's file) that waits for a side to be in the
    fight and then pulses in colour for a time. */
 #include "player.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

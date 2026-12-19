@@ -2,6 +2,10 @@
    under each side's vital gauge the level of its hyper combo gauge. Each is a work of kind 11 whose
    main picks its object by the value each frame. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* where the clock's tens and ones stand, and where each side's level does */
 static VEC3 hud_clock_pos_tbl[] = {

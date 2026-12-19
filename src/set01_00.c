@@ -1,6 +1,8 @@
 /* Stage 01's first object (kind 5 works): a model whose texture slides
    down as the count runs round. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern int obj_uv_begin( int *src, void *obj ) ;
 extern int obj_uv_next( void ) ;

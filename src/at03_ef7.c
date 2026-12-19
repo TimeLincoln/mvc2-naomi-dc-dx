@@ -2,6 +2,10 @@
    made when the demo's count reaches 0x177, which brightens to three quarters and then breathes
    about it. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef7_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef7_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

@@ -2,6 +2,13 @@
    pose (type 0), the rocks, which come down from the top of the screen (type 1), and the shards
    they leave where they land (type 2). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl0d_def.h"
 

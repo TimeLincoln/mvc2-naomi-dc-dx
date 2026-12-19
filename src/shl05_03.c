@@ -1,6 +1,14 @@
 /* Strider's effect 03 (character 05's shot 03): the bird that flies in from the screen's edge and
    drops a bomb (types 0 and 2), and the pieces that come out from Strider himself (1, 3 to 6). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl05_def.h"
 

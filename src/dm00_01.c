@@ -1,6 +1,9 @@
 /* Damage work 01 (work kind 10, 0x0001): while the player is in the grab of his special move
    (pl_sp_type 1, act 21, animation 20), it keeps him at the edge of the screen he faces away from. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 static void dm00_01_main( PLAYER_WORK *ew );
 

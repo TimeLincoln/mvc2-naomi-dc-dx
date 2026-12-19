@@ -1,6 +1,13 @@
 /* The game over scene: its music and its model, until its frames run out or a start button is
    pressed. */
-#include "player.h"
+#include "key.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "fog.h"
+#include "bright.h"
+#include "light.h"
 
 extern void disp_stage_front( void ) ;
 extern void over_ef0_set( void ) ;

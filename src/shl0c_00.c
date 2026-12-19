@@ -1,6 +1,15 @@
 /* Spider-Man's Web Ball (character 0c's shot 00): it flies until it catches the opponent in a web
    and holds him there for a while, or misses. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_sub.h"
+#include "o_sub1.h"
+#include "pl_act.h"
 #include "pl_char_old.h"
 #include "pl0c_def.h"
 

@@ -1,5 +1,5 @@
 /* The network menu. The USA build switches its body off; this stub and its data are what is left. */
-#include "player.h"
+#include "work.h"
 
 /* a row for each of a profile's fields */
 typedef struct NET_MENU_ITEM {

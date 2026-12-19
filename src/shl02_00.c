@@ -1,6 +1,12 @@
 /* Guile's Sonic Boom (character 02's shot 00): it flies straight until it hits something or leaves
    the screen. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl02_def.h"
 

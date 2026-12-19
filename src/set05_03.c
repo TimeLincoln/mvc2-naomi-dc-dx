@@ -2,6 +2,9 @@
    colour with the frame count and whose texture slides, each started a quarter of the way on from
    the one before it, by their texture's model. */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )
 

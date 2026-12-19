@@ -2,6 +2,11 @@
    entrance (type 0 comes in from off the screen, brakes and stays; 1 runs in and stops beside him;
    2 waits beside him as he appears, then runs off the screen). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl2b_def.h"
 

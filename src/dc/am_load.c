@@ -2,6 +2,9 @@
    background through two queues, with a queue of copies between player buffers and one of sound
    memory requests, while the game runs. */
 #include "player.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
 #include "shinobi.h"
 #include "adx.h"
 #include "load.h"

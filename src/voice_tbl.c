@@ -1,6 +1,6 @@
 /* Each character's voices for the other voice type (voice_req). A file of data alone, linked after
    sound. */
-#include "player.h"
+#include "types.h"
 
 /* each character's voices for the other voice type: the voice to play instead, 0xff the same one,
    0xfe none */

@@ -1,6 +1,10 @@
 /* Wolverine's effect 00 (character 07's shot 00): two layers of the slashes of his Berserker
    Barrage and Berserker Barrage X, one of which hits. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 
 static void shl07_00_main( PLAYER_WORK *ew );

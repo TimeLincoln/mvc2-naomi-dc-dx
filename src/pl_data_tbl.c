@@ -1,7 +1,8 @@
 /* The players' files and where they are loaded: each character's player data, picture and versus
    files, each work's buffers and palette lines, and where the sides start. A file of data alone,
    linked after flashing. */
-#include "player.h"
+#include "vec.h"
+#include "pl_data.h"
 #include "load.h"
 
 /* by work, its buffer off from its data: the eighth has the first one's */

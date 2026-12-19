@@ -1,6 +1,10 @@
 /* The background colour behind the polygons: one colour or a gradient of two or three, darkened
    with the screen, and the flash's colour while one shows. */
-#include "player.h"
+#include "nl.h"
+#include "work.h"
+#include "sys_task.h"
+#include "back_color.h"
+#include "flashing.h"
 
 static void back_color_bright( Uint32 *col0, Uint32 *col1, Uint32 *col2 ) ;
 static void back_color_get( Uint32 *col0, Uint32 *col1, Uint32 *col2 ) ;

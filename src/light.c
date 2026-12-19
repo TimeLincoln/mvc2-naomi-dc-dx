@@ -1,5 +1,9 @@
 /* The light: its direction and ambience, set for the models. */
-#include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "libc.h"
+#include "work.h"
+#include "light.h"
 
 static VEC3 light_dir = { 0.0f, 1.0f, 1.0f } ;
 

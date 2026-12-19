@@ -1,6 +1,11 @@
 /* Gambit's effect 01 (character 28's shot 01), made by his Cajun Explosion's fall: a hit work with seven
    parts beside it (kinds 0 and 1), and the sparks that follow (kinds 2 and 3). */
 #include "player.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
 #include "pl_char.h"
 #include "pl28_def.h"
 

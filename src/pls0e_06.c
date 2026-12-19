@@ -2,6 +2,11 @@
    flies off and falls to the ground; types 1 and 2, set by the taunt and by the landing when he is
    tagged in, stay on him and flash again each time his animation passes the code. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 /* the work takes the master's look */

@@ -1,6 +1,11 @@
 /* Wolverine's effect 02 (character 07's shot 02): a slash that hits while he holds his move, with
    four parts that ride on it and hit on the frames its animation marks. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl07_def.h"

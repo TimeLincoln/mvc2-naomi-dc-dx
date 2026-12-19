@@ -242,6 +242,7 @@ void host_keep_start(void);         /* first thing, before any of them runs */
 void host_keep_program(const HOST_PROGRAM* program);   /* before it first runs */
 void host_restart(void);            /* with the board stopped */
 extern void (*host_restart_hook)(int after);   /* the front end's settings in the layers taken before it (0), given back after (1) */
+extern void (*host_stop_hook)(void);           /* the front end's threads that read the layers stopped, before the board stops */
 void* host_keep_block(size_t size); /* memory kept through restarts (the sound's RAM), or NULL */
 
 /* the front end (main_sdl.c, main_3ds.c) */

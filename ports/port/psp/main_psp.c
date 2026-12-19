@@ -99,6 +99,13 @@ static int power_callback(int count, int flags, void* common) {
     if (flags & PSP_POWER_CB_RESUME_COMPLETE) {
         resumed_at = sceKernelGetSystemTimeLow() | 1u;
         stick_away = 0;
+        psp_video_hold(0);
+    } else if (!test_run && !(flags & PSP_POWER_CB_RESUMING)) {
+        if (flags & (PSP_POWER_CB_SUSPENDING | PSP_POWER_CB_STANDBY)) {
+            psp_video_hold(2);
+        } else if (flags & PSP_POWER_CB_POWER_SWITCH) {
+            psp_video_hold(1);
+        }
     }
     if ((flags & said) != (last & said)) {
         snprintf(text, sizeof text, "power: %08X%s%s%s%s%s%s at frame %u", (unsigned)flags,
@@ -1301,6 +1308,12 @@ int main(int argc, char** argv) {
             if (th >= 0) {
                 sceKernelStartThread(th, 0, NULL);
             }
+        }
+        /* MVC2_DROP_AT=frame (tests): the log's handle ended there, as a sleep ends it */
+        if (getenv("MVC2_DROP_AT") != NULL && presented == (unsigned)atoi(getenv("MVC2_DROP_AT"))) {
+            host_log("test: the log's handle ended at frame %u, as a sleep ends it", presented);
+            psp_log_drop();
+            unsetenv("MVC2_DROP_AT");
         }
         if (options_req) {
             options_req = 0;

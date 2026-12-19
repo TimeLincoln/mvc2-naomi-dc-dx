@@ -1,5 +1,8 @@
 /* The select scene's name plate works (kind 5), after the backdrop module. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void move_set_x( PLAYER_WORK *wk, Sint32 time, Float x, Sint8 x_type );

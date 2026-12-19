@@ -2,6 +2,8 @@
 #ifndef PL25_DEF_H
 #define PL25_DEF_H
 
+#include "types.h"
+
 /* the character's own work, in tlocal */
 typedef struct PL25_LOCAL_W {
 	Sint8	turn_timer;	/* 00: frames to the flame's next turn */

@@ -1,6 +1,10 @@
 /* Small routines for the works: the random numbers, the sort mode, a point's place on the screen,
    whether a work is on the screen, the angle between two points, and moving along an angle. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "system.h"
+#include "work.h"
 #include "o_sub1.h"
 
 extern void scr_matrix_set( void );	/* the camera's matrix */

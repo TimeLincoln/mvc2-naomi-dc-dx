@@ -1,5 +1,8 @@
 /* Stage 03's object 9: a still model (object 11 of the stage's file). */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 set03_09_pos = { 847.0f, 700.0f, -1695.0f } ;
 

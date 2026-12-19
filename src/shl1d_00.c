@@ -1,6 +1,13 @@
 /* Roll's effect 00 (character 1d's shot 00): four kinds, picked by the setter, that start beside
    her during her Flower Present, then fly off on their speed until they hit or touch the ground. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "burst_ef.h"
 #include "pl_char.h"
 #include "pl1d_def.h"
 

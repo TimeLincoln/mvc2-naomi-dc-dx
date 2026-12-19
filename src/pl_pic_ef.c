@@ -1,6 +1,9 @@
 /* The pictures of the players that slide in beside a side's name when a fight starts: the picture
    of the point player (type 0) or of each partner in a team (type 1), works of kind 11. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 extern void pl_pic_send( PLAYER_WORK *pl_w ) ;
 extern void pl_pic_send2( PLAYER_WORK *pl_w ) ;

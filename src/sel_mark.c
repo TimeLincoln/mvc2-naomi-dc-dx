@@ -1,5 +1,8 @@
 /* The six marks on each door of the select scene (kind 5 works): they light for the side's personal place. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void sel_dummy_1( PLAYER_WORK *w );

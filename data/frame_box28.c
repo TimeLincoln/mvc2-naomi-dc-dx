@@ -11,7 +11,7 @@
              (4 with none; the first three boxes are 1 to 3)
      catch   where the character can be caught by a throw
      0e      a word the program is not seen to read */
-#include "player.h"
+#include "pl_data.h"
 
 const FRAME_BOX frame_box_28[] = {
 	/* atck         atck2  body0  body1  body2        body3  catch      0e */

@@ -2,6 +2,13 @@
    shl1a_02_appear_set and shl1a_02_set): pieces in work lists 5 to 7, made by `type` and
    number, whose main (shl1a_02_main) first sets one up by its type, then steps it. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "flashing.h"
+#include "effect.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

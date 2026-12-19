@@ -1,6 +1,11 @@
 /* Jin's player effects: the pieces that stand beside him, follow his animation or fly off
    (types 0 to 16, picked by the type byte), each a copy of his own drawing state. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl_color.h"
 #include "pl37_def.h"

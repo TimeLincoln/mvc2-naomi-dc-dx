@@ -1,6 +1,11 @@
 /* Sound_Heart: the scene that waits for the sound bank to load, with its own music and
    announcer, run by the scene mains while Sys->join_side is set. */
-#include "player.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sound.h"
+#include "back_color.h"
 #include "naomi.h"
 
 #define SKIP_SW	0x360	/* the buttons that end the scene early */

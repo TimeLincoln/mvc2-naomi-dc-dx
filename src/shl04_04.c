@@ -2,6 +2,10 @@
    (dm_no 20). It is drawn in the player's place, follows the player's routine_2 with its own
    animations, and goes when the curse ends. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl04_def.h"
 

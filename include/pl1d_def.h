@@ -2,6 +2,8 @@
 #ifndef PL1D_DEF_H
 #define PL1D_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl1d_sp_buster		0	/* Roll Buster */
 #define	pl1d_sp_flower		2	/* Flowers */

@@ -2,6 +2,12 @@
    and in front of him. It follows his position until his animation changes, and tells him when it
    is done. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl25_def.h"
 

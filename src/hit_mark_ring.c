@@ -3,6 +3,9 @@
    fades in twelve frames (it is counted in hit_mark_cnt), and with it a second piece that spins on
    for six. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* the turn of the ring's picture, a quarter circle for each step of the mark's kind, mirrored with dir */
 #define HIT_RING_ROT( ew, no, dir ) \

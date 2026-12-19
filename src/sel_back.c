@@ -1,6 +1,9 @@
 /* The select scene's background works (kind 5): a ring of 32 copies of one model that move with the
    scene's step. sel_globe.c and sel_plate.c follow. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 #include "select.h"
 
 extern void move_set_xy( PLAYER_WORK *wk, Sint32 time, Float x, Float y, Sint8 x_type, Sint8 y_type );

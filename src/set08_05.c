@@ -1,6 +1,10 @@
 /* Stage 08's object 5: two models that blink through a pose of four frames, hide for a random
    time and start again, until the first fight is over. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 set08_05_pos_tbl[2] = {
 	{ -220.0f, 350.0f, -1050.0f },

@@ -1,6 +1,10 @@
 /* Stage 00's fifth object (kind 5 works): a model whose vertices that lie
    in front sway sideways in a wave that runs through them. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

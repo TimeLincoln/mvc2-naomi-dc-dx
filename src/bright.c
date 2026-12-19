@@ -1,6 +1,8 @@
 /* The screen's brightness: the scales the background and the fog colours are drawn with, halved
    while the game is stopped. */
-#include "player.h"
+#include "libc.h"
+#include "work.h"
+#include "bright.h"
 
 /****************************************************************/
 /*			All bright											*/

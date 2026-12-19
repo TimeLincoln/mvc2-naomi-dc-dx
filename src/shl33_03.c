@@ -3,6 +3,11 @@
    comes down to 99 dots, hitting on the way; type 1, set when the firing is over, starts there and
    goes up while its animation runs. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl33_def.h"
 

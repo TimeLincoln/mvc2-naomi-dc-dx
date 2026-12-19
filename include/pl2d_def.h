@@ -2,6 +2,8 @@
 #ifndef PL2D_DEF_H
 #define PL2D_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl2d_sp_stare	0	/* Mystic Stare */
 #define	pl2d_sp_smash	1	/* Mystic Smash */

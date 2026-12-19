@@ -1,6 +1,11 @@
 /* Anakaris's effect 02 (character 04's shot 02): set at the start of the round, it stays with him
    and shows and strikes beside his normal attacks in the air. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
 #include "pl04_def.h"
 
 static void shl04_02_main( PLAYER_WORK *ew );

@@ -1,6 +1,11 @@
 /* DM10, the memory card menu's message (DM0F's, with a line's height from a table): its lines by
    vms_work.vm_msg[0], gone when the message changes. */
 #include "player.h"
+#include "vec.h"
+#include "system.h"
+#include "hit_work.h"
+#include "work.h"
+#include "vms.h"
 #include "nl.h"
 
 extern void dm10_vm_yesno_set( int n ) ;

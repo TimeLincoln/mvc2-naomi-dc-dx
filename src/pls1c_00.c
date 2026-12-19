@@ -1,6 +1,10 @@
 /* Mega Man's player effect 00: the pictures that ride on Mega Man and Roll in their moves,
    fifty-seven kinds. Each keeps to the player's place and plays an animation of group 27. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl1c_def.h"

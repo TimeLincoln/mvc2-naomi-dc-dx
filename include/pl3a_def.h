@@ -2,6 +2,8 @@
 #ifndef PL3A_DEF_H
 #define PL3A_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl3a_sp_fire	0	/* Kobun Fire */
 #define	pl3a_sp_engo	1	/* Engo Kougeki, punch */

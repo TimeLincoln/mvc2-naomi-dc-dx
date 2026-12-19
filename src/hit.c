@@ -1,6 +1,12 @@
 /* The hit check: each side's attacks against the other side's works, box against box, the
    throw checks and the push between players. */
 #include "player.h"
+#include "vec.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "pl_dmg.h"
 
 extern void clash_mark_set( PLAYER_WORK *pl_w, PLAYER_WORK *em );
 

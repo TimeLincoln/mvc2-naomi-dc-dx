@@ -1,6 +1,9 @@
 /* A model that fades in during the third attract demo (kind 11 works):
    sys_mode.c makes five of them, from objects of the demo's file. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
 
 static VEC3 at03_ef0_rot = { 0.0f, 0.0f, 0.0f } ;	/* never used */
 static VEC3 at03_ef0_scale = { 1.0f, 1.0f, 1.0f } ;	/* never used */

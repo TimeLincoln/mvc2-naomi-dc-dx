@@ -1,6 +1,13 @@
 /* Spiral's effect 01 (character 31's shot 01): a sword she has put out, fired. It appears beside
    her, waits, flies at the enemy, and sticks in or falls away. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 #include "pl31_def.h"
 

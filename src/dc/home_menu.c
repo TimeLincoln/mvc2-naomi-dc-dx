@@ -1,6 +1,21 @@
 /* The home game's mode menu, the system's task 3: the main menu's ring of modes, OPTION, the
    SECRET FACTOR and its shop, the memory card menu and the records. */
 #include "player.h"
+#include "vec.h"
+#include "libc.h"
+#include "system.h"
+#include "scr.h"
+#include "hit_work.h"
+#include "work.h"
+#include "tex_load.h"
+#include "sys_task.h"
+#include "vms.h"
+#include "sound.h"
+#include "sys_trans.h"
+#include "pl_sw.h"
+#include "fade.h"
+#include "back_color.h"
+#include "light.h"
 #include "shinobi.h"
 #include "dm.h"
 

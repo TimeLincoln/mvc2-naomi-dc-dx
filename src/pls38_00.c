@@ -1,6 +1,11 @@
 /* Captain Commando's player effect 00: a script of effects (type 0) that makes the small pieces of
    his entrance, the types that fall into place, follow him or fly off. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "sound.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "pl_char.h"
 
 /* the script's place in the effect, which keeps it in ef_w until it ends */

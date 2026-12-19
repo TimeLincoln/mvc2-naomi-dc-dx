@@ -2,6 +2,8 @@
 #ifndef PL1C_DEF_H
 #define PL1C_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl1c_sp_buster		0	/* charged Mega Buster */
 #define	pl1c_sp_upper		2	/* Mega Uppercut */

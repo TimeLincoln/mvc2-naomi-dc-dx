@@ -1,6 +1,7 @@
 /* Strider's player effect 00: a short animation shown at a point beside the player, which
    frees itself when the animation is over. */
 #include "player.h"
+#include "hit_work.h"
 #include "pl_char.h"
 
 static void pls05_00_main( PLAYER_WORK *ew );

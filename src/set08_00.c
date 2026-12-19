@@ -1,6 +1,12 @@
 /* Stage 08's first object: a wall that lights up and bursts into flying pieces, which land, bounce
    and are freed. The file ends with the entry stub set08_00_set. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "effect.h"
 #include "pl18_def.h"
 
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

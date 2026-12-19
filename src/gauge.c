@@ -1,6 +1,12 @@
 /* The fight's gauges: each player's vital gauge, the two sides' marks, the timed power-up's gauge
    and the team mark. Each piece is a work of list 11. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "vs_sys.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
 
 /* the colour of each of a bar's four corners, for each character colour */
 static Uint32 gauge_vtx_col_tbl[3][4] = {

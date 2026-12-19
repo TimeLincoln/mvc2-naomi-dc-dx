@@ -2,6 +2,13 @@
    kinds ride on his beam pose: the controller (type 0) that puts out a chain of pieces (type 1,
    sub_type 1) and their flashes (sub_type 2), and the hit check of the pieces. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_char.h"
+#include "o_sub1.h"
 #include "pl06_def.h"
 
 extern void *shl06_01_set2( PLAYER_WORK *pl_w, Sint8 no );

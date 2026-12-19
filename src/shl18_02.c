@@ -1,6 +1,10 @@
 /* Abyss's effect 02 (character 18's shot 02): the two fists of pl18_sp_punch (types 0 and 1,
    which follow his animation and, at the right frame, make) the shock marks (types 2 and 3). */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
 #include "pl_char.h"
 #include "pl18_def.h"
 

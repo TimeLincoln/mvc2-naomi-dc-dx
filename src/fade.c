@@ -1,6 +1,10 @@
 /* The screen fade: a colour drawn over the screen whose alpha steps to or from nothing over a
    number of frames, run by System_Init's frame loop. */
-#include "player.h"
+#include "libc.h"
+#include "scr.h"
+#include "work.h"
+#include "sys_trans.h"
+#include "fade.h"
 
 
 /****************************************************************/

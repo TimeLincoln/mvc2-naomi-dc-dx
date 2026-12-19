@@ -1,6 +1,12 @@
 /* The web of Spider-Man's Ultimate Web Throw (character 0c's shot 02): an unseen grab in front of him
    that catches the opponent for the hyper combo, or misses. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "hit.h"
+#include "effect.h"
+#include "pl_act.h"
 #include "pl_char.h"
 #include "pl0c_def.h"
 

@@ -2,6 +2,10 @@
    frames of a fight, then crosses the stage once, along one of six lines, fading in and out as a
    sine of how far along it is. */
 #include "player.h"
+#include "vec.h"
+#include "nl.h"
+#include "hit_work.h"
+#include "work.h"
 
 /* degrees to an angle */
 #define DEG_ANG( n )	( ( Sint32 )( ( n ) * 65536.0f / 360.0f + 0.5f ) & 0xffff )

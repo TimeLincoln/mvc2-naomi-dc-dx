@@ -1,5 +1,6 @@
 /* The loads of a file of textures and of a file the cache must see. */
-#include "player.h"
+#include "nl.h"
+#include "tex_load.h"
 
 extern int file_load( int no, void *adrs, int flag );
 

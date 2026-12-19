@@ -2,6 +2,8 @@
 #ifndef PL09_DEF_H
 #define PL09_DEF_H
 
+#include "types.h"
+
 /* pl_sp_type */
 #define	pl09_sp_avalanche	0	/* Ice Avalanche */
 #define	pl09_sp_beam	1	/* Ice Beam */

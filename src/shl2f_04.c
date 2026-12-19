@@ -1,6 +1,13 @@
 /* Silver Samurai's effect 04 (character 2f's shot 04): a pair of sparks that fall to the ground
    from his sides, and the sparks they give off on the way. */
 #include "player.h"
+#include "vec.h"
+#include "hit_work.h"
+#include "work.h"
+#include "sound.h"
+#include "hit.h"
+#include "effect.h"
+#include "o_sub1.h"
 #include "ef_char.h"
 #include "pl_char.h"
 #include "pl2f_def.h"

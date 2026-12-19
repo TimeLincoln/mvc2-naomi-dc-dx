@@ -2,6 +2,10 @@
    ahead to an endif, and the jumps between scripts (em_play.c is the
    computer's control before it). */
 #include "player.h"
+#include "vec.h"
+#include "work.h"
+#include "em_play.h"
+#include "o_sub1.h"
 #include "pl_act_old.h"
 
 extern Uint8 pl_guard_ok( PLAYER_WORK *pl_w );

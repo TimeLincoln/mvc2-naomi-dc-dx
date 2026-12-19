@@ -2,6 +2,10 @@
    every eight frames while fewer than four sparks live, throws a spark at a random place on the
    player's body, which swells, thins and fades. */
 #include "player.h"
+#include "hit_work.h"
+#include "work.h"
+#include "effect.h"
+#include "o_sub1.h"
 
 /* a spark's grey, a value per frame */
 static const Float dash_fade_tbl[10] = {
