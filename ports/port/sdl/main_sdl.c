@@ -1241,6 +1241,19 @@ static void draw_borders(const SDL_FRect* r) {
 }
 #endif
 
+/* in netplay a late frame isn't shown, so that it doesn't wait for the vsync: the time a stall cost is made up,
+   and the side that fell behind catches up. Every fourth late frame in a row is shown all the same, so that a long
+   catch-up doesn't freeze the picture */
+static int shown_now(int late) {
+    static int unshown;
+    if (!late || !netting() || holds_only() || unshown >= 3) {
+        unshown = 0;
+        return 1;
+    }
+    unshown++;
+    return 0;
+}
+
 /* t, and over (a 640 by 480 layer, or NULL) on top of it in the same place */
 static void show_over(SDL_Texture* t, SDL_Texture* over) {
 #ifdef MVC2_SDL3
@@ -1284,9 +1297,7 @@ static void show_over(SDL_Texture* t, SDL_Texture* over) {
         window_shot[0] = 0;
     }
 #endif
-    /* in netplay a late frame isn't shown, so that it doesn't wait for the vsync: the time a stall cost is made
-       up, and the side that fell behind catches up */
-    if (!pace() || !netting() || holds_only()) {
+    if (shown_now(pace())) {
         SDL_RenderPresent(renderer);
     }
 #ifdef MVC2_SDL3
@@ -2363,6 +2374,7 @@ int main(int argc, char** argv) {
         if (net_on()) {
             int shown;
             host_cheats = 0;    /* never in a session: one side's cheats would part the two */
+            double waited;
             diag_at(DIAG_NETPLAY);
             if (net_fixed) {
                 double s = net_step();
@@ -2388,6 +2400,7 @@ int main(int argc, char** argv) {
             if (stall_every > 0 && ++net_frames % stall_every == 0) {
                 SDL_Delay((Uint32)stall_ms);
             }
+            waited = (double)SDL_GetPerformanceCounter();
             shown = net_frame(&input, test_run);
             if (shown) {
                 sdl_audio_frame();
@@ -2399,6 +2412,11 @@ int main(int argc, char** argv) {
                 } else {
                     net_poll();
                     SDL_Delay(1);
+                    /* but not when this side is ahead: it can't make the wait up, and would leave its frames
+                       unshown till net_pace closed the gap (at a session's start, seconds) */
+                    if (next_at != 0 && net_wait_free()) {
+                        next_at += (double)SDL_GetPerformanceCounter() - waited;
+                    }
                 }
             }
             pace_slow = net_fixed ? 0 : net_pace();
