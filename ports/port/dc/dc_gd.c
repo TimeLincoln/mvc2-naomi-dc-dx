@@ -1239,6 +1239,12 @@ Sint32 gdFsReqRd32(GDFS gd, Sint32 nsct, void* buf) {
     if (gd >= files && gd < &files[GD_MAX_OPEN] && gd->pos < gd->size) {
         uint32_t want = (uint32_t)nsct * GDD_SCT_SIZE, left = (uint32_t)(gd->size - gd->pos);
         uint32_t bytes = left < want ? left : want;
+        /* a drive is done with a read whether or not its handle is asked about: the loader's first queue asks here
+           every frame, ahead of the second's looking at its own read, so a due one left there kept both waiting
+           for good (a white screen after the select) */
+        if (req.handle >= 0 && (int32_t)(host_frame() - req.due) >= 0) {
+            req_land();
+        }
         if (req.handle >= 0) {
             return 0;                   /* the drive busy: asked again */
         }
